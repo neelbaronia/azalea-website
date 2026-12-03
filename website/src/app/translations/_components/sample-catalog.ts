@@ -11,6 +11,7 @@ import { sophiaCarouselPairs, sophiaColonPairs } from "./sophia-text-samples";
 import { jordanFoolsBusPairs, jordanSubstituteForFictionPairs } from "./jordan-text-samples";
 import { yunJewelCrabPairs } from "./yun-text-samples";
 import { yunPaipaiOpeningHeading, yunPaipaiPairs, yunPaipaiTranslatorNotes } from "./yun-paipai-text-samples";
+import { yanaBubblelandPairs, yanaDamnHatPairs, yanaDamnHatTranslatorNotes } from "./yana-text-samples";
 
 export type TranslationSample = {
   id: string;
@@ -47,6 +48,12 @@ const defaultLanguageTheme: LanguageTheme = {
 };
 
 const languageThemes: Record<string, LanguageTheme> = {
+  ru: {
+    accent: "#7051a8",
+    accentSoft: "#eee7f7",
+    accentInk: "#563582",
+    highlight: "rgba(112, 81, 168, 0.15)",
+  },
   de: defaultLanguageTheme,
   it: {
     accent: "#d93668",
@@ -311,6 +318,33 @@ export const samples: TranslationSample[] = [
     source: "オレンジ文庫",
     sourceUrl: "https://orangebunko.shueisha.co.jp/online/tanpen235_gusha_no_bus",
     pairs: jordanFoolsBusPairs,
+  },
+  {
+    id: "bubbleland-yana-zlochistaya",
+    language: "Russian",
+    languageCode: "ru",
+    originalTitle: "Пупырка",
+    translatedTitle: "Bubbleland",
+    author: "Татьяна Филатова",
+    englishAuthor: "Tatyana Filatova",
+    translator: "Yana Zlochistaya",
+    source: "«Новый мир» №6, 2025 · Novy Mir",
+    sourceUrl: "https://nm1925.ru/articles/2025/6-2025/pupyrka/",
+    pairs: yanaBubblelandPairs,
+  },
+  {
+    id: "damn-hat-yana-zlochistaya",
+    language: "Russian",
+    languageCode: "ru",
+    originalTitle: "Чертова шапка",
+    translatedTitle: "Damn Hat",
+    author: "Клементина Ширшова",
+    englishAuthor: "Klementina Shirshova",
+    translator: "Yana Zlochistaya",
+    source: "«Новый мир» №12, 2025 · Novy Mir",
+    sourceUrl: "https://nm1925.ru/articles/2025/12-2025/chertova-shapka/",
+    pairs: yanaDamnHatPairs,
+    translationNotes: yanaDamnHatTranslatorNotes,
   },
 ];
 
