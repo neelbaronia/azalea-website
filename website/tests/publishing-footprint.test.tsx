@@ -36,8 +36,6 @@ const historicalCountries = [
   "Finland",
   "France",
   "Monaco",
-];
-const addedCountries = [
   "Norway",
   "Poland",
   "Mexico",
@@ -46,14 +44,15 @@ const addedCountries = [
   "Chile",
   "Colombia",
 ];
+const addedCountries = ["Luxembourg", "Turkey"];
 
-it("keeps the all-time footprint and adds the seven countries in October's report", () => {
+it("keeps the all-time footprint and adds the two countries in November's report", () => {
   const names = LISTENER_FOOTPRINT.map(({ name }) => name);
-  expect(new Set(names).size).toBe(23);
+  expect(new Set(names).size).toBe(25);
   expect([...names].sort()).toEqual(
     [...historicalCountries, ...addedCountries].sort(),
   );
-  expect(LISTENER_FOOTPRINT_PERIOD).toBe("November 2025–October 2026");
+  expect(LISTENER_FOOTPRINT_PERIOD).toBe("November 2025–November 2026");
   expect(CATALOG_MARKET_COUNTRY_COUNT).toBe(28);
 });
 
@@ -74,7 +73,7 @@ it.each([
   ["home and publications", FullWorldMap],
   ["publishing", WorldMap],
 ] as const)(
-  "renders all 23 active countries on the %s map with country-only hovers",
+  "renders all 25 active countries on the %s map with country-only hovers",
   async (_name, Map) => {
     const view = render(<Map />);
     await waitFor(() => {
@@ -93,17 +92,18 @@ it.each([
     );
     expect(
       new Set(active.map((shape) => shape.getAttribute("aria-label"))).size,
-    ).toBe(23);
+    ).toBe(25);
     expect(view.container.querySelector("desc")?.textContent).toContain(
-      "23 countries during November 2025–October 2026",
+      "25 countries during November 2025–November 2026",
     );
 
     for (const name of addedCountries) {
-      const shape = screen.getByLabelText(name);
-      fireEvent.focus(shape);
-      expect(screen.getByRole("status").textContent).toBe(name);
-      fireEvent.blur(shape);
-      expect(screen.queryByRole("status")).toBeNull();
+      for (const shape of screen.getAllByLabelText(name)) {
+        fireEvent.focus(shape);
+        expect(screen.getByRole("status").textContent).toBe(name);
+        fireEvent.blur(shape);
+        expect(screen.queryByRole("status")).toBeNull();
+      }
     }
   },
 );

@@ -1,9 +1,10 @@
 // Countries with any Spotify listener activity across the full Monthly Digest,
-// November 2025 through October 2026. Shared by all site maps.
-// Checked 2026-11-01, including the report with Period Ending 20261101.
+// November 2025 through November 2026. Shared by all site maps.
+// Checked 2026-12-03, including the report with Period Ending 20261201.
 // Period Ending is the next month's reporting date; Month is the activity month.
+// Cross-checked against Weekly Digest through 20261130; country sets agree.
 // Source: https://docs.google.com/spreadsheets/d/1ldPZ9RztLMnNbu_yHiywQj8rWZ_Pn2xi1iBGHZoQ5hE/edit#gid=797996440
-export const LISTENER_FOOTPRINT_PERIOD = "November 2025–October 2026";
+export const LISTENER_FOOTPRINT_PERIOD = "November 2025–November 2026";
 
 export const LISTENER_FOOTPRINT = [
   {
@@ -33,6 +34,8 @@ export const LISTENER_FOOTPRINT = [
   { name: "Spain", label: "Spain", color: "#f4a261" },
   { name: "Chile", label: "Chile", color: "#dd4e76" },
   { name: "Colombia", label: "Colombia", color: "#885df1" },
+  { name: "Luxembourg", label: "Luxembourg", color: "#00a1de" },
+  { name: "Turkey", label: "Turkey", color: "#e04545" },
 ] as const;
 
 // Audiobook storefront markets (not a claim that every title is live in each
@@ -118,12 +121,13 @@ export const CATALOG_MARKET_COUNTS = {
   total: CATALOG_MARKET_COUNTRY_COUNT,
 } as const;
 
-// The low-resolution world-atlas map omits these microstates, so the map
-// renders small markers at their approximate geographic centers instead.
+// Visibility markers cover microstates missing from the atlas and countries
+// too small to distinguish at the default scale, such as Luxembourg.
 export const SMALL_COUNTRY_MARKERS: ReadonlyArray<{
   name: string;
   coordinates: [number, number];
 }> = [
   { name: "Liechtenstein", coordinates: [9.555, 47.166] },
   { name: "Monaco", coordinates: [7.424, 43.738] },
+  { name: "Luxembourg", coordinates: [6.13, 49.61] },
 ];
