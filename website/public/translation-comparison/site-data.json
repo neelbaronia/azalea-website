@@ -1,19 +1,20 @@
 {
   "schemaVersion": 1,
   "title": "Russian translation comparison",
-  "subtitle": "Selected excerpts from Пупырка by Татьяна Филатова",
-  "intro": "Six examples present the same Russian passages followed by three English versions. The full Neon translation is supplied separately.",
+  "subtitle": "Selected excerpts from Чертова шапка by Klementina Shirshova",
+  "intro": "Six excerpts show the same Russian passages and three English versions. The complete Neon translation is available separately.",
   "story": {
-    "originalTitle": "Пупырка",
-    "author": "Татьяна Филатова",
-    "authorEnglish": "Tatyana Filatova",
-    "humanTitle": "Bubbleland",
-    "neonTitle": "Lumpy",
-    "directTitle": "Lump",
+    "originalTitle": "Чертова шапка",
+    "author": "Клементина Ширшова",
+    "authorEnglish": "Klementina Shirshova",
+    "humanTitle": "Damn Hat",
+    "neonTitle": "The Damned Hat",
+    "directTitle": "The Damn Hat",
     "sourceLanguage": "Russian",
     "targetLanguage": "English",
-    "sourceUrl": "https://nm1925.ru/articles/2025/6-2025/pupyrka/",
-    "sourceLabel": "Новый мир, №6 (2025)"
+    "sourceUrl": "https://nm1925.ru/articles/2025/12-2025/chertova-shapka/",
+    "sourceLabel": "Новый мир, №12 (2025)",
+    "sourceParagraphCount": 52
   },
   "methods": [
     {
@@ -24,19 +25,21 @@
     {
       "id": "neon",
       "label": "Azalea workflow",
-      "description": "Gemini 4 Neon with xhigh reasoning, using whole-story preparation, drafting, bilingual audits, revision, and English editing. Frozen December 6, 2026; AI output before final human editorial review."
+      "description": "Gemini 4 Neon with xhigh reasoning, using whole-story preparation, a shared name/style register, drafting, bilingual audits, source-grounded revision, and English editing. The current workflow also checks contextual names, linked motifs, and cultural references. Sections were processed in parallel with the same shared register. Generated December 8, 2026; AI output before final human editorial review."
     },
     {
       "id": "direct",
       "label": "Direct model baseline",
-      "description": "GPT-6.2 Sol with ultra reasoning, generated December 7, 2026 in a fresh source-only session. It received the complete Russian story and a simple translation request, without the other translations, shared register, or separate audit and editing stages."
+      "description": "GPT-6.2 Sol with ultra reasoning, generated December 8, 2026 in a fresh source-only session. It received the complete Russian story and a simple translation request, without the other translations, shared register, or separate audit and editing stages."
     }
   ],
   "caveats": [
-    "The excerpts were chosen before the baseline was completed. They are curated editorial examples, not a random evaluation set. Because the model and workflow both differ, this comparison cannot isolate the effect of scaffolding or establish a statistical winner.",
-    "Wording, emphasis, and paragraph divisions are retained. Typography is matched across versions. Publisher notes are reproduced where present. Today’s subsequent pipeline changes have not been rerun on the frozen Neon sample."
+    "These excerpts were chosen from the source and human translation before the selector inspected either new model output. They are curated examples, not a random or blinded benchmark. Because the model and workflow both differ, this comparison cannot isolate the effect of the process or establish a statistical winner.",
+    "Wording, emphasis, and paragraph divisions are retained. Typography is matched across versions. The AI versions have not received final human editorial review.",
+    "Neon’s audits leave the working title and Sveta’s family relationship for human editorial review."
   ],
-  "documentDate": "2026-12-07",
+  "editorialNote": "Neon’s audits leave the working title and Sveta’s family relationship for human editorial review.",
+  "documentDate": "2026-12-08",
   "versions": {
     "human": {
       "label": "Human translation: Yana Zlochistaya",
@@ -46,15 +49,18 @@
       "label": "Azalea workflow: Gemini 4 Neon",
       "model": "gemini-4-neon",
       "reasoning": "xhigh",
-      "promptVersion": "literary-book-2026-12-05-v2",
-      "frozenDate": "2026-12-06",
+      "maxOutputTokens": 65536,
+      "promptVersion": "literary-book-2026-12-07-v3",
+      "generatedDate": "2026-12-08",
+      "sectionContextPolicy": "shared-source-v1",
+      "workflowStatus": "needs_review",
       "humanEditorialReviewComplete": false
     },
     "direct": {
       "label": "Direct model baseline: GPT-6.2 Sol, ultra",
       "model": "gpt-6.2-sol",
       "reasoning": "ultra",
-      "generatedDate": "2026-12-07",
+      "generatedDate": "2026-12-08",
       "sourceOnly": true,
       "modelVersionSeparatelyReported": false
     }
@@ -62,9 +68,9 @@
   "examples": [
     {
       "id": "example-1",
-      "title": "Name and wordplay",
+      "title": "Opening promise",
       "alignmentGroupNumbers": [
-        3
+        1
       ],
       "versions": [
         {
@@ -73,22 +79,32 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0010",
-              "text": "На соседней улице живет художник Черепавел. Он однажды дошутился, что черепашки, вырастая, становятся черепавлами и теперь сам Черепавел. Премий у него нет, Куст сказал, что у нейросети идей больше, чем у него. Зато у него, как у настоящего мастера, есть периоды, но не запоя, как у Куста, а «рыжий», затем «черный», сейчас вот идет «блондинистый» — все зависит от женщины, с которой он живет. Каждая его женщина на картинах обязательно светлолика и невинна, словно Артемида.",
+              "id": "story-02-p0002",
+              "text": "— Вот, держи подарок. Никогда ее не снимай, — сказала мама с улыбкой, будто пошутила.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "На соседней улице живет художник Черепавел. Он однажды дошутился, что черепашки, вырастая, становятся черепавлами и теперь сам Черепавел. Премий у него нет, Куст сказал, что у нейросети идей больше, чем у него. Зато у него, как у настоящего мастера, есть периоды, но не запоя, как у Куста, а «рыжий», затем «черный», сейчас вот идет «блондинистый» — все зависит от женщины, с которой он живет. Каждая его женщина на картинах обязательно светлолика и невинна, словно Артемида."
+                  "text": "— Вот, держи подарок. Никогда ее не снимай, — сказала мама с улыбкой, будто пошутила."
                 }
               ]
             },
             {
-              "id": "story-01-p0011",
-              "text": "Мы с Кустом решили, что он ищет в дамах воплощение «чистоты и света», я предполагаю, что Черепавел романтик, а Куст — что импотент. Прав оказался Куст.",
+              "id": "story-02-p0003",
+              "text": "Женя рассмеялась сквозь слезы. Она представила, как действительно никогда не снимает эту теплую шапку, связанную мамой. Ни летом, ни в ванной, ни в квартире.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Мы с Кустом решили, что он ищет в дамах воплощение «чистоты и света», я предполагаю, что Черепавел романтик, а Куст — что импотент. Прав оказался Куст."
+                  "text": "Женя рассмеялась сквозь слезы. Она представила, как действительно никогда не снимает эту теплую шапку, связанную мамой. Ни летом, ни в ванной, ни в квартире."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0004",
+              "text": "Мама завещала себя кремировать и умерла от рака в начале зимы. Умом Женя понимала, что в квартире родителей полно маминых вещей, что шапка — не последнее, что от нее осталось. Но когда гроб поехал в жерло печи, она впилась пальцами в белую пряжу.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Мама завещала себя кремировать и умерла от рака в начале зимы. Умом Женя понимала, что в квартире родителей полно маминых вещей, что шапка — не последнее, что от нее осталось. Но когда гроб поехал в жерло печи, она впилась пальцами в белую пряжу."
                 }
               ]
             }
@@ -100,12 +116,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0004",
-              "text": "On the next street over lives the artist Moskolya. He once joked that mosquitoes became moscows when they grew up, which is how he ended up being called Moskolya. He doesn’t have any awards—Shrub said that a neural network has more ideas than he does. But what he does have is Periods, just like a real master, except not of binge-drinking, like Shrub. First was his “Ginger Period,” then “Brunette,” now it’s “Blond”—it all depends on the woman he’s living with at the time. Each woman invariably appears in his paintings radiant and innocent, like Artemis. Shrub and I have decided that he’s searching for the embodiment of purity and light in his dames. I suggest that Moskolya is a romantic; Shrub suggests that he’s impotent. Turned out Shrub is right.",
+              "id": "yana-docx-p0002",
+              "text": "“Here, take your present. And never take it off,” Mama said with a smile, as if joking. ",
               "kind": "body",
               "runs": [
                 {
-                  "text": "On the next street over lives the artist Moskolya. He once joked that mosquitoes became moscows when they grew up,",
+                  "text": "“Here, take your present. And never take it off,” Mama said with a smile, as if joking. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -113,19 +129,33 @@
                   "verticalAlign": "baseline",
                   "fontFamily": "Times New Roman",
                   "fontSizePt": 12
-                },
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0003",
+              "text": "Zhenia burst into laughter through her tears. She imagined actually never taking off this warm hat that Mama had knitted. Not in the summer, not in the bathroom, not in the apartment. ",
+              "kind": "body",
+              "runs": [
                 {
-                  "text": " ",
+                  "text": "Zhenia burst into laughter through her tears. She imagined actually never taking off this warm hat that Mama had knitted. Not in the summer, not in the bathroom, not in the apartment. ",
                   "bold": false,
-                  "italic": true,
+                  "italic": false,
                   "underline": false,
                   "strike": false,
                   "verticalAlign": "baseline",
                   "fontFamily": "Times New Roman",
                   "fontSizePt": 12
-                },
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0004",
+              "text": "Mama left instructions to be cremated and died from cancer at the beginning of the winter. Logically, Zhenia understood that her parents’ apartment was full of Mama’s things, that the hat was not the last thing that was left of her. But when the casket slid into the mouth of the furnace, she clutched at the white yarn. ",
+              "kind": "body",
+              "runs": [
                 {
-                  "text": "which is how he ended up being called Moskolya. He doesn’t have any awards—Shrub said that a neural network has more ideas than he does. But what he does have is Periods, just like a real master, except not of binge-drinking, like Shrub. First was his “Ginger Period,” then “Brunette,” now it’s “Blond”—it all depends on the woman he’s living with at the time. Each woman invariably appears in his paintings radiant and innocent, like Artemis. Shrub and I have decided that he’s searching for the embodiment of purity and light in his dames. I suggest that Moskolya is a romantic; Shrub suggests that he’s impotent. Turned out Shrub is right.",
+                  "text": "Mama left instructions to be cremated and died from cancer at the beginning of the winter. Logically, Zhenia understood that her parents’ apartment was full of Mama’s things, that the hat was not the last thing that was left of her. But when the casket slid into the mouth of the furnace, she clutched at the white yarn. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -144,22 +174,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0010",
-              "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis.",
+              "id": "story-02-p0002",
+              "text": "\"Here, a gift for you. Never take it off,\" Mom said with a smile, as if joking.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis."
+                  "text": "\"Here, a gift for you. Never take it off,\" Mom said with a smile, as if joking."
                 }
               ]
             },
             {
-              "id": "story-01-p0011",
-              "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right.",
+              "id": "story-02-p0003",
+              "text": "Zhenya laughed through her tears. She pictured herself never actually taking off this warm hat Mom had knitted. Not in summer, not in the bathroom, not in the apartment.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right."
+                  "text": "Zhenya laughed through her tears. She pictured herself never actually taking off this warm hat Mom had knitted. Not in summer, not in the bathroom, not in the apartment."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0004",
+              "text": "Mom left instructions to be cremated and died of cancer at the beginning of winter. Rationally, Zhenya understood that her parents' apartment was full of Mom's things, that the hat wasn't the last thing left of her. But when the coffin rolled into the mouth of the furnace, she dug her fingers into the white yarn.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Mom left instructions to be cremated and died of cancer at the beginning of winter. Rationally, Zhenya understood that her parents' apartment was full of Mom's things, that the hat wasn't the last thing left of her. But when the coffin rolled into the mouth of the furnace, she dug her fingers into the white yarn."
                 }
               ]
             }
@@ -171,22 +211,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0010",
-              "text": "On the next street lives a painter named Turtlepavel. He once made the mistake of joking that little turtles grow up to be Turtlepavels, and now he’s Turtlepavel himself. He hasn’t won any prizes. Bush said a neural net has more ideas than he does. He does have periods, though, like any true master. Bush has his drinking periods, and Turtlepavel has his “redhead” period, then his “black-haired” period, and right now he’s in his “blondish” period. It all depends on the woman he’s living with. Every one of his women, in his paintings, is invariably radiant of face and innocent as Artemis.",
+              "id": "story-02-p0002",
+              "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "On the next street lives a painter named Turtlepavel. He once made the mistake of joking that little turtles grow up to be Turtlepavels, and now he’s Turtlepavel himself. He hasn’t won any prizes. Bush said a neural net has more ideas than he does. He does have periods, though, like any true master. Bush has his drinking periods, and Turtlepavel has his “redhead” period, then his “black-haired” period, and right now he’s in his “blondish” period. It all depends on the woman he’s living with. Every one of his women, in his paintings, is invariably radiant of face and innocent as Artemis."
+                  "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke."
                 }
               ]
             },
             {
-              "id": "story-01-p0011",
-              "text": "Bush and I decided he was looking for the embodiment of “purity and light” in the ladies. I figured Turtlepavel was a romantic, and Bush figured he was impotent. Bush turned out to be right.",
+              "id": "story-02-p0003",
+              "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Bush and I decided he was looking for the embodiment of “purity and light” in the ladies. I figured Turtlepavel was a romantic, and Bush figured he was impotent. Bush turned out to be right."
+                  "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0004",
+              "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn."
                 }
               ]
             }
@@ -196,9 +246,9 @@
     },
     {
       "id": "example-2",
-      "title": "Dialogue",
+      "title": "Funeral and family idiom",
       "alignmentGroupNumbers": [
-        6
+        8
       ],
       "versions": [
         {
@@ -207,12 +257,22 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0014",
-              "text": "— То, что я обещаю подшофе и на сухую — это разные обещания, деточка! Да, да, конечно, обязательно! В следующем же месяце! — Куст пучит глаза и мелко кивает.",
+              "id": "story-02-p0011",
+              "text": "Кстати, об отце, скоро она его увидит. Женя взяла себя в руки и поехала вместе со всеми сначала закапывать прах, а потом на поминки. Редкий случай, когда можно посмотреть на всех родственников разом. Как назло, на поминках они с отцом сели друг напротив друга. Он ел за троих, Женя с отвращением наблюдала, как он наворачивает пирожки с мясом, яблоком, капустой, все вперемешку.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— То, что я обещаю подшофе и на сухую — это разные обещания, деточка! Да, да, конечно, обязательно! В следующем же месяце! — Куст пучит глаза и мелко кивает."
+                  "text": "Кстати, об отце, скоро она его увидит. Женя взяла себя в руки и поехала вместе со всеми сначала закапывать прах, а потом на поминки. Редкий случай, когда можно посмотреть на всех родственников разом. Как назло, на поминках они с отцом сели друг напротив друга. Он ел за троих, Женя с отвращением наблюдала, как он наворачивает пирожки с мясом, яблоком, капустой, все вперемешку."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0012",
+              "text": "Они сидели в этом ресторане уже несколько часов, все в нем было будто из девяностых: деревянные столы, скамейки, на которых в рядок сидели их дальние родственники: тетя Люба с ярко-розовой помадой и подведенными черным глазами, пропитой дядя Гена, ее сестра Света — седьмая вода на киселе. Задумчиво Женя полезла в сумку за телефоном, чтобы отвлечься от такого общества пролистыванием социальных сетей. И обнаружила, что в сумке нет шапки!",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Они сидели в этом ресторане уже несколько часов, все в нем было будто из девяностых: деревянные столы, скамейки, на которых в рядок сидели их дальние родственники: тетя Люба с ярко-розовой помадой и подведенными черным глазами, пропитой дядя Гена, ее сестра Света — седьмая вода на киселе. Задумчиво Женя полезла в сумку за телефоном, чтобы отвлечься от такого общества пролистыванием социальных сетей. И обнаружила, что в сумке нет шапки!"
                 }
               ]
             }
@@ -224,29 +284,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0007",
-              "text": "“What I promise buzzed and what I promise sober are two different things, my dear! Yes, yes, of course, certainly! Next month!”",
+              "id": "yana-docx-p0012",
+              "text": "By the way, speaking of her father, she would see him soon. Zhenia pulled herself together and accompanied everyone first to bury the ashes, then to the funeral reception. It’s rare that you can look at all your relatives at the same time. In a stroke of bad luck, at the reception, she and her father sat across from each other. Her father ate for three, and Zhenia watched with disgust as he devoured pirozhki with meat, with apple, with cabbage, not caring which was which. They had already been sitting for several hours at the restaurant, which looked straight out the nineties, with wooden tables and benches on which were seated in a row all their distant relatives: Aunt Lyuba with her bright pink lipstick and her eyes overlined in black; Uncle Gena the drunkard; Lyuba’s sister Sveta—all hardly any relations at all, who knows how many times removed. Zhenia absently reached into her purse for her phone to distract herself from the company by scrolling social media. And discovered that the hat was missing!",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“What I promise buzzed and what I promise sober are two different things, my dear! Yes, yes, of course, certainly! Next month!”",
-                  "bold": false,
-                  "italic": false,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                }
-              ]
-            },
-            {
-              "id": "yana-docx-p0008",
-              "text": "Shrub bugs his eyes out at me and nods rapidly. ",
-              "kind": "body",
-              "runs": [
-                {
-                  "text": "Shrub bugs his eyes out at me and nods rapidly. ",
+                  "text": "By the way, speaking of her father, she would see him soon. Zhenia pulled herself together and accompanied everyone first to bury the ashes, then to the funeral reception. It’s rare that you can look at all your relatives at the same time. In a stroke of bad luck, at the reception, she and her father sat across from each other. Her father ate for three, and Zhenia watched with disgust as he devoured pirozhki with meat, with apple, with cabbage, not caring which was which. They had already been sitting for several hours at the restaurant, which looked straight out the nineties, with wooden tables and benches on which were seated in a row all their distant relatives: Aunt Lyuba with her bright pink lipstick and her eyes overlined in black; Uncle Gena the drunkard; Lyuba’s sister Sveta—all hardly any relations at all, who knows how many times removed. Zhenia absently reached into her purse for her phone to distract herself from the company by scrolling social media. And discovered that the hat was missing!",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -265,12 +308,22 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0014",
-              "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods.",
+              "id": "story-02-p0011",
+              "text": "Speaking of her father, she would see him soon. Zhenya pulled herself together and went along with everyone else, first to bury the ashes and then to the memorial meal. A rare chance to look at all the relatives at once. Just her luck, at the memorial meal she and her father ended up sitting across from each other. He ate enough for three; Zhenya watched in disgust as he wolfed down pirozhki—meat, apple, cabbage, all mixed together.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods."
+                  "text": "Speaking of her father, she would see him soon. Zhenya pulled herself together and went along with everyone else, first to bury the ashes and then to the memorial meal. A rare chance to look at all the relatives at once. Just her luck, at the memorial meal she and her father ended up sitting across from each other. He ate enough for three; Zhenya watched in disgust as he wolfed down pirozhki—meat, apple, cabbage, all mixed together."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0012",
+              "text": "They had been sitting in this restaurant for several hours already. Everything in it looked straight out of the nineties: wooden tables and benches, with their distant relatives sitting all in a row—Aunt Lyuba with bright pink lipstick and black eyeliner, booze-soaked Uncle Gena, her sister Sveta (barely even a relation). Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And discovered the hat wasn't there!",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "They had been sitting in this restaurant for several hours already. Everything in it looked straight out of the nineties: wooden tables and benches, with their distant relatives sitting all in a row—Aunt Lyuba with bright pink lipstick and black eyeliner, booze-soaked Uncle Gena, her sister Sveta (barely even a relation). Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And discovered the hat wasn't there!"
                 }
               ]
             }
@@ -282,12 +335,22 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0014",
-              "text": "— A promise I make tipsy and a promise I make sober are two different promises, my dear! Yes, yes, of course, absolutely! Next month for sure! — Bush bulges his eyes and nods in little jerks.",
+              "id": "story-02-p0011",
+              "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— A promise I make tipsy and a promise I make sober are two different promises, my dear! Yes, yes, of course, absolutely! Next month for sure! — Bush bulges his eyes and nods in little jerks."
+                  "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0012",
+              "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!"
                 }
               ]
             }
@@ -297,9 +360,9 @@
     },
     {
       "id": "example-3",
-      "title": "Stage invitation",
+      "title": "Names and mistaken identity",
       "alignmentGroupNumbers": [
-        9
+        19
       ],
       "versions": [
         {
@@ -308,12 +371,22 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0017",
-              "text": "— Да не на спектакль, а за сцену, отмечать премьеру!",
+              "id": "story-02-p0025",
+              "text": "— Ох, — мужик и как будто очнулся, — ты и правда не Анька! А похожа со спины, тоже худая, мелкая. И еще у Аньки шапка похожая.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Да не на спектакль, а за сцену, отмечать премьеру!"
+                  "text": "— Ох, — мужик и как будто очнулся, — ты и правда не Анька! А похожа со спины, тоже худая, мелкая. И еще у Аньки шапка похожая."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0026",
+              "text": "Оставшуюся дорогу Женя проклинала шапку. А шапка не оставалась в долгу — кололась так, что хотелось сорвать ее с головы и выкинуть в первую попавшуюся урну.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Оставшуюся дорогу Женя проклинала шапку. А шапка не оставалась в долгу — кололась так, что хотелось сорвать ее с головы и выкинуть в первую попавшуюся урну."
                 }
               ]
             }
@@ -325,12 +398,29 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0011",
-              "text": "“Not to a play, but on stage, to celebrate a premiere!”",
+              "id": "yana-docx-p0026",
+              "text": "“Oh!” the man seemed to snap back to reality. “You really aren’t An’ka! But from the back, you really do look like her, just as small and shrimpy. And An’ka has a similar hat.”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Not to a play, but on stage, to celebrate a premiere!”",
+                  "text": "“Oh!” the man seemed to snap back to reality. “You really aren’t An’ka! But from the back, you really do look like her, just as small and shrimpy. And An’ka has a similar hat.”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0027",
+              "text": "The rest of the walk home, Zhenia cursed the hat. And the hat fought back: it was so prickly that she wanted to tear it from her head and throw it in the first available trash can. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The rest of the walk home, Zhenia cursed the hat. And the hat fought back: it was so prickly that she wanted to tear it from her head and throw it in the first available trash can. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -349,12 +439,22 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0017",
-              "text": "\"Not to a play—backstage, to celebrate the premiere!\"",
+              "id": "story-02-p0025",
+              "text": "\"Oh,\" the guy said, as if snapping out of a daze. \"You really aren't Anka! Sure look like her from behind, though—skinny and small, too. And Anka's got a similar hat.\"",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"Not to a play—backstage, to celebrate the premiere!\""
+                  "text": "\"Oh,\" the guy said, as if snapping out of a daze. \"You really aren't Anka! Sure look like her from behind, though—skinny and small, too. And Anka's got a similar hat.\""
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0026",
+              "text": "For the rest of the way, Zhenya cursed the hat. And the hat gave as good as it got—it prickled so badly that she wanted to tear it off her head and throw it into the first trash can she saw.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "For the rest of the way, Zhenya cursed the hat. And the hat gave as good as it got—it prickled so badly that she wanted to tear it off her head and throw it into the first trash can she saw."
                 }
               ]
             }
@@ -366,12 +466,22 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0017",
-              "text": "— You invited me backstage, to celebrate opening night!",
+              "id": "story-02-p0025",
+              "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— You invited me backstage, to celebrate opening night!"
+                  "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”"
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0026",
+              "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed."
                 }
               ]
             }
@@ -381,10 +491,11 @@
     },
     {
       "id": "example-4",
-      "title": "Town and character",
+      "title": "The hat’s voice and the cold",
       "alignmentGroupNumbers": [
-        17,
-        18
+        23,
+        24,
+        25
       ],
       "versions": [
         {
@@ -393,32 +504,32 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0030",
-              "text": "— Наш город — это пупырка. Мы все живем на каком-то пятачке: тут школа, тут и вуз, тут же работа и библиотека, музей и театр, а на горе кладбище. Учись, работай, окультуривайся и умри, — говорю я Дрюне.",
+              "id": "story-02-p0030",
+              "text": "Женя встала утром, будто с похмелья, голова болела от вчерашних слез. Съела безвкусный завтрак, приняла душ, сделала укладку… Перед выходом из дома возникла шальная мысль: а может ну ее, шапку эту? Не надевать сегодня? Словно предчувствуя предательство, шапка одиноко лежала на комоде, угрожающе свесившись вниз. «Вот сброшусь прямо на грязные ботинки, будешь знать!» Женя решила, что шапка ее раздражает и она оставит ее дома, но перед тем сверится с прогнозом погоды.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Наш город — это пупырка. Мы все живем на каком-то пятачке: тут школа, тут и вуз, тут же работа и библиотека, музей и театр, а на горе кладбище. Учись, работай, окультуривайся и умри, — говорю я Дрюне."
+                  "text": "Женя встала утром, будто с похмелья, голова болела от вчерашних слез. Съела безвкусный завтрак, приняла душ, сделала укладку… Перед выходом из дома возникла шальная мысль: а может ну ее, шапку эту? Не надевать сегодня? Словно предчувствуя предательство, шапка одиноко лежала на комоде, угрожающе свесившись вниз. «Вот сброшусь прямо на грязные ботинки, будешь знать!» Женя решила, что шапка ее раздражает и она оставит ее дома, но перед тем сверится с прогнозом погоды."
                 }
               ]
             },
             {
-              "id": "story-01-p0031",
-              "text": "— А ты принцесса Пупырка.[1]",
+              "id": "story-02-p0031",
+              "text": "«Даже не думай идти без шапки», — прокомментировала мама внутри ее головы.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— А ты принцесса Пупырка.[1]"
+                  "text": "«Даже не думай идти без шапки», — прокомментировала мама внутри ее головы."
                 }
               ]
             },
             {
-              "id": "story-01-p0048",
-              "text": "[1] Мультсериал «Время приключений».",
-              "kind": "note",
+              "id": "story-02-p0032",
+              "text": "И была права — на улице было минус десять. Да, еще вчера был только легкий морозец, но чего она хотела, когда зима в разгаре. Женя обулась, надела куртку, попрощалась с укладкой и натянула шапку. Затем повернулась к двери, чтобы выходить, и почувствовала, что на что-то наступила.",
+              "kind": "body",
               "runs": [
                 {
-                  "text": "[1] Мультсериал «Время приключений»."
+                  "text": "И была права — на улице было минус десять. Да, еще вчера был только легкий морозец, но чего она хотела, когда зима в разгаре. Женя обулась, надела куртку, попрощалась с укладкой и натянула шапку. Затем повернулась к двери, чтобы выходить, и почувствовала, что на что-то наступила."
                 }
               ]
             }
@@ -430,12 +541,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0025",
-              "text": "“Our city is a bubble. It’s like we all live on a little pimple of land: the school’s right here, the university’s right there, so is your job and the library and the museum and the theater, and up the hill is the cemetery. Get educated, work, get some culture, and die,” I say to Drunya. ",
+              "id": "yana-docx-p0031",
+              "text": "Zhenia woke up in the morning as if with a hangover, her head aching from yesterday’s tears. She ate a flavorless breakfast, took a shower, styled her hair…Before exiting the house, a reckless thought crossed her mind: what if she just said screw the hat? And didn’t wear it today? As if sensing the betrayal, the hat hung forlornly on the chest of drawers, hanging down ominously. ",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Our city is a bubble. It’s like we all live on a little pimple of land: the school’s right here, the university’s right there, so is your job and the library and the museum and the theater, and up the hill is the cemetery. Get educated, work, get some culture, and die,” I say to Drunya. ",
+                  "text": "Zhenia woke up in the morning as if with a hangover, her head aching from yesterday’s tears. She ate a flavorless breakfast, took a shower, styled her hair…Before exiting the house, a reckless thought crossed her mind: what if she just said screw the hat? And didn’t wear it today? As if sensing the betrayal, the hat hung forlornly on the chest of drawers, hanging down ominously. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -447,12 +558,63 @@
               ]
             },
             {
-              "id": "yana-docx-p0026",
-              "text": "“And you’re Princess Bubblegum.”",
+              "id": "yana-docx-p0032",
+              "text": "“I’ll go and fall right into the dirty boots, then you’ll see!”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“And you’re Princess Bubblegum.”",
+                  "text": "“I’ll go and fall right into the dirty boots, then you’ll see!”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0033",
+              "text": "Zhenia decided that the hat was irritating her and that she would leave it at home but decided to check the weather forecast first. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Zhenia decided that the hat was irritating her and that she would leave it at home but decided to check the weather forecast first. ",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0034",
+              "text": "“Don’t even think about leaving the house without a hat,” Mama commentated in her head. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“Don’t even think about leaving the house without a hat,” Mama commentated in her head. ",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0035",
+              "text": "And she was right—it was ten below outside (fourteen degrees Fahrenheit). Sure, just yesterday, there had been nothing but a mild frost, but what did she expect, when winter was in full swing? Zhenia put on her shoes and jacket, bid farewell to her styled hair, and pulled on the hat. Then she turned towards the door to exit and felt something beneath her foot. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "And she was right—it was ten below outside (fourteen degrees Fahrenheit). Sure, just yesterday, there had been nothing but a mild frost, but what did she expect, when winter was in full swing? Zhenia put on her shoes and jacket, bid farewell to her styled hair, and pulled on the hat. Then she turned towards the door to exit and felt something beneath her foot. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -471,32 +633,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0030",
-              "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya.",
+              "id": "story-02-p0030",
+              "text": "Zhenya got up in the morning as if she had a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, styled her hair... Right before heading out, a wild thought crossed her mind: why not just forget this hat? Not wear it today? As if sensing betrayal, the hat lay all alone on the dresser, hanging menacingly over the edge. \"I'll throw myself straight down onto the dirty boots—then you'll be sorry!\" Zhenya decided the hat irritated her and she would leave it at home, though first she would check the weather forecast.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya."
+                  "text": "Zhenya got up in the morning as if she had a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, styled her hair... Right before heading out, a wild thought crossed her mind: why not just forget this hat? Not wear it today? As if sensing betrayal, the hat lay all alone on the dresser, hanging menacingly over the edge. \"I'll throw myself straight down onto the dirty boots—then you'll be sorry!\" Zhenya decided the hat irritated her and she would leave it at home, though first she would check the weather forecast."
                 }
               ]
             },
             {
-              "id": "story-01-p0031",
-              "text": "\"And you're Lumpy Space Princess.\"[1]",
+              "id": "story-02-p0031",
+              "text": "\"Don't even think about going out without a hat,\" Mom commented inside her head.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"And you're Lumpy Space Princess.\"[1]"
+                  "text": "\"Don't even think about going out without a hat,\" Mom commented inside her head."
                 }
               ]
             },
             {
-              "id": "story-01-p0048",
-              "text": "[1] The animated series Adventure Time.",
-              "kind": "note",
+              "id": "story-02-p0032",
+              "text": "And she was right—it was minus ten outside. Yes, just yesterday there had been only a light frost, but what did she expect with winter in full swing? Zhenya slipped into her boots, put on her jacket, said goodbye to her hairstyle, and pulled on the hat. Then she turned toward the door to leave and felt herself step on something.",
+              "kind": "body",
               "runs": [
                 {
-                  "text": "[1] The animated series Adventure Time."
+                  "text": "And she was right—it was minus ten outside. Yes, just yesterday there had been only a light frost, but what did she expect with winter in full swing? Zhenya slipped into her boots, put on her jacket, said goodbye to her hairstyle, and pulled on the hat. Then she turned toward the door to leave and felt herself step on something."
                 }
               ]
             }
@@ -508,32 +670,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0030",
-              "text": "— Our town is a lump. We all live on this one little patch of ground. There’s school, there’s university, there’s work and the library, the museum and the theater, and up on the hill there’s the cemetery. Get educated, get a job, get cultured, and die, I tell Dryunya.",
+              "id": "story-02-p0030",
+              "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Our town is a lump. We all live on this one little patch of ground. There’s school, there’s university, there’s work and the library, the museum and the theater, and up on the hill there’s the cemetery. Get educated, get a job, get cultured, and die, I tell Dryunya."
+                  "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast."
                 }
               ]
             },
             {
-              "id": "story-01-p0031",
-              "text": "— And you’re Princess Lump.[1]",
+              "id": "story-02-p0031",
+              "text": "“Don’t even think about going out without a hat,” Mom said inside her head.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— And you’re Princess Lump.[1]"
+                  "text": "“Don’t even think about going out without a hat,” Mom said inside her head."
                 }
               ]
             },
             {
-              "id": "story-01-p0048",
-              "text": "[1] The animated series “Adventure Time.”",
-              "kind": "note",
+              "id": "story-02-p0032",
+              "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something.",
+              "kind": "body",
               "runs": [
                 {
-                  "text": "[1] The animated series “Adventure Time.”"
+                  "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something."
                 }
               ]
             }
@@ -543,9 +705,9 @@
     },
     {
       "id": "example-5",
-      "title": "Repeated motif",
+      "title": "Anger and warmth",
       "alignmentGroupNumbers": [
-        20
+        41
       ],
       "versions": [
         {
@@ -554,22 +716,12 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0033",
-              "text": "— Ты тоже. Пупыришься чего-то.",
+              "id": "story-02-p0048",
+              "text": "Шапка, похоже, тоже злилась на Женю, потому и создавала ей все эти неприятности. А с другой стороны, думала Женя, шапка — просто предмет, она не может злиться. Значит, это, наоборот, Женя злится на шапку. Да и понятно, за что. За то, что она досталась ей такой страшной ценой, за то, что теперь она осталась совсем одна, а кроме шапки у нее, считай, не осталось ничего по-настоящему теплого в этом мире.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Ты тоже. Пупыришься чего-то."
-                }
-              ]
-            },
-            {
-              "id": "story-01-p0034",
-              "text": "Я вскакиваю, его «Витязь» звякает и разливается темным пятном под лавочку. Мне бы не хотелось быть принцессой Пупыркой! Где мой Валинор? Наверное, он желтый с белым, там есть пилястры, коринфские капители и творцы под знаком солнца вдохновенно взирают вперед.",
-              "kind": "body",
-              "runs": [
-                {
-                  "text": "Я вскакиваю, его «Витязь» звякает и разливается темным пятном под лавочку. Мне бы не хотелось быть принцессой Пупыркой! Где мой Валинор? Наверное, он желтый с белым, там есть пилястры, коринфские капители и творцы под знаком солнца вдохновенно взирают вперед."
+                  "text": "Шапка, похоже, тоже злилась на Женю, потому и создавала ей все эти неприятности. А с другой стороны, думала Женя, шапка — просто предмет, она не может злиться. Значит, это, наоборот, Женя злится на шапку. Да и понятно, за что. За то, что она досталась ей такой страшной ценой, за то, что теперь она осталась совсем одна, а кроме шапки у нее, считай, не осталось ничего по-настоящему теплого в этом мире."
                 }
               ]
             }
@@ -581,29 +733,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0028",
-              "text": "“You are, too. Sorry to burst that bubble of yours.”",
+              "id": "yana-docx-p0051",
+              "text": "The hat, it seemed, was also angry at Zhenia, which is why it was causing all these problems. On the other hand, thought Zhenia, the hat was just an object, so it couldn’t be angry. That meant that it was actually the reverse, that Zhenia was the one angry at the hat. And it was obvious what for: that she had gotten it at such a terrible cost, that she was left all alone now, that, besides the hat, she had pretty much nothing truly warm left in the world. ",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“You are, too. Sorry to burst that bubble of yours.”",
-                  "bold": false,
-                  "italic": false,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                }
-              ]
-            },
-            {
-              "id": "yana-docx-p0029",
-              "text": "I jump up, his Vityaz clinks and spills in a dark puddle under the bench. I didn’t want to be Princess Bubblegum! Where is my Valinor? I bet it is all yellow and white, with pilasters and Corinthian orders and great masters who gaze ahead, full of inspiration, under the sign of the sun. ",
-              "kind": "body",
-              "runs": [
-                {
-                  "text": "I jump up, his Vityaz clinks and spills in a dark puddle under the bench. I didn’t want to be Princess Bubblegum! Where is my Valinor? I bet it is all yellow and white, with pilasters and Corinthian orders and great masters who gaze ahead, full of inspiration, under the sign of the sun. ",
+                  "text": "The hat, it seemed, was also angry at Zhenia, which is why it was causing all these problems. On the other hand, thought Zhenia, the hat was just an object, so it couldn’t be angry. That meant that it was actually the reverse, that Zhenia was the one angry at the hat. And it was obvious what for: that she had gotten it at such a terrible cost, that she was left all alone now, that, besides the hat, she had pretty much nothing truly warm left in the world. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -622,22 +757,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0033",
-              "text": "\"So are you. Getting all lumpy for some reason.\"",
+              "id": "story-02-p0048",
+              "text": "The hat, it seemed, was angry at Zhenya too, which was why it kept causing her all this trouble. On the other hand, Zhenya thought, the hat was just an object—it couldn’t be angry. Which meant it was the other way around: it was Zhenya who was angry at the hat. And it was obvious why. Because it had come to her at such a terrible price, because now she was completely alone, and aside from the hat, she had practically nothing truly warm left in this world.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"So are you. Getting all lumpy for some reason.\""
-                }
-              ]
-            },
-            {
-              "id": "story-01-p0034",
-              "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration.",
-              "kind": "body",
-              "runs": [
-                {
-                  "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration."
+                  "text": "The hat, it seemed, was angry at Zhenya too, which was why it kept causing her all this trouble. On the other hand, Zhenya thought, the hat was just an object—it couldn’t be angry. Which meant it was the other way around: it was Zhenya who was angry at the hat. And it was obvious why. Because it had come to her at such a terrible price, because now she was completely alone, and aside from the hat, she had practically nothing truly warm left in this world."
                 }
               ]
             }
@@ -649,22 +774,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0033",
-              "text": "— So are you. All puffed up and lumpy.",
+              "id": "story-02-p0048",
+              "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— So are you. All puffed up and lumpy."
-                }
-              ]
-            },
-            {
-              "id": "story-01-p0034",
-              "text": "I spring to my feet. His Vityaz clinks and spills into a dark patch under the bench. I wouldn’t want to be Princess Lump! Where’s my Valinor? It’s probably yellow and white, with pilasters and Corinthian capitals, and creators beneath the sign of the sun gazing ahead, full of inspiration.",
-              "kind": "body",
-              "runs": [
-                {
-                  "text": "I spring to my feet. His Vityaz clinks and spills into a dark patch under the bench. I wouldn’t want to be Princess Lump! Where’s my Valinor? It’s probably yellow and white, with pilasters and Corinthian capitals, and creators beneath the sign of the sun gazing ahead, full of inspiration."
+                  "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world."
                 }
               ]
             }
@@ -674,9 +789,11 @@
     },
     {
       "id": "example-6",
-      "title": "Lyrical ending",
+      "title": "Permission and ending",
       "alignmentGroupNumbers": [
-        28
+        43,
+        44,
+        45
       ],
       "versions": [
         {
@@ -685,22 +802,32 @@
           "language": "ru",
           "paragraphs": [
             {
-              "id": "story-01-p0044",
-              "text": "— Дядь Вить, функция убивает человека.",
+              "id": "story-02-p0050",
+              "text": "Женя то прижимала маму к себе, то отталкивала, плакала и причитала: «Мама, прости меня, отпусти меня. Пожалуйста, разреши мне снять шапку». Мама хмурилась, спорила и сердилась. Но наконец сказала: «Разрешаю».",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Дядь Вить, функция убивает человека."
+                  "text": "Женя то прижимала маму к себе, то отталкивала, плакала и причитала: «Мама, прости меня, отпусти меня. Пожалуйста, разреши мне снять шапку». Мама хмурилась, спорила и сердилась. Но наконец сказала: «Разрешаю»."
                 }
               ]
             },
             {
-              "id": "story-01-p0045",
-              "text": "Звенящий корабль домчал меня до бессмертных земель, я ощутила безумный триумф, когда солнцеликие посмотрели на меня, заметили меня, принцессу Пупырчатого королевства, застрявшую где-то между Казанью и Самарой, а жители моего королевства — Куст, Орфей, Диплодок и Черепавел остались сидеть на пригорке далекой Пупырки… Как я буду жить вдали от Пупырки?",
+              "id": "story-02-p0051",
+              "text": "Когда Женя поправилась, то вместе с Олей и шапкой поехала на кладбище. Они долго смотрели на мамину фотографию. Стальной взгляд матери сильно контрастировал с ее уютно-круглым лицом. Женя сняла шапку и положила на могилу.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Звенящий корабль домчал меня до бессмертных земель, я ощутила безумный триумф, когда солнцеликие посмотрели на меня, заметили меня, принцессу Пупырчатого королевства, застрявшую где-то между Казанью и Самарой, а жители моего королевства — Куст, Орфей, Диплодок и Черепавел остались сидеть на пригорке далекой Пупырки… Как я буду жить вдали от Пупырки?"
+                  "text": "Когда Женя поправилась, то вместе с Олей и шапкой поехала на кладбище. Они долго смотрели на мамину фотографию. Стальной взгляд матери сильно контрастировал с ее уютно-круглым лицом. Женя сняла шапку и положила на могилу."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0052",
+              "text": "Шапка выглядела совершенно обыкновенной, успокоившейся.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Шапка выглядела совершенно обыкновенной, успокоившейся."
                 }
               ]
             }
@@ -712,12 +839,12 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "yana-docx-p0039",
-              "text": "“Uncle Vitya, I don’t want to be a cog in the machine.”",
+              "id": "yana-docx-p0053",
+              "text": "Zhenia alternately pressed Mama to herself and pushed her away, crying and lamenting, “Mama, forgive me, let me go. Please, give me permission to take off the hat.” Mama furrowed her brows, argued, got angry. But finally said, “You have my permission.”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Uncle Vitya, I don’t want to be a cog in the machine.”",
+                  "text": "Zhenia alternately pressed Mama to herself and pushed her away, crying and lamenting, “Mama, forgive me, let me go. Please, give me permission to take off the hat.” Mama furrowed her brows, argued, got angry. But finally said, “You have my permission.”",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -729,12 +856,12 @@
               ]
             },
             {
-              "id": "yana-docx-p0040",
-              "text": "The Last Ship, far bells ringing, bore me to the Undying Lands, and I felt a mad triumph when the sun-faced ones looked at me, when they noticed me—me, the princess of Bubble kingdom, stuck somewhere between Kazan and Samara, while the citizens of my kingdom, Shrub, Orpheus, the Diplodocus, Moskolya, remained sitting on a hillock in distant Bubbleland…how shall I live so far from Bubbleland?",
+              "id": "yana-docx-p0054",
+              "text": "When Zhenia got better, she, along with Olya and the hat, went to the cemetery. The looked for a long time at Mama’s photograph. Her mother’s steely gaze was a stark contrast to her comfortably rounded face. Zhenia took off the hat and placed it on the grave. ",
               "kind": "body",
               "runs": [
                 {
-                  "text": "The Last Ship, far bells ringing, bore me to the Undying Lands, and I felt a mad triumph when the sun-faced ones looked at me, when they noticed me—me,",
+                  "text": "When Zhenia got better, she, along with Olya and the hat, went to the cemetery. The looked for a long time at Mama’s photograph. Her mother’s steely gaze was a stark contrast to her comfortably rounded face. Zhenia took off the hat and placed it on the grave. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -742,59 +869,16 @@
                   "verticalAlign": "baseline",
                   "fontFamily": "Times New Roman",
                   "fontSizePt": 12
-                },
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0055",
+              "text": "The hat looked completely settled and ordinary. ",
+              "kind": "body",
+              "runs": [
                 {
-                  "text": " ",
-                  "bold": false,
-                  "italic": true,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                },
-                {
-                  "text": "the princess of Bubble kingdom, stuck somewhere between Kazan and Samara, while the citizens of my kingdom, Shrub, Orpheus, the Diplodocus, Moskolya, remained sitting on a hillock in distant Bubbleland…how",
-                  "bold": false,
-                  "italic": false,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                },
-                {
-                  "text": " ",
-                  "bold": false,
-                  "italic": true,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                },
-                {
-                  "text": "shall I",
-                  "bold": false,
-                  "italic": false,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                },
-                {
-                  "text": " ",
-                  "bold": false,
-                  "italic": true,
-                  "underline": false,
-                  "strike": false,
-                  "verticalAlign": "baseline",
-                  "fontFamily": "Times New Roman",
-                  "fontSizePt": 12
-                },
-                {
-                  "text": "live so far from Bubbleland?",
+                  "text": "The hat looked completely settled and ordinary. ",
                   "bold": false,
                   "italic": false,
                   "underline": false,
@@ -813,22 +897,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0044",
-              "text": "\"Uncle Vitya, function kills a person.\"",
+              "id": "story-02-p0050",
+              "text": "Zhenya kept pulling Mom close and pushing her away, crying and wailing, “Mom, forgive me, let me go. Please, give me permission to take off the hat.” Mom frowned, argued, and grew angry. But finally she said, “You have my permission.”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "\"Uncle Vitya, function kills a person.\""
+                  "text": "Zhenya kept pulling Mom close and pushing her away, crying and wailing, “Mom, forgive me, let me go. Please, give me permission to take off the hat.” Mom frowned, argued, and grew angry. But finally she said, “You have my permission.”"
                 }
               ]
             },
             {
-              "id": "story-01-p0045",
-              "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?",
+              "id": "story-02-p0051",
+              "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and laid it on the grave.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?"
+                  "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and laid it on the grave."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0052",
+              "text": "The hat looked completely ordinary, at peace.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The hat looked completely ordinary, at peace."
                 }
               ]
             }
@@ -840,22 +934,32 @@
           "language": "en",
           "paragraphs": [
             {
-              "id": "story-01-p0044",
-              "text": "— Uncle Vitya, a function kills the person.",
+              "id": "story-02-p0050",
+              "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”",
               "kind": "body",
               "runs": [
                 {
-                  "text": "— Uncle Vitya, a function kills the person."
+                  "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”"
                 }
               ]
             },
             {
-              "id": "story-01-p0045",
-              "text": "The ringing ship whisked me to the Undying Lands. I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of the Lumpy Kingdom stranded somewhere between Kazan and Samara, while the inhabitants of my kingdom, Bush, Orpheus, Diplodocus, and Turtlepavel, stayed sitting on a hillock in the faraway Lump… How am I going to live so far from the Lump?",
+              "id": "story-02-p0051",
+              "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "The ringing ship whisked me to the Undying Lands. I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of the Lumpy Kingdom stranded somewhere between Kazan and Samara, while the inhabitants of my kingdom, Bush, Orpheus, Diplodocus, and Turtlepavel, stayed sitting on a hillock in the faraway Lump… How am I going to live so far from the Lump?"
+                  "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave."
+                }
+              ]
+            },
+            {
+              "id": "story-02-p0052",
+              "text": "The hat looked perfectly ordinary, at peace.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The hat looked perfectly ordinary, at peace."
                 }
               ]
             }
@@ -865,485 +969,525 @@
     }
   ],
   "fullNeon": {
-    "title": "Lumpy",
+    "title": "The Damned Hat",
     "paragraphs": [
       {
-        "id": "story-01-p0001",
-        "text": "Lumpy",
+        "id": "story-02-p0001",
+        "text": "The Damned Hat",
         "kind": "heading",
         "runs": [
           {
-            "text": "Lumpy"
+            "text": "The Damned Hat"
           }
         ]
       },
       {
-        "id": "story-01-p0002",
-        "text": "My neighbor Bush drinks a lot and often goes on drinking binges. At those times, his beard and thinning mop of hair really do take on the shape of a bush—sticking out in every direction like the boxelder maple in our courtyard in spring. That's when Bush is especially theatrical. Even on his way down the stairs to Gulliver for a bottle, he recites endless monologues from memory, and sometimes dialogues in two voices. From what I could make out, it was definitely Hamlet, Tsar Fyodor Ioannovich, and the Fool from King Lear.",
+        "id": "story-02-p0002",
+        "text": "\"Here, a gift for you. Never take it off,\" Mom said with a smile, as if joking.",
         "kind": "body",
         "runs": [
           {
-            "text": "My neighbor Bush drinks a lot and often goes on drinking binges. At those times, his beard and thinning mop of hair really do take on the shape of a bush—sticking out in every direction like the boxelder maple in our courtyard in spring. That's when Bush is especially theatrical. Even on his way down the stairs to Gulliver for a bottle, he recites endless monologues from memory, and sometimes dialogues in two voices. From what I could make out, it was definitely Hamlet, Tsar Fyodor Ioannovich, and the Fool from King Lear."
+            "text": "\"Here, a gift for you. Never take it off,\" Mom said with a smile, as if joking."
           }
         ]
       },
       {
-        "id": "story-01-p0003",
-        "text": "Bush drags a pair of torn rubber slippers worn over wool socks (he looks after his health) across the chipped floor of our stairwell, and bellows in his trained voice, and flings an arm overhead, and freezes on the half-landing, and bulges his eyes somewhere toward the Rostelecom junction box. The Moscow Art Theatre pause ends; Bush shuffles on, crying out and gesticulating, slams the door, and the stairwell one-man show is over. On stage, Bush is completely different: he's a prima, a star, the central figure. He's especially good at comedies.",
+        "id": "story-02-p0003",
+        "text": "Zhenya laughed through her tears. She pictured herself never actually taking off this warm hat Mom had knitted. Not in summer, not in the bathroom, not in the apartment.",
         "kind": "body",
         "runs": [
           {
-            "text": "Bush drags a pair of torn rubber slippers worn over wool socks (he looks after his health) across the chipped floor of our stairwell, and bellows in his trained voice, and flings an arm overhead, and freezes on the half-landing, and bulges his eyes somewhere toward the Rostelecom junction box. The Moscow Art Theatre pause ends; Bush shuffles on, crying out and gesticulating, slams the door, and the stairwell one-man show is over. On stage, Bush is completely different: he's a prima, a star, the central figure. He's especially good at comedies."
+            "text": "Zhenya laughed through her tears. She pictured herself never actually taking off this warm hat Mom had knitted. Not in summer, not in the bathroom, not in the apartment."
           }
         ]
       },
       {
-        "id": "story-01-p0004",
-        "text": "He's small, skinny, and ridiculous, yet the moment he starts acting, he's pure power, the true master of the role—he molds the role to himself, it bends to him of its own accord, he takes over the character like Venom, and before you know it you can't picture Richard II with any face or body other than Bush's. But after those powerful theatrical highs, Bush gets hit with brutal comedowns. He goes into withdrawal, screams in a voice not his own out on the balcony, and blasts nineties pop for the whole courtyard.",
+        "id": "story-02-p0004",
+        "text": "Mom left instructions to be cremated and died of cancer at the beginning of winter. Rationally, Zhenya understood that her parents' apartment was full of Mom's things, that the hat wasn't the last thing left of her. But when the coffin rolled into the mouth of the furnace, she dug her fingers into the white yarn.",
         "kind": "body",
         "runs": [
           {
-            "text": "He's small, skinny, and ridiculous, yet the moment he starts acting, he's pure power, the true master of the role—he molds the role to himself, it bends to him of its own accord, he takes over the character like Venom, and before you know it you can't picture Richard II with any face or body other than Bush's. But after those powerful theatrical highs, Bush gets hit with brutal comedowns. He goes into withdrawal, screams in a voice not his own out on the balcony, and blasts nineties pop for the whole courtyard."
+            "text": "Mom left instructions to be cremated and died of cancer at the beginning of winter. Rationally, Zhenya understood that her parents' apartment was full of Mom's things, that the hat wasn't the last thing left of her. But when the coffin rolled into the mouth of the furnace, she dug her fingers into the white yarn."
           }
         ]
       },
       {
-        "id": "story-01-p0005",
-        "text": "Sometimes I check up on him, peek through the perpetually open door of his pad, and shout from the hallway: \"You alive?\" One day he was smoking by the entrance, rumpled, puffy, in some ratty old duds. He says, \"That's the thing about theater. You go out there, try it once—that's it, impossible to stop. Applause at the curtain call is like a bottle to an alcoholic. You're not living your own life. You test yourself through the role, and the role through yourself.\"",
+        "id": "story-02-p0005",
+        "text": "The hat looked like a child's—baggy, with a jaunty pom-pom. Truth be told, it wasn't quite Zhenya's size, a little too big, but what could you do? You couldn't very well alter a sacred object.",
         "kind": "body",
         "runs": [
           {
-            "text": "Sometimes I check up on him, peek through the perpetually open door of his pad, and shout from the hallway: \"You alive?\" One day he was smoking by the entrance, rumpled, puffy, in some ratty old duds. He says, \"That's the thing about theater. You go out there, try it once—that's it, impossible to stop. Applause at the curtain call is like a bottle to an alcoholic. You're not living your own life. You test yourself through the role, and the role through yourself.\""
+            "text": "The hat looked like a child's—baggy, with a jaunty pom-pom. Truth be told, it wasn't quite Zhenya's size, a little too big, but what could you do? You couldn't very well alter a sacred object."
           }
         ]
       },
       {
-        "id": "story-01-p0006",
-        "text": "Sometimes Orpheus comes over—Uncle Misha, that is. They're thick as thieves whenever their drinking binges coincide, though otherwise they don't much care for each other. Uncle Misha is no ordinary sort either: he graduated from the conservatory, he sings bass, and he once had a double bass, though these days he takes a pass. All he does is wake us up at five in the morning when he warms up his bass... Uncle Misha is homeless. They assigned him a room in a communal flat in the building across the way; he works as a janitor and sings loudly. His bellowing especially grates on another neighbor of ours—Diplodocus.",
+        "id": "story-02-p0006",
+        "text": "Zhenya thought about this, sobbing in the crematorium restroom and wiping her face with gray toilet paper. She thought about Mom, about how she would live without her now. At eighteen, Zhenya knew she couldn't.",
         "kind": "body",
         "runs": [
           {
-            "text": "Sometimes Orpheus comes over—Uncle Misha, that is. They're thick as thieves whenever their drinking binges coincide, though otherwise they don't much care for each other. Uncle Misha is no ordinary sort either: he graduated from the conservatory, he sings bass, and he once had a double bass, though these days he takes a pass. All he does is wake us up at five in the morning when he warms up his bass... Uncle Misha is homeless. They assigned him a room in a communal flat in the building across the way; he works as a janitor and sings loudly. His bellowing especially grates on another neighbor of ours—Diplodocus."
+            "text": "Zhenya thought about this, sobbing in the crematorium restroom and wiping her face with gray toilet paper. She thought about Mom, about how she would live without her now. At eighteen, Zhenya knew she couldn't."
           }
         ]
       },
       {
-        "id": "story-01-p0007",
-        "text": "That's what the kids call her, for her long neck and tiny face. To the grown-ups she's Marilyn Monroe, because she has a similar hairstyle, except she isn't blonde, she's gray-haired. They say she's the granddaughter of a regional Party secretary, went to ballet school, and even has awards—though generally speaking, she's crazy. How she went crazy nobody knows; it happened a very long time ago, but she always walks up to girls and young women wearing tights and makeup and tells them they'll definitely get raped, \"the usual way or in the back passage.\"",
+        "id": "story-02-p0007",
+        "text": "It was Mom—and only Mom—who had raised her; there had been no daycare or nannies. Besides learning to read and write, Zhenya took dance lessons, played chess, and studied English. And all of this before she even started school. Mom monitored her health, dressing her in three layers of clothing no matter the season. Because she overheated, Zhenya sometimes fell ill, after which it was immediately concluded that her health was weak, and a doctor was summoned.",
         "kind": "body",
         "runs": [
           {
-            "text": "That's what the kids call her, for her long neck and tiny face. To the grown-ups she's Marilyn Monroe, because she has a similar hairstyle, except she isn't blonde, she's gray-haired. They say she's the granddaughter of a regional Party secretary, went to ballet school, and even has awards—though generally speaking, she's crazy. How she went crazy nobody knows; it happened a very long time ago, but she always walks up to girls and young women wearing tights and makeup and tells them they'll definitely get raped, \"the usual way or in the back passage.\""
+            "text": "It was Mom—and only Mom—who had raised her; there had been no daycare or nannies. Besides learning to read and write, Zhenya took dance lessons, played chess, and studied English. And all of this before she even started school. Mom monitored her health, dressing her in three layers of clothing no matter the season. Because she overheated, Zhenya sometimes fell ill, after which it was immediately concluded that her health was weak, and a doctor was summoned."
           }
         ]
       },
       {
-        "id": "story-01-p0008",
-        "text": "She's come up to me too; she's harmless—the main thing is never, under any circumstances, to answer her. Once I did answer her, and Diplodocus followed me all the way to the store, dancing along with a sidestep and laughing: \"Any second now, you'll see, right this second for sure.\" I had to pull a little trick Dryunya taught me—he lives in the same building as her, and it's what his mom used to do: \"I'm calling the loony bin!\" While I was poking at my phone, Diplodocus vanished.",
+        "id": "story-02-p0008",
+        "text": "Zhenya went to a fee-paying college, and when the time came, Mom found her daughter a job at the reception desk of a business center. \"It's a very simple job. You just have to do what you're so good at—be an obedient girl.\" Her mother was one of her supervisors; she handled personnel and monitored exactly what her daughter wore to work, what color her nails were, and whether her makeup was too bright. You could be fired for any infraction, and her mother kept repeating that if Zhenya made a mistake, she—her mother—would be in for it right away.",
         "kind": "body",
         "runs": [
           {
-            "text": "She's come up to me too; she's harmless—the main thing is never, under any circumstances, to answer her. Once I did answer her, and Diplodocus followed me all the way to the store, dancing along with a sidestep and laughing: \"Any second now, you'll see, right this second for sure.\" I had to pull a little trick Dryunya taught me—he lives in the same building as her, and it's what his mom used to do: \"I'm calling the loony bin!\" While I was poking at my phone, Diplodocus vanished."
+            "text": "Zhenya went to a fee-paying college, and when the time came, Mom found her daughter a job at the reception desk of a business center. \"It's a very simple job. You just have to do what you're so good at—be an obedient girl.\" Her mother was one of her supervisors; she handled personnel and monitored exactly what her daughter wore to work, what color her nails were, and whether her makeup was too bright. You could be fired for any infraction, and her mother kept repeating that if Zhenya made a mistake, she—her mother—would be in for it right away."
           }
         ]
       },
       {
-        "id": "story-01-p0009",
-        "text": "She dances along gracefully, of course, despite her age—no wonder she has some award or other. Bush has an award too—the \"Playact\" Award—and Uncle Misha has the \"Orpheus\" Award, which is cooler, so Bush doesn't much care for him. Quite the opera and ballet theater, and all right in our courtyard.",
+        "id": "story-02-p0009",
+        "text": "Mom also kept repeating that her daughter needed to think about getting married, so there would be someone to take care of her when Mom and Dad were gone.",
         "kind": "body",
         "runs": [
           {
-            "text": "She dances along gracefully, of course, despite her age—no wonder she has some award or other. Bush has an award too—the \"Playact\" Award—and Uncle Misha has the \"Orpheus\" Award, which is cooler, so Bush doesn't much care for him. Quite the opera and ballet theater, and all right in our courtyard."
+            "text": "Mom also kept repeating that her daughter needed to think about getting married, so there would be someone to take care of her when Mom and Dad were gone."
           }
         ]
       },
       {
-        "id": "story-01-p0010",
-        "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis.",
+        "id": "story-02-p0010",
+        "text": "For Zhenya's father, work always came first. He was constantly going away on business trips and bringing back porcelain dolls for Zhenya. A whole cabinet of empty-eyed beauties in different little outfits still stood in their home. Sometimes Zhenya thought that she herself was just the same kind of doll to Dad. Still, he took his duties as head of the family seriously; she and Mom always had everything they needed.",
         "kind": "body",
         "runs": [
           {
-            "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis."
+            "text": "For Zhenya's father, work always came first. He was constantly going away on business trips and bringing back porcelain dolls for Zhenya. A whole cabinet of empty-eyed beauties in different little outfits still stood in their home. Sometimes Zhenya thought that she herself was just the same kind of doll to Dad. Still, he took his duties as head of the family seriously; she and Mom always had everything they needed."
           }
         ]
       },
       {
-        "id": "story-01-p0011",
-        "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right.",
+        "id": "story-02-p0011",
+        "text": "Speaking of her father, she would see him soon. Zhenya pulled herself together and went along with everyone else, first to bury the ashes and then to the memorial meal. A rare chance to look at all the relatives at once. Just her luck, at the memorial meal she and her father ended up sitting across from each other. He ate enough for three; Zhenya watched in disgust as he wolfed down pirozhki—meat, apple, cabbage, all mixed together.",
         "kind": "body",
         "runs": [
           {
-            "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right."
+            "text": "Speaking of her father, she would see him soon. Zhenya pulled herself together and went along with everyone else, first to bury the ashes and then to the memorial meal. A rare chance to look at all the relatives at once. Just her luck, at the memorial meal she and her father ended up sitting across from each other. He ate enough for three; Zhenya watched in disgust as he wolfed down pirozhki—meat, apple, cabbage, all mixed together."
           }
         ]
       },
       {
-        "id": "story-01-p0012",
-        "text": "For years, Bush had promised to take me with him to the theater for a premiere afterparty. In the end, the afterparty turned out to be nowhere near as grand and exciting as he'd described it. Maybe I should've just been boozing?",
+        "id": "story-02-p0012",
+        "text": "They had been sitting in this restaurant for several hours already. Everything in it looked straight out of the nineties: wooden tables and benches, with their distant relatives sitting all in a row—Aunt Lyuba with bright pink lipstick and black eyeliner, booze-soaked Uncle Gena, her sister Sveta (barely even a relation). Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And discovered the hat wasn't there!",
         "kind": "body",
         "runs": [
           {
-            "text": "For years, Bush had promised to take me with him to the theater for a premiere afterparty. In the end, the afterparty turned out to be nowhere near as grand and exciting as he'd described it. Maybe I should've just been boozing?"
+            "text": "They had been sitting in this restaurant for several hours already. Everything in it looked straight out of the nineties: wooden tables and benches, with their distant relatives sitting all in a row—Aunt Lyuba with bright pink lipstick and black eyeliner, booze-soaked Uncle Gena, her sister Sveta (barely even a relation). Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And discovered the hat wasn't there!"
           }
         ]
       },
       {
-        "id": "story-01-p0013",
-        "text": "\"Uncle Vitya, you yourself promised to invite me, didn't you?\"",
+        "id": "story-02-p0013",
+        "text": "Zhenya had left it at the crematorium. She hastily said goodbye to everyone—including her father, who didn't even seem to stop eating—took a taxi, and went back. They didn't want to let her in because the crematorium was already closing; she barely managed to convince security. The hat was lying in the restroom, by the sink, right where she had left it. \"I almost lost you!\" Zhenya thought, as if it were alive, and in response the hat hung indifferently in her hand.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Uncle Vitya, you yourself promised to invite me, didn't you?\""
+            "text": "Zhenya had left it at the crematorium. She hastily said goodbye to everyone—including her father, who didn't even seem to stop eating—took a taxi, and went back. They didn't want to let her in because the crematorium was already closing; she barely managed to convince security. The hat was lying in the restroom, by the sink, right where she had left it. \"I almost lost you!\" Zhenya thought, as if it were alive, and in response the hat hung indifferently in her hand."
           }
         ]
       },
       {
-        "id": "story-01-p0014",
-        "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods.",
+        "id": "story-02-p0014",
+        "text": "\"What would Mom say about this? That I'm always losing everything, that you always have to keep a close eye on me,\" Zhenya thought with a sigh and headed home.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods."
+            "text": "\"What would Mom say about this? That I'm always losing everything, that you always have to keep a close eye on me,\" Zhenya thought with a sigh and headed home."
           }
         ]
       },
       {
-        "id": "story-01-p0015",
-        "text": "\"Your next month passed two years ago.\" I don't back down.",
+        "id": "story-02-p0015",
+        "text": "She lived in a rented apartment. It was about ten metro stops straight down the line from the crematorium to her place. By the time Zhenya reached her station and came out onto the street, it was already dark. She looked at the electronic display at the bus stop: the bus was 15 minutes away. It was getting colder and colder standing still, so Zhenya decided to walk.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Your next month passed two years ago.\" I don't back down."
+            "text": "She lived in a rented apartment. It was about ten metro stops straight down the line from the crematorium to her place. By the time Zhenya reached her station and came out onto the street, it was already dark. She looked at the electronic display at the bus stop: the bus was 15 minutes away. It was getting colder and colder standing still, so Zhenya decided to walk."
           }
         ]
       },
       {
-        "id": "story-01-p0016",
-        "text": "\"And which play did I invite you to?\"",
+        "id": "story-02-p0016",
+        "text": "\"Anka! Stop right there, you bitch!\"",
         "kind": "body",
         "runs": [
           {
-            "text": "\"And which play did I invite you to?\""
+            "text": "\"Anka! Stop right there, you bitch!\""
           }
         ]
       },
       {
-        "id": "story-01-p0017",
-        "text": "\"Not to a play—backstage, to celebrate the premiere!\"",
+        "id": "story-02-p0017",
+        "text": "Zhenya was a little frightened, but she kept walking—she wasn't Anka, after all, so the shout was meant for someone else. But then the voice came from behind her again.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Not to a play—backstage, to celebrate the premiere!\""
+            "text": "Zhenya was a little frightened, but she kept walking—she wasn't Anka, after all, so the shout was meant for someone else. But then the voice came from behind her again."
           }
         ]
       },
       {
-        "id": "story-01-p0018",
-        "text": "\"Well, the premiere's next season! In September! Much Ado About Nothing—be sure to come!\"",
+        "id": "story-02-p0018",
+        "text": "\"Stop, I'm talking to you!\" And at that very second, someone's hand grabbed her.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Well, the premiere's next season! In September! Much Ado About Nothing—be sure to come!\""
+            "text": "\"Stop, I'm talking to you!\" And at that very second, someone's hand grabbed her."
           }
         ]
       },
       {
-        "id": "story-01-p0019",
-        "text": "\"Uncle Vitya, your premiere of Khlestakov is tomorrow! You have the lead role!\"",
+        "id": "story-02-p0019",
+        "text": "She turned around and saw a person of no fixed address.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Uncle Vitya, your premiere of Khlestakov is tomorrow! You have the lead role!\""
+            "text": "She turned around and saw a person of no fixed address."
           }
         ]
       },
       {
-        "id": "story-01-p0020",
-        "text": "Bush let out a doomed sigh and decided to grasp at straws:",
+        "id": "story-02-p0020",
+        "text": "\"Give me my money back.\"",
         "kind": "body",
         "runs": [
           {
-            "text": "Bush let out a doomed sigh and decided to grasp at straws:"
+            "text": "\"Give me my money back.\""
           }
         ]
       },
       {
-        "id": "story-01-p0021",
-        "text": "\"And will your Dryunya let you go? Should we ask him? Everyone over there is pretty hot-blooded, you know!\"",
+        "id": "story-02-p0021",
+        "text": "Zhenya was taken aback.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"And will your Dryunya let you go? Should we ask him? Everyone over there is pretty hot-blooded, you know!\""
+            "text": "Zhenya was taken aback."
           }
         ]
       },
       {
-        "id": "story-01-p0022",
-        "text": "\"If you take responsibility for me, he will.\"",
+        "id": "story-02-p0022",
+        "text": "\"What money?\"",
         "kind": "body",
         "runs": [
           {
-            "text": "\"If you take responsibility for me, he will.\""
+            "text": "\"What money?\""
           }
         ]
       },
       {
-        "id": "story-01-p0023",
-        "text": "I don't know why I wanted so badly to get backstage at the \"Drama,\" with the gilded Goncharov quote across its facade. I already knew all the theater characters anyway! Luiza Ivanovna is the most decorated, the oldest, the sole winner of the Golden Mask in the entire region—a true empress. She was invited to Moscow several times. Bush was invited too, back when he was young, but he decided he wanted to be a big fish in a small pond. That's what I think, anyway, because he never says so out loud; instead our conversations usually go like this: \"I want to move to Moscow.\"",
+        "id": "story-02-p0023",
+        "text": "\"The money you borrowed from me! So you drank it all away, huh?\"",
         "kind": "body",
         "runs": [
           {
-            "text": "I don't know why I wanted so badly to get backstage at the \"Drama,\" with the gilded Goncharov quote across its facade. I already knew all the theater characters anyway! Luiza Ivanovna is the most decorated, the oldest, the sole winner of the Golden Mask in the entire region—a true empress. She was invited to Moscow several times. Bush was invited too, back when he was young, but he decided he wanted to be a big fish in a small pond. That's what I think, anyway, because he never says so out loud; instead our conversations usually go like this: \"I want to move to Moscow.\""
+            "text": "\"The money you borrowed from me! So you drank it all away, huh?\""
           }
         ]
       },
       {
-        "id": "story-01-p0024",
-        "text": "— \"To that Lit Institute of yours? Don't want to study philology here?\" — \"I don't like kids.\" — \"And I don't like Moscow.\"",
+        "id": "story-02-p0024",
+        "text": "\"I don't even drink!\" Zhenya yelled, shaking off the unwashed hand.",
         "kind": "body",
         "runs": [
           {
-            "text": "— \"To that Lit Institute of yours? Don't want to study philology here?\" — \"I don't like kids.\" — \"And I don't like Moscow.\""
+            "text": "\"I don't even drink!\" Zhenya yelled, shaking off the unwashed hand."
           }
         ]
       },
       {
-        "id": "story-01-p0025",
-        "text": "Uncle Lyosha likes kids; he was invited to the back rooms of the \"Drama\" too. He used to host a TV show called \"Tales After Tales,\" and kids wrote him sackfuls of letters and sent drawings. But his show, like so many others, ended, and he fell into a real depression. There he is, sitting in the corner, quietly drinking. Across from him is the young, loud actor Lebedev, who dreams of becoming a director; he's already enrolled in a correspondence program in Moscow.",
+        "id": "story-02-p0025",
+        "text": "\"Oh,\" the guy said, as if snapping out of a daze. \"You really aren't Anka! Sure look like her from behind, though—skinny and small, too. And Anka's got a similar hat.\"",
         "kind": "body",
         "runs": [
           {
-            "text": "Uncle Lyosha likes kids; he was invited to the back rooms of the \"Drama\" too. He used to host a TV show called \"Tales After Tales,\" and kids wrote him sackfuls of letters and sent drawings. But his show, like so many others, ended, and he fell into a real depression. There he is, sitting in the corner, quietly drinking. Across from him is the young, loud actor Lebedev, who dreams of becoming a director; he's already enrolled in a correspondence program in Moscow."
+            "text": "\"Oh,\" the guy said, as if snapping out of a daze. \"You really aren't Anka! Sure look like her from behind, though—skinny and small, too. And Anka's got a similar hat.\""
           }
         ]
       },
       {
-        "id": "story-01-p0026",
-        "text": "Next to him is Cherepavel, the only painter in town, squinting his narrow eyes, tugging at his curly hair, and listening in silence to Lebedev's proposals that he paint the sets for the play \"About Irons.\" At Luiza Ivanovna's feet, Masha smiles modestly—she plays all the children, Poor Liza, and the Snow Maiden. The actor Ugolny is arguing loudly with Bush about \"the spectator who sticks his nose where it doesn't belong\"; they're reading comments on VK.",
+        "id": "story-02-p0026",
+        "text": "For the rest of the way, Zhenya cursed the hat. And the hat gave as good as it got—it prickled so badly that she wanted to tear it off her head and throw it into the first trash can she saw.",
         "kind": "body",
         "runs": [
           {
-            "text": "Next to him is Cherepavel, the only painter in town, squinting his narrow eyes, tugging at his curly hair, and listening in silence to Lebedev's proposals that he paint the sets for the play \"About Irons.\" At Luiza Ivanovna's feet, Masha smiles modestly—she plays all the children, Poor Liza, and the Snow Maiden. The actor Ugolny is arguing loudly with Bush about \"the spectator who sticks his nose where it doesn't belong\"; they're reading comments on VK."
+            "text": "For the rest of the way, Zhenya cursed the hat. And the hat gave as good as it got—it prickled so badly that she wanted to tear it off her head and throw it into the first trash can she saw."
           }
         ]
       },
       {
-        "id": "story-01-p0027",
-        "text": "I remember Ugolny back when he was young and played the hind legs of the horse in a production based on Yershov; now he's old and plays King Stag. Yulia, who collected all the bouquets in the auditorium, joins the argument; she calls the spectator a \"theatergoer\" and believes all spectators are wonderful and the kindest of people. Lebedev dashes out to the nearest store for champagne.",
+        "id": "story-02-p0027",
+        "text": "Mom's voice sounded in her head: \"Of course, if you go traipsing around dark alleys at night, you're going to run into God knows who.\"",
         "kind": "body",
         "runs": [
           {
-            "text": "I remember Ugolny back when he was young and played the hind legs of the horse in a production based on Yershov; now he's old and plays King Stag. Yulia, who collected all the bouquets in the auditorium, joins the argument; she calls the spectator a \"theatergoer\" and believes all spectators are wonderful and the kindest of people. Lebedev dashes out to the nearest store for champagne."
+            "text": "Mom's voice sounded in her head: \"Of course, if you go traipsing around dark alleys at night, you're going to run into God knows who.\""
           }
         ]
       },
       {
-        "id": "story-01-p0028",
-        "text": "Cherepavel breaks free and heads off somewhere with Masha; about fifteen minutes later Lebedev returns, then Masha and Cherepavel, and this scene ends with Bush winning our argument about the spiritual and the physical.",
+        "id": "story-02-p0028",
+        "text": "\"Honestly, Mom. I'm actually coming home from your funeral,\" Zhenya thought forlornly.",
         "kind": "body",
         "runs": [
           {
-            "text": "Cherepavel breaks free and heads off somewhere with Masha; about fifteen minutes later Lebedev returns, then Masha and Cherepavel, and this scene ends with Bush winning our argument about the spiritual and the physical."
+            "text": "\"Honestly, Mom. I'm actually coming home from your funeral,\" Zhenya thought forlornly."
           }
         ]
       },
       {
-        "id": "story-01-p0029",
-        "text": "I'd like to leave, because a dreamy, anxious poetess fits right into their company. We're sitting by the entrance as the evening deepens into blue, slipping altogether into blackness. Everyone rejoices in the unpredictable warmth of the night: midges beat against the streetlamp, tapping out a rhythm on the hot glass, crickets chirr mournfully from their hiding places, the maples rustle their carved crowns, Dryunya drinks \"Vityaz,\" and all of it merges into sad farewell poetry.",
+        "id": "story-02-p0029",
+        "text": "For several days she didn't leave the apartment. But she had an interview scheduled for Friday. Several months before Mom's death, already sensing that staying in her old position would be unbearable, Zhenya had decided to find a completely different kind of job. It was related to her education in journalism—copywriting. The employer had clearly taken note of her diploma and was favorably disposed toward her.",
         "kind": "body",
         "runs": [
           {
-            "text": "I'd like to leave, because a dreamy, anxious poetess fits right into their company. We're sitting by the entrance as the evening deepens into blue, slipping altogether into blackness. Everyone rejoices in the unpredictable warmth of the night: midges beat against the streetlamp, tapping out a rhythm on the hot glass, crickets chirr mournfully from their hiding places, the maples rustle their carved crowns, Dryunya drinks \"Vityaz,\" and all of it merges into sad farewell poetry."
+            "text": "For several days she didn't leave the apartment. But she had an interview scheduled for Friday. Several months before Mom's death, already sensing that staying in her old position would be unbearable, Zhenya had decided to find a completely different kind of job. It was related to her education in journalism—copywriting. The employer had clearly taken note of her diploma and was favorably disposed toward her."
           }
         ]
       },
       {
-        "id": "story-01-p0030",
-        "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya.",
+        "id": "story-02-p0030",
+        "text": "Zhenya got up in the morning as if she had a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, styled her hair... Right before heading out, a wild thought crossed her mind: why not just forget this hat? Not wear it today? As if sensing betrayal, the hat lay all alone on the dresser, hanging menacingly over the edge. \"I'll throw myself straight down onto the dirty boots—then you'll be sorry!\" Zhenya decided the hat irritated her and she would leave it at home, though first she would check the weather forecast.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya."
+            "text": "Zhenya got up in the morning as if she had a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, styled her hair... Right before heading out, a wild thought crossed her mind: why not just forget this hat? Not wear it today? As if sensing betrayal, the hat lay all alone on the dresser, hanging menacingly over the edge. \"I'll throw myself straight down onto the dirty boots—then you'll be sorry!\" Zhenya decided the hat irritated her and she would leave it at home, though first she would check the weather forecast."
           }
         ]
       },
       {
-        "id": "story-01-p0031",
-        "text": "\"And you're Lumpy Space Princess.\"[1]",
+        "id": "story-02-p0031",
+        "text": "\"Don't even think about going out without a hat,\" Mom commented inside her head.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"And you're Lumpy Space Princess.\"[1]"
+            "text": "\"Don't even think about going out without a hat,\" Mom commented inside her head."
           }
         ]
       },
       {
-        "id": "story-01-p0032",
-        "text": "\"She's too pretentious.\"",
+        "id": "story-02-p0032",
+        "text": "And she was right—it was minus ten outside. Yes, just yesterday there had been only a light frost, but what did she expect with winter in full swing? Zhenya slipped into her boots, put on her jacket, said goodbye to her hairstyle, and pulled on the hat. Then she turned toward the door to leave and felt herself step on something.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"She's too pretentious.\""
+            "text": "And she was right—it was minus ten outside. Yes, just yesterday there had been only a light frost, but what did she expect with winter in full swing? Zhenya slipped into her boots, put on her jacket, said goodbye to her hairstyle, and pulled on the hat. Then she turned toward the door to leave and felt herself step on something."
           }
         ]
       },
       {
-        "id": "story-01-p0033",
-        "text": "\"So are you. Getting all lumpy for some reason.\"",
+        "id": "story-02-p0033",
+        "text": "It was the pom-pom! It had come off. Zhenya picked it up nervously, then risked a look in the mirror. Without the pom-pom, the hat looked awful, as if something were missing from her head. Wear a different hat? Leave this one at home anyway?",
         "kind": "body",
         "runs": [
           {
-            "text": "\"So are you. Getting all lumpy for some reason.\""
+            "text": "It was the pom-pom! It had come off. Zhenya picked it up nervously, then risked a look in the mirror. Without the pom-pom, the hat looked awful, as if something were missing from her head. Wear a different hat? Leave this one at home anyway?"
           }
         ]
       },
       {
-        "id": "story-01-p0034",
-        "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration.",
+        "id": "story-02-p0034",
+        "text": "Suddenly Mom's face appeared before her in the finest detail: \"Well, are you going to give up just like that?\" Flustered, Zhenya kicked off her boots and ran to look for a needle and thread.",
         "kind": "body",
         "runs": [
           {
-            "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration."
+            "text": "Suddenly Mom's face appeared before her in the finest detail: \"Well, are you going to give up just like that?\" Flustered, Zhenya kicked off her boots and ran to look for a needle and thread."
           }
         ]
       },
       {
-        "id": "story-01-p0035",
-        "text": "\"Mom, I need to leave.\" I race up the stairs to my floor.",
+        "id": "story-02-p0035",
+        "text": "She deftly sewed the pom-pom back in place, flew out the door, and raced to the bus stop. Unfortunately, when she was almost there, she saw the very bus she’d planned to take pulling away. Zhenya looked at her watch. The next one wouldn’t come for another twenty minutes. She decided to forget it and headed home—if she was going to be that late, there was no point in going, just wasting her own time and other people’s.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Mom, I need to leave.\" I race up the stairs to my floor."
+            "text": "She deftly sewed the pom-pom back in place, flew out the door, and raced to the bus stop. Unfortunately, when she was almost there, she saw the very bus she’d planned to take pulling away. Zhenya looked at her watch. The next one wouldn’t come for another twenty minutes. She decided to forget it and headed home—if she was going to be that late, there was no point in going, just wasting her own time and other people’s."
           }
         ]
       },
       {
-        "id": "story-01-p0036",
-        "text": "\"Where to?\"",
+        "id": "story-02-p0036",
+        "text": "“So you just didn’t go?” asked Olya, whom Zhenya had called when she was already home. “You could’ve let them know—why give up so quickly?”",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Where to?\""
+            "text": "“So you just didn’t go?” asked Olya, whom Zhenya had called when she was already home. “You could’ve let them know—why give up so quickly?”"
           }
         ]
       },
       {
-        "id": "story-01-p0037",
-        "text": "\"West, like the elves—through the Grey Havens to the sea, across the sea to the Undying Lands...\"",
+        "id": "story-02-p0037",
+        "text": "“I don’t even know,” Zhenya replied in a deflated voice, turning the pom-pom over in her hands. It had come off again when she tried to take off the hat. “By the way, do you know how to sew huge wool balls onto hats?”",
         "kind": "body",
         "runs": [
           {
-            "text": "\"West, like the elves—through the Grey Havens to the sea, across the sea to the Undying Lands...\""
+            "text": "“I don’t even know,” Zhenya replied in a deflated voice, turning the pom-pom over in her hands. It had come off again when she tried to take off the hat. “By the way, do you know how to sew huge wool balls onto hats?”"
           }
         ]
       },
       {
-        "id": "story-01-p0038",
-        "text": "\"To Moscow, or what?\"",
+        "id": "story-02-p0038",
+        "text": "Instead of answering, Olya told her she happened to be throwing a party at her apartment that night. She understood completely, she said—Zhenya was grieving—but maybe she’d want to take her mind off things.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"To Moscow, or what?\""
+            "text": "Instead of answering, Olya told her she happened to be throwing a party at her apartment that night. She understood completely, she said—Zhenya was grieving—but maybe she’d want to take her mind off things."
           }
         ]
       },
       {
-        "id": "story-01-p0039",
-        "text": "I want to get into the Lit Institute. To stand across from the creators under the sign of the sun on the yellow-and-white facade with pilasters, leave Lumpy Kingdom behind, become the fair Galadriel. Life here in Lumpy does you, to put it in Diplodocus's words, \"the usual way or in the back passage,\" and everything has its pros and cons.",
+        "id": "story-02-p0039",
+        "text": "Zhenya didn’t feel like going anywhere, but she knew that if she didn’t, she’d spend the whole evening lying there sobbing over Mom—and over the interview that never happened.",
         "kind": "body",
         "runs": [
           {
-            "text": "I want to get into the Lit Institute. To stand across from the creators under the sign of the sun on the yellow-and-white facade with pilasters, leave Lumpy Kingdom behind, become the fair Galadriel. Life here in Lumpy does you, to put it in Diplodocus's words, \"the usual way or in the back passage,\" and everything has its pros and cons."
+            "text": "Zhenya didn’t feel like going anywhere, but she knew that if she didn’t, she’d spend the whole evening lying there sobbing over Mom—and over the interview that never happened."
           }
         ]
       },
       {
-        "id": "story-01-p0040",
-        "text": "In the morning, Bush crawled out of a hangover haze:",
+        "id": "story-02-p0040",
+        "text": "When Zhenya appeared on Olya’s doorstep wearing the hat without its pom-pom, neither of them could keep from laughing. Olya armed herself with a needle and thread while Zhenya poured her heart out about Mom and her injunction regarding the hat. By the time Olya had restored the hat’s integrity, guests were beginning to arrive.",
         "kind": "body",
         "runs": [
           {
-            "text": "In the morning, Bush crawled out of a hangover haze:"
+            "text": "When Zhenya appeared on Olya’s doorstep wearing the hat without its pom-pom, neither of them could keep from laughing. Olya armed herself with a needle and thread while Zhenya poured her heart out about Mom and her injunction regarding the hat. By the time Olya had restored the hat’s integrity, guests were beginning to arrive."
           }
         ]
       },
       {
-        "id": "story-01-p0041",
-        "text": "\"Lyubochka went on maternity leave. Want to take her place?\"",
+        "id": "story-02-p0041",
+        "text": "The party went on late; they danced, and Zhenya distracted herself by reading Tarot cards for her former classmates. When it was time to leave, she threw on her puffer jacket, hopped into her boots, and… couldn’t find the hat.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Lyubochka went on maternity leave. Want to take her place?\""
+            "text": "The party went on late; they danced, and Zhenya distracted herself by reading Tarot cards for her former classmates. When it was time to leave, she threw on her puffer jacket, hopped into her boots, and… couldn’t find the hat."
           }
         ]
       },
       {
-        "id": "story-01-p0042",
-        "text": "\"Who is she?\"",
+        "id": "story-02-p0042",
+        "text": "“Just don’t tell me you went and lost it after all,” Mom immediately commented inside her head.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Who is she?\""
+            "text": "“Just don’t tell me you went and lost it after all,” Mom immediately commented inside her head."
           }
         ]
       },
       {
-        "id": "story-01-p0043",
-        "text": "\"Why, our minister's secretary. I'll arrange it! Mikhan sang on the same stage with her in Novy Gorod twenty years ago—she's a choir singer, you know.\"",
+        "id": "story-02-p0043",
+        "text": "She and Olya threw everything they had into the search. They turned the entryway upside down, sent the remaining guests into an uproar, and then began texting and repeatedly calling those who had already left. Just as the tension reached the breaking point, with Zhenya already crying in despair and Olya solemnly promising to sew her another hat in memory of her mom, one of the girls called.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Why, our minister's secretary. I'll arrange it! Mikhan sang on the same stage with her in Novy Gorod twenty years ago—she's a choir singer, you know.\""
+            "text": "She and Olya threw everything they had into the search. They turned the entryway upside down, sent the remaining guests into an uproar, and then began texting and repeatedly calling those who had already left. Just as the tension reached the breaking point, with Zhenya already crying in despair and Olya solemnly promising to sew her another hat in memory of her mom, one of the girls called."
           }
         ]
       },
       {
-        "id": "story-01-p0044",
-        "text": "\"Uncle Vitya, function kills a person.\"",
+        "id": "story-02-p0044",
+        "text": "“Yeah, sorry, I’m the one who took it!”",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Uncle Vitya, function kills a person.\""
+            "text": "“Yeah, sorry, I’m the one who took it!”"
           }
         ]
       },
       {
-        "id": "story-01-p0045",
-        "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?",
+        "id": "story-02-p0045",
+        "text": "Zhenya listened grimly to the carefree little voice on speakerphone.",
         "kind": "body",
         "runs": [
           {
-            "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?"
+            "text": "Zhenya listened grimly to the carefree little voice on speakerphone."
           }
         ]
       },
       {
-        "id": "story-01-p0046",
-        "text": "\"Bush, what will happen if I stay?\"",
+        "id": "story-02-p0046",
+        "text": "“The thing is, I have the exact same one, literally identical. I only noticed when I got home that I have two hats now.”",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Bush, what will happen if I stay?\""
+            "text": "“The thing is, I have the exact same one, literally identical. I only noticed when I got home that I have two hats now.”"
           }
         ]
       },
       {
-        "id": "story-01-p0047",
-        "text": "\"Until you grow up, we'll stroll and laugh, and when you grow up, you'll decide for yourself whether you're Lumpy or Galadriel. Either way, I love you!\"",
+        "id": "story-02-p0047",
+        "text": "Defeated and upset, Zhenya walked home in the minus-ten cold without a hat. In her head, Mom didn’t even comment—she was so displeased with Zhenya that she had nothing to say.",
         "kind": "body",
         "runs": [
           {
-            "text": "\"Until you grow up, we'll stroll and laugh, and when you grow up, you'll decide for yourself whether you're Lumpy or Galadriel. Either way, I love you!\""
+            "text": "Defeated and upset, Zhenya walked home in the minus-ten cold without a hat. In her head, Mom didn’t even comment—she was so displeased with Zhenya that she had nothing to say."
           }
         ]
       },
       {
-        "id": "story-01-p0048",
-        "text": "[1] The animated series Adventure Time.",
-        "kind": "note",
+        "id": "story-02-p0048",
+        "text": "The hat, it seemed, was angry at Zhenya too, which was why it kept causing her all this trouble. On the other hand, Zhenya thought, the hat was just an object—it couldn’t be angry. Which meant it was the other way around: it was Zhenya who was angry at the hat. And it was obvious why. Because it had come to her at such a terrible price, because now she was completely alone, and aside from the hat, she had practically nothing truly warm left in this world.",
+        "kind": "body",
         "runs": [
           {
-            "text": "[1] The animated series Adventure Time."
+            "text": "The hat, it seemed, was angry at Zhenya too, which was why it kept causing her all this trouble. On the other hand, Zhenya thought, the hat was just an object—it couldn’t be angry. Which meant it was the other way around: it was Zhenya who was angry at the hat. And it was obvious why. Because it had come to her at such a terrible price, because now she was completely alone, and aside from the hat, she had practically nothing truly warm left in this world."
+          }
+        ]
+      },
+      {
+        "id": "story-02-p0049",
+        "text": "The next morning Zhenya fell seriously ill. She had a temperature of 39, and all she could do was lie in bed, drifting in and out of sleep. She hallucinated that Mom was right there in the room, asking where her gift was.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "The next morning Zhenya fell seriously ill. She had a temperature of 39, and all she could do was lie in bed, drifting in and out of sleep. She hallucinated that Mom was right there in the room, asking where her gift was."
+          }
+        ]
+      },
+      {
+        "id": "story-02-p0050",
+        "text": "Zhenya kept pulling Mom close and pushing her away, crying and wailing, “Mom, forgive me, let me go. Please, give me permission to take off the hat.” Mom frowned, argued, and grew angry. But finally she said, “You have my permission.”",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Zhenya kept pulling Mom close and pushing her away, crying and wailing, “Mom, forgive me, let me go. Please, give me permission to take off the hat.” Mom frowned, argued, and grew angry. But finally she said, “You have my permission.”"
+          }
+        ]
+      },
+      {
+        "id": "story-02-p0051",
+        "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and laid it on the grave.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and laid it on the grave."
+          }
+        ]
+      },
+      {
+        "id": "story-02-p0052",
+        "text": "The hat looked completely ordinary, at peace.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "The hat looked completely ordinary, at peace."
           }
         ]
       }

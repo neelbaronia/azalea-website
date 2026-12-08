@@ -77,7 +77,7 @@
       button.classList.toggle('active', view === id);
       button.setAttribute('aria-pressed', String(view === id));
     }
-    document.title = view === 'story' ? 'Lumpy · Neon translation · Azalea' : `${example.title} · Translation samples · Azalea`;
+    document.title = view === 'story' ? `${data.fullNeon.title} · Neon translation · Azalea` : `${example.title} · Translation samples · Azalea`;
     renderVersions();
   }
 
@@ -99,7 +99,7 @@
       const response = await fetch('/translation-comparison/site-data.json');
       if (!response.ok) throw new Error('Could not load the translation data.');
       data = await response.json();
-      if (!Array.isArray(data.examples) || data.examples.length !== 6 || data.fullNeon?.paragraphs?.length !== 48) throw new Error('The sample data is incomplete.');
+      if (!Array.isArray(data.examples) || data.examples.length !== 6 || !Number.isInteger(data.story?.sourceParagraphCount) || data.story.sourceParagraphCount < 1 || data.fullNeon?.paragraphs?.length !== data.story.sourceParagraphCount) throw new Error('The sample data is incomplete.');
       const options = data.examples.map((example, index) => {
         const option = document.createElement('option');
         option.value = String(index);
