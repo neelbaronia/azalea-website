@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
           source: "/storyboard-drafts",
           destination: "/storyboard-drafts/index.html",
         },
+        {
+          source: "/translation-comparison",
+          destination: "/translation-comparison/index.html",
+        },
       ],
     };
   },

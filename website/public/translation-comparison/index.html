@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="description" content="A Russian literary translation sample: compare an independently commissioned human translation, Azalea’s Gemini 4 Neon workflow, and a direct GPT-6.2 Sol Ultra translation.">
+  <meta name="theme-color" content="#173f35">
+  <title>Translation samples · Azalea</title>
+  <link rel="icon" href="/translation-comparison/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/translation-comparison/style.css">
+  <script src="/translation-comparison/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#reading">Skip to the translations</a>
+  <header class="site-header">
+    <a class="brand" href="/translation-comparison" aria-label="Azalea translation samples home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M15 32V14M15 23C4 23 4 12 4 12s11 0 11 11ZM15 15C15 4 27 3 27 3s1 12-12 12ZM6 32h19"/></svg><span>azalea</span></a>
+    <span class="header-context">Translation samples</span>
+    <a class="method-link" href="#method">About the versions</a>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow">Russian into English · Literary translation</p>
+        <h1 id="page-title">One story.<br><span>Three approaches.</span></h1>
+        <p class="lede">Read the same passages from <span lang="ru">Пупырка</span> by Tatyana Filatova, translated by a human, our AI workflow, and a direct AI generation.</p>
+      </div>
+      <aside class="intro-note" aria-label="Sample context">
+        <span class="note-label">A sample, before final human editing</span>
+        <p>This is a close look at real translation choices: names, dialogue, cultural references, and voice.</p>
+        <p class="small-note">The English text and original paragraph divisions are retained. Typography is matched across versions.</p>
+      </aside>
+    </section>
+
+    <section class="workspace" id="reading" aria-label="Translation reader">
+      <div class="view-bar">
+        <div class="view-switch" role="group" aria-label="Reading view">
+          <button type="button" class="view-button active" id="compare-view" aria-pressed="true">Compare excerpts</button>
+          <button type="button" class="view-button" id="story-view" aria-pressed="false">Read full Neon story</button>
+        </div>
+        <details class="download-menu">
+          <summary>Download Word docs <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></summary>
+          <div class="download-options">
+            <a href="/translation-comparison/downloads/Neon-Workflow-Translation.docx" download>Full Neon translation <span>.docx</span></a>
+            <a href="/translation-comparison/downloads/Translation-Comparison.docx" download>Six-excerpt comparison <span>.docx</span></a>
+          </div>
+        </details>
+      </div>
+
+      <div id="load-status" class="load-status" role="status">Loading the translations…</div>
+      <div id="compare-panel" hidden>
+        <div class="excerpt-bar">
+          <div class="excerpt-picker">
+            <label class="eyebrow" for="excerpt-select">Explore a passage</label>
+            <div class="select-wrap"><select id="excerpt-select" aria-label="Choose an excerpt"></select><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></div>
+          </div>
+          <div class="excerpt-navigation">
+            <span id="excerpt-count" aria-live="polite"></span>
+            <button type="button" id="previous" aria-label="Previous excerpt"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <button type="button" id="next" aria-label="Next excerpt"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+        </div>
+
+        <details class="source-panel" id="source-panel">
+          <summary><span><span class="source-mark" lang="ru">А</span>Russian original</span><span class="source-action">Read the source <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></span></summary>
+          <div class="source-content prose" id="source-text" lang="ru"></div>
+        </details>
+
+        <div class="mobile-versions" role="group" aria-label="English version to read">
+          <button type="button" data-version="human" aria-pressed="true">Human</button>
+          <button type="button" data-version="neon" aria-pressed="false">Our workflow</button>
+          <button type="button" data-version="direct" aria-pressed="false">Direct GPT</button>
+        </div>
+
+        <div class="comparison-grid" id="comparison-grid">
+          <article class="version-card selected" data-version="human" aria-labelledby="human-title">
+            <header class="version-header"><div class="version-label">Human translation</div><h2 id="human-title">Yana Zlochistaya</h2><p>Independently commissioned</p></header>
+            <div class="prose version-text" id="human-text"></div>
+          </article>
+          <article class="version-card" data-version="neon" aria-labelledby="neon-title">
+            <header class="version-header"><div class="version-label">Azalea workflow</div><h2 id="neon-title">Gemini 4 Neon</h2><p>Whole-story context · Multiple editorial passes</p></header>
+            <div class="prose version-text" id="neon-text"></div>
+          </article>
+          <article class="version-card" data-version="direct" aria-labelledby="direct-title">
+            <header class="version-header"><div class="version-label">Direct model generation</div><h2 id="direct-title">GPT-6.2 Sol</h2><p>Ultra reasoning · Source-only request</p></header>
+            <div class="prose version-text" id="direct-text"></div>
+          </article>
+        </div>
+        <p class="reader-caption">Different renderings are shown as submitted or generated, including naming and paragraph choices. No preference scores or rankings are included.</p>
+      </div>
+
+      <div id="story-panel" hidden>
+        <div class="story-heading"><p class="eyebrow">Azalea workflow · Gemini 4 Neon</p><h2 id="story-title">Lumpy</h2><p>By Tatyana Filatova · <span lang="ru">Пупырка</span></p><span class="story-status">AI output before final human editorial review</span></div>
+        <div class="prose full-story" id="full-story"></div>
+        <p class="story-end">End of the sample</p>
+      </div>
+    </section>
+
+    <section class="method" id="method" aria-labelledby="method-heading">
+      <div class="method-intro"><p class="eyebrow">Context for the comparison</p><h2 id="method-heading">What went into <br>each version?</h2><p>The same story, with different people, models, and processes behind the English.</p></div>
+      <div class="method-content">
+        <div class="method-row"><h3>Human translation</h3><p>Yana Zlochistaya’s independently commissioned translation, reproduced from her submitted Word document with its emphasis and paragraph divisions.</p></div>
+        <div class="method-row"><h3>Azalea workflow</h3><p>Gemini 4 Neon, with xhigh reasoning. The process reads the whole story, creates a name/style register, drafts the English, audits it against Russian, revises, edits the English, and checks against Russian again.</p><p class="method-detail">Frozen December 6, 2026. This is AI-stage output before final human review. Later pipeline improvements have not been applied to this sample.</p></div>
+        <div class="method-row"><h3>Direct GPT generation</h3><p>GPT-6.2 Sol with ultra reasoning, generated December 7, 2026 in a fresh session. It received the complete Russian story and a simple translation request, without either other translation, a shared register, or separate audit and editing stages.</p></div>
+        <div class="comparison-caveat"><h3>How to read this</h3><p>These six excerpts were chosen before the direct GPT generation was completed. They are curated examples, not a random or blinded benchmark. Both the model and the workflow differ, so this comparison cannot isolate the effect of our process or establish a statistical winner.</p></div>
+        <p class="source-credit">Russian source: <a href="https://nm1925.ru/articles/2025/6-2025/pupyrka/" target="_blank" rel="noopener noreferrer"><span lang="ru">Новый мир, №6 (2025)</span></a>. Author: <span lang="ru">Татьяна Филатова</span>.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><span class="footer-brand">azalea</span><p>A literary translation sample · December 2026</p><a href="#page-title">Back to top</a></footer>
+  <noscript><p class="no-script">JavaScript is needed for the comparison reader. You can still <a href="/translation-comparison/downloads/Neon-Workflow-Translation.docx">download the Neon translation</a> or <a href="/translation-comparison/downloads/Translation-Comparison.docx">download the comparison</a>.</p></noscript>
+</body>
+</html>

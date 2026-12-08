@@ -1,0 +1,1352 @@
+{
+  "schemaVersion": 1,
+  "title": "Russian translation comparison",
+  "subtitle": "Selected excerpts from Пупырка by Татьяна Филатова",
+  "intro": "Six examples present the same Russian passages followed by three English versions. The full Neon translation is supplied separately.",
+  "story": {
+    "originalTitle": "Пупырка",
+    "author": "Татьяна Филатова",
+    "authorEnglish": "Tatyana Filatova",
+    "humanTitle": "Bubbleland",
+    "neonTitle": "Lumpy",
+    "directTitle": "Lump",
+    "sourceLanguage": "Russian",
+    "targetLanguage": "English",
+    "sourceUrl": "https://nm1925.ru/articles/2025/6-2025/pupyrka/",
+    "sourceLabel": "Новый мир, №6 (2025)"
+  },
+  "methods": [
+    {
+      "id": "human",
+      "label": "Human translation",
+      "description": "Yana Zlochistaya’s independently commissioned English translation, reproduced from her submitted Word document."
+    },
+    {
+      "id": "neon",
+      "label": "Azalea workflow",
+      "description": "Gemini 4 Neon with xhigh reasoning, using whole-story preparation, drafting, bilingual audits, revision, and English editing. Frozen December 6, 2026; AI output before final human editorial review."
+    },
+    {
+      "id": "direct",
+      "label": "Direct model baseline",
+      "description": "GPT-6.2 Sol with ultra reasoning, generated December 7, 2026 in a fresh source-only session. It received the complete Russian story and a simple translation request, without the other translations, shared register, or separate audit and editing stages."
+    }
+  ],
+  "caveats": [
+    "The excerpts were chosen before the baseline was completed. They are curated editorial examples, not a random evaluation set. Because the model and workflow both differ, this comparison cannot isolate the effect of scaffolding or establish a statistical winner.",
+    "Wording, emphasis, and paragraph divisions are retained. Typography is matched across versions. Publisher notes are reproduced where present. Today’s subsequent pipeline changes have not been rerun on the frozen Neon sample."
+  ],
+  "documentDate": "2026-12-07",
+  "versions": {
+    "human": {
+      "label": "Human translation: Yana Zlochistaya",
+      "translator": "Yana Zlochistaya"
+    },
+    "neon": {
+      "label": "Azalea workflow: Gemini 4 Neon",
+      "model": "gemini-4-neon",
+      "reasoning": "xhigh",
+      "promptVersion": "literary-book-2026-12-05-v2",
+      "frozenDate": "2026-12-06",
+      "humanEditorialReviewComplete": false
+    },
+    "direct": {
+      "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+      "model": "gpt-6.2-sol",
+      "reasoning": "ultra",
+      "generatedDate": "2026-12-07",
+      "sourceOnly": true,
+      "modelVersionSeparatelyReported": false
+    }
+  },
+  "examples": [
+    {
+      "id": "example-1",
+      "title": "Name and wordplay",
+      "alignmentGroupNumbers": [
+        3
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0010",
+              "text": "На соседней улице живет художник Черепавел. Он однажды дошутился, что черепашки, вырастая, становятся черепавлами и теперь сам Черепавел. Премий у него нет, Куст сказал, что у нейросети идей больше, чем у него. Зато у него, как у настоящего мастера, есть периоды, но не запоя, как у Куста, а «рыжий», затем «черный», сейчас вот идет «блондинистый» — все зависит от женщины, с которой он живет. Каждая его женщина на картинах обязательно светлолика и невинна, словно Артемида.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "На соседней улице живет художник Черепавел. Он однажды дошутился, что черепашки, вырастая, становятся черепавлами и теперь сам Черепавел. Премий у него нет, Куст сказал, что у нейросети идей больше, чем у него. Зато у него, как у настоящего мастера, есть периоды, но не запоя, как у Куста, а «рыжий», затем «черный», сейчас вот идет «блондинистый» — все зависит от женщины, с которой он живет. Каждая его женщина на картинах обязательно светлолика и невинна, словно Артемида."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0011",
+              "text": "Мы с Кустом решили, что он ищет в дамах воплощение «чистоты и света», я предполагаю, что Черепавел романтик, а Куст — что импотент. Прав оказался Куст.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Мы с Кустом решили, что он ищет в дамах воплощение «чистоты и света», я предполагаю, что Черепавел романтик, а Куст — что импотент. Прав оказался Куст."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0004",
+              "text": "On the next street over lives the artist Moskolya. He once joked that mosquitoes became moscows when they grew up, which is how he ended up being called Moskolya. He doesn’t have any awards—Shrub said that a neural network has more ideas than he does. But what he does have is Periods, just like a real master, except not of binge-drinking, like Shrub. First was his “Ginger Period,” then “Brunette,” now it’s “Blond”—it all depends on the woman he’s living with at the time. Each woman invariably appears in his paintings radiant and innocent, like Artemis. Shrub and I have decided that he’s searching for the embodiment of purity and light in his dames. I suggest that Moskolya is a romantic; Shrub suggests that he’s impotent. Turned out Shrub is right.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "On the next street over lives the artist Moskolya. He once joked that mosquitoes became moscows when they grew up,",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": " ",
+                  "bold": false,
+                  "italic": true,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": "which is how he ended up being called Moskolya. He doesn’t have any awards—Shrub said that a neural network has more ideas than he does. But what he does have is Periods, just like a real master, except not of binge-drinking, like Shrub. First was his “Ginger Period,” then “Brunette,” now it’s “Blond”—it all depends on the woman he’s living with at the time. Each woman invariably appears in his paintings radiant and innocent, like Artemis. Shrub and I have decided that he’s searching for the embodiment of purity and light in his dames. I suggest that Moskolya is a romantic; Shrub suggests that he’s impotent. Turned out Shrub is right.",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0010",
+              "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0011",
+              "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0010",
+              "text": "On the next street lives a painter named Turtlepavel. He once made the mistake of joking that little turtles grow up to be Turtlepavels, and now he’s Turtlepavel himself. He hasn’t won any prizes. Bush said a neural net has more ideas than he does. He does have periods, though, like any true master. Bush has his drinking periods, and Turtlepavel has his “redhead” period, then his “black-haired” period, and right now he’s in his “blondish” period. It all depends on the woman he’s living with. Every one of his women, in his paintings, is invariably radiant of face and innocent as Artemis.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "On the next street lives a painter named Turtlepavel. He once made the mistake of joking that little turtles grow up to be Turtlepavels, and now he’s Turtlepavel himself. He hasn’t won any prizes. Bush said a neural net has more ideas than he does. He does have periods, though, like any true master. Bush has his drinking periods, and Turtlepavel has his “redhead” period, then his “black-haired” period, and right now he’s in his “blondish” period. It all depends on the woman he’s living with. Every one of his women, in his paintings, is invariably radiant of face and innocent as Artemis."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0011",
+              "text": "Bush and I decided he was looking for the embodiment of “purity and light” in the ladies. I figured Turtlepavel was a romantic, and Bush figured he was impotent. Bush turned out to be right.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Bush and I decided he was looking for the embodiment of “purity and light” in the ladies. I figured Turtlepavel was a romantic, and Bush figured he was impotent. Bush turned out to be right."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-2",
+      "title": "Dialogue",
+      "alignmentGroupNumbers": [
+        6
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0014",
+              "text": "— То, что я обещаю подшофе и на сухую — это разные обещания, деточка! Да, да, конечно, обязательно! В следующем же месяце! — Куст пучит глаза и мелко кивает.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— То, что я обещаю подшофе и на сухую — это разные обещания, деточка! Да, да, конечно, обязательно! В следующем же месяце! — Куст пучит глаза и мелко кивает."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0007",
+              "text": "“What I promise buzzed and what I promise sober are two different things, my dear! Yes, yes, of course, certainly! Next month!”",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“What I promise buzzed and what I promise sober are two different things, my dear! Yes, yes, of course, certainly! Next month!”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0008",
+              "text": "Shrub bugs his eyes out at me and nods rapidly. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Shrub bugs his eyes out at me and nods rapidly. ",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0014",
+              "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0014",
+              "text": "— A promise I make tipsy and a promise I make sober are two different promises, my dear! Yes, yes, of course, absolutely! Next month for sure! — Bush bulges his eyes and nods in little jerks.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— A promise I make tipsy and a promise I make sober are two different promises, my dear! Yes, yes, of course, absolutely! Next month for sure! — Bush bulges his eyes and nods in little jerks."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-3",
+      "title": "Stage invitation",
+      "alignmentGroupNumbers": [
+        9
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0017",
+              "text": "— Да не на спектакль, а за сцену, отмечать премьеру!",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Да не на спектакль, а за сцену, отмечать премьеру!"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0011",
+              "text": "“Not to a play, but on stage, to celebrate a premiere!”",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“Not to a play, but on stage, to celebrate a premiere!”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0017",
+              "text": "\"Not to a play—backstage, to celebrate the premiere!\"",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"Not to a play—backstage, to celebrate the premiere!\""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0017",
+              "text": "— You invited me backstage, to celebrate opening night!",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— You invited me backstage, to celebrate opening night!"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-4",
+      "title": "Town and character",
+      "alignmentGroupNumbers": [
+        17,
+        18
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0030",
+              "text": "— Наш город — это пупырка. Мы все живем на каком-то пятачке: тут школа, тут и вуз, тут же работа и библиотека, музей и театр, а на горе кладбище. Учись, работай, окультуривайся и умри, — говорю я Дрюне.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Наш город — это пупырка. Мы все живем на каком-то пятачке: тут школа, тут и вуз, тут же работа и библиотека, музей и театр, а на горе кладбище. Учись, работай, окультуривайся и умри, — говорю я Дрюне."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0031",
+              "text": "— А ты принцесса Пупырка.[1]",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— А ты принцесса Пупырка.[1]"
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0048",
+              "text": "[1] Мультсериал «Время приключений».",
+              "kind": "note",
+              "runs": [
+                {
+                  "text": "[1] Мультсериал «Время приключений»."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0025",
+              "text": "“Our city is a bubble. It’s like we all live on a little pimple of land: the school’s right here, the university’s right there, so is your job and the library and the museum and the theater, and up the hill is the cemetery. Get educated, work, get some culture, and die,” I say to Drunya. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“Our city is a bubble. It’s like we all live on a little pimple of land: the school’s right here, the university’s right there, so is your job and the library and the museum and the theater, and up the hill is the cemetery. Get educated, work, get some culture, and die,” I say to Drunya. ",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0026",
+              "text": "“And you’re Princess Bubblegum.”",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“And you’re Princess Bubblegum.”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0030",
+              "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0031",
+              "text": "\"And you're Lumpy Space Princess.\"[1]",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"And you're Lumpy Space Princess.\"[1]"
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0048",
+              "text": "[1] The animated series Adventure Time.",
+              "kind": "note",
+              "runs": [
+                {
+                  "text": "[1] The animated series Adventure Time."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0030",
+              "text": "— Our town is a lump. We all live on this one little patch of ground. There’s school, there’s university, there’s work and the library, the museum and the theater, and up on the hill there’s the cemetery. Get educated, get a job, get cultured, and die, I tell Dryunya.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Our town is a lump. We all live on this one little patch of ground. There’s school, there’s university, there’s work and the library, the museum and the theater, and up on the hill there’s the cemetery. Get educated, get a job, get cultured, and die, I tell Dryunya."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0031",
+              "text": "— And you’re Princess Lump.[1]",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— And you’re Princess Lump.[1]"
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0048",
+              "text": "[1] The animated series “Adventure Time.”",
+              "kind": "note",
+              "runs": [
+                {
+                  "text": "[1] The animated series “Adventure Time.”"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-5",
+      "title": "Repeated motif",
+      "alignmentGroupNumbers": [
+        20
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0033",
+              "text": "— Ты тоже. Пупыришься чего-то.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Ты тоже. Пупыришься чего-то."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0034",
+              "text": "Я вскакиваю, его «Витязь» звякает и разливается темным пятном под лавочку. Мне бы не хотелось быть принцессой Пупыркой! Где мой Валинор? Наверное, он желтый с белым, там есть пилястры, коринфские капители и творцы под знаком солнца вдохновенно взирают вперед.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Я вскакиваю, его «Витязь» звякает и разливается темным пятном под лавочку. Мне бы не хотелось быть принцессой Пупыркой! Где мой Валинор? Наверное, он желтый с белым, там есть пилястры, коринфские капители и творцы под знаком солнца вдохновенно взирают вперед."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0028",
+              "text": "“You are, too. Sorry to burst that bubble of yours.”",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“You are, too. Sorry to burst that bubble of yours.”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0029",
+              "text": "I jump up, his Vityaz clinks and spills in a dark puddle under the bench. I didn’t want to be Princess Bubblegum! Where is my Valinor? I bet it is all yellow and white, with pilasters and Corinthian orders and great masters who gaze ahead, full of inspiration, under the sign of the sun. ",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "I jump up, his Vityaz clinks and spills in a dark puddle under the bench. I didn’t want to be Princess Bubblegum! Where is my Valinor? I bet it is all yellow and white, with pilasters and Corinthian orders and great masters who gaze ahead, full of inspiration, under the sign of the sun. ",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0033",
+              "text": "\"So are you. Getting all lumpy for some reason.\"",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"So are you. Getting all lumpy for some reason.\""
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0034",
+              "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0033",
+              "text": "— So are you. All puffed up and lumpy.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— So are you. All puffed up and lumpy."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0034",
+              "text": "I spring to my feet. His Vityaz clinks and spills into a dark patch under the bench. I wouldn’t want to be Princess Lump! Where’s my Valinor? It’s probably yellow and white, with pilasters and Corinthian capitals, and creators beneath the sign of the sun gazing ahead, full of inspiration.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "I spring to my feet. His Vityaz clinks and spills into a dark patch under the bench. I wouldn’t want to be Princess Lump! Where’s my Valinor? It’s probably yellow and white, with pilasters and Corinthian capitals, and creators beneath the sign of the sun gazing ahead, full of inspiration."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "example-6",
+      "title": "Lyrical ending",
+      "alignmentGroupNumbers": [
+        28
+      ],
+      "versions": [
+        {
+          "id": "source",
+          "label": "Russian original",
+          "language": "ru",
+          "paragraphs": [
+            {
+              "id": "story-01-p0044",
+              "text": "— Дядь Вить, функция убивает человека.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Дядь Вить, функция убивает человека."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0045",
+              "text": "Звенящий корабль домчал меня до бессмертных земель, я ощутила безумный триумф, когда солнцеликие посмотрели на меня, заметили меня, принцессу Пупырчатого королевства, застрявшую где-то между Казанью и Самарой, а жители моего королевства — Куст, Орфей, Диплодок и Черепавел остались сидеть на пригорке далекой Пупырки… Как я буду жить вдали от Пупырки?",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "Звенящий корабль домчал меня до бессмертных земель, я ощутила безумный триумф, когда солнцеликие посмотрели на меня, заметили меня, принцессу Пупырчатого королевства, застрявшую где-то между Казанью и Самарой, а жители моего королевства — Куст, Орфей, Диплодок и Черепавел остались сидеть на пригорке далекой Пупырки… Как я буду жить вдали от Пупырки?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "human",
+          "label": "Human translation: Yana Zlochistaya",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "yana-docx-p0039",
+              "text": "“Uncle Vitya, I don’t want to be a cog in the machine.”",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "“Uncle Vitya, I don’t want to be a cog in the machine.”",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            },
+            {
+              "id": "yana-docx-p0040",
+              "text": "The Last Ship, far bells ringing, bore me to the Undying Lands, and I felt a mad triumph when the sun-faced ones looked at me, when they noticed me—me, the princess of Bubble kingdom, stuck somewhere between Kazan and Samara, while the citizens of my kingdom, Shrub, Orpheus, the Diplodocus, Moskolya, remained sitting on a hillock in distant Bubbleland…how shall I live so far from Bubbleland?",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The Last Ship, far bells ringing, bore me to the Undying Lands, and I felt a mad triumph when the sun-faced ones looked at me, when they noticed me—me,",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": " ",
+                  "bold": false,
+                  "italic": true,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": "the princess of Bubble kingdom, stuck somewhere between Kazan and Samara, while the citizens of my kingdom, Shrub, Orpheus, the Diplodocus, Moskolya, remained sitting on a hillock in distant Bubbleland…how",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": " ",
+                  "bold": false,
+                  "italic": true,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": "shall I",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": " ",
+                  "bold": false,
+                  "italic": true,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                },
+                {
+                  "text": "live so far from Bubbleland?",
+                  "bold": false,
+                  "italic": false,
+                  "underline": false,
+                  "strike": false,
+                  "verticalAlign": "baseline",
+                  "fontFamily": "Times New Roman",
+                  "fontSizePt": 12
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "neon",
+          "label": "Azalea workflow: Gemini 4 Neon",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0044",
+              "text": "\"Uncle Vitya, function kills a person.\"",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "\"Uncle Vitya, function kills a person.\""
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0045",
+              "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "direct",
+          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "language": "en",
+          "paragraphs": [
+            {
+              "id": "story-01-p0044",
+              "text": "— Uncle Vitya, a function kills the person.",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "— Uncle Vitya, a function kills the person."
+                }
+              ]
+            },
+            {
+              "id": "story-01-p0045",
+              "text": "The ringing ship whisked me to the Undying Lands. I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of the Lumpy Kingdom stranded somewhere between Kazan and Samara, while the inhabitants of my kingdom, Bush, Orpheus, Diplodocus, and Turtlepavel, stayed sitting on a hillock in the faraway Lump… How am I going to live so far from the Lump?",
+              "kind": "body",
+              "runs": [
+                {
+                  "text": "The ringing ship whisked me to the Undying Lands. I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of the Lumpy Kingdom stranded somewhere between Kazan and Samara, while the inhabitants of my kingdom, Bush, Orpheus, Diplodocus, and Turtlepavel, stayed sitting on a hillock in the faraway Lump… How am I going to live so far from the Lump?"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fullNeon": {
+    "title": "Lumpy",
+    "paragraphs": [
+      {
+        "id": "story-01-p0001",
+        "text": "Lumpy",
+        "kind": "heading",
+        "runs": [
+          {
+            "text": "Lumpy"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0002",
+        "text": "My neighbor Bush drinks a lot and often goes on drinking binges. At those times, his beard and thinning mop of hair really do take on the shape of a bush—sticking out in every direction like the boxelder maple in our courtyard in spring. That's when Bush is especially theatrical. Even on his way down the stairs to Gulliver for a bottle, he recites endless monologues from memory, and sometimes dialogues in two voices. From what I could make out, it was definitely Hamlet, Tsar Fyodor Ioannovich, and the Fool from King Lear.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "My neighbor Bush drinks a lot and often goes on drinking binges. At those times, his beard and thinning mop of hair really do take on the shape of a bush—sticking out in every direction like the boxelder maple in our courtyard in spring. That's when Bush is especially theatrical. Even on his way down the stairs to Gulliver for a bottle, he recites endless monologues from memory, and sometimes dialogues in two voices. From what I could make out, it was definitely Hamlet, Tsar Fyodor Ioannovich, and the Fool from King Lear."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0003",
+        "text": "Bush drags a pair of torn rubber slippers worn over wool socks (he looks after his health) across the chipped floor of our stairwell, and bellows in his trained voice, and flings an arm overhead, and freezes on the half-landing, and bulges his eyes somewhere toward the Rostelecom junction box. The Moscow Art Theatre pause ends; Bush shuffles on, crying out and gesticulating, slams the door, and the stairwell one-man show is over. On stage, Bush is completely different: he's a prima, a star, the central figure. He's especially good at comedies.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Bush drags a pair of torn rubber slippers worn over wool socks (he looks after his health) across the chipped floor of our stairwell, and bellows in his trained voice, and flings an arm overhead, and freezes on the half-landing, and bulges his eyes somewhere toward the Rostelecom junction box. The Moscow Art Theatre pause ends; Bush shuffles on, crying out and gesticulating, slams the door, and the stairwell one-man show is over. On stage, Bush is completely different: he's a prima, a star, the central figure. He's especially good at comedies."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0004",
+        "text": "He's small, skinny, and ridiculous, yet the moment he starts acting, he's pure power, the true master of the role—he molds the role to himself, it bends to him of its own accord, he takes over the character like Venom, and before you know it you can't picture Richard II with any face or body other than Bush's. But after those powerful theatrical highs, Bush gets hit with brutal comedowns. He goes into withdrawal, screams in a voice not his own out on the balcony, and blasts nineties pop for the whole courtyard.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "He's small, skinny, and ridiculous, yet the moment he starts acting, he's pure power, the true master of the role—he molds the role to himself, it bends to him of its own accord, he takes over the character like Venom, and before you know it you can't picture Richard II with any face or body other than Bush's. But after those powerful theatrical highs, Bush gets hit with brutal comedowns. He goes into withdrawal, screams in a voice not his own out on the balcony, and blasts nineties pop for the whole courtyard."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0005",
+        "text": "Sometimes I check up on him, peek through the perpetually open door of his pad, and shout from the hallway: \"You alive?\" One day he was smoking by the entrance, rumpled, puffy, in some ratty old duds. He says, \"That's the thing about theater. You go out there, try it once—that's it, impossible to stop. Applause at the curtain call is like a bottle to an alcoholic. You're not living your own life. You test yourself through the role, and the role through yourself.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Sometimes I check up on him, peek through the perpetually open door of his pad, and shout from the hallway: \"You alive?\" One day he was smoking by the entrance, rumpled, puffy, in some ratty old duds. He says, \"That's the thing about theater. You go out there, try it once—that's it, impossible to stop. Applause at the curtain call is like a bottle to an alcoholic. You're not living your own life. You test yourself through the role, and the role through yourself.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0006",
+        "text": "Sometimes Orpheus comes over—Uncle Misha, that is. They're thick as thieves whenever their drinking binges coincide, though otherwise they don't much care for each other. Uncle Misha is no ordinary sort either: he graduated from the conservatory, he sings bass, and he once had a double bass, though these days he takes a pass. All he does is wake us up at five in the morning when he warms up his bass... Uncle Misha is homeless. They assigned him a room in a communal flat in the building across the way; he works as a janitor and sings loudly. His bellowing especially grates on another neighbor of ours—Diplodocus.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Sometimes Orpheus comes over—Uncle Misha, that is. They're thick as thieves whenever their drinking binges coincide, though otherwise they don't much care for each other. Uncle Misha is no ordinary sort either: he graduated from the conservatory, he sings bass, and he once had a double bass, though these days he takes a pass. All he does is wake us up at five in the morning when he warms up his bass... Uncle Misha is homeless. They assigned him a room in a communal flat in the building across the way; he works as a janitor and sings loudly. His bellowing especially grates on another neighbor of ours—Diplodocus."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0007",
+        "text": "That's what the kids call her, for her long neck and tiny face. To the grown-ups she's Marilyn Monroe, because she has a similar hairstyle, except she isn't blonde, she's gray-haired. They say she's the granddaughter of a regional Party secretary, went to ballet school, and even has awards—though generally speaking, she's crazy. How she went crazy nobody knows; it happened a very long time ago, but she always walks up to girls and young women wearing tights and makeup and tells them they'll definitely get raped, \"the usual way or in the back passage.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "That's what the kids call her, for her long neck and tiny face. To the grown-ups she's Marilyn Monroe, because she has a similar hairstyle, except she isn't blonde, she's gray-haired. They say she's the granddaughter of a regional Party secretary, went to ballet school, and even has awards—though generally speaking, she's crazy. How she went crazy nobody knows; it happened a very long time ago, but she always walks up to girls and young women wearing tights and makeup and tells them they'll definitely get raped, \"the usual way or in the back passage.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0008",
+        "text": "She's come up to me too; she's harmless—the main thing is never, under any circumstances, to answer her. Once I did answer her, and Diplodocus followed me all the way to the store, dancing along with a sidestep and laughing: \"Any second now, you'll see, right this second for sure.\" I had to pull a little trick Dryunya taught me—he lives in the same building as her, and it's what his mom used to do: \"I'm calling the loony bin!\" While I was poking at my phone, Diplodocus vanished.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "She's come up to me too; she's harmless—the main thing is never, under any circumstances, to answer her. Once I did answer her, and Diplodocus followed me all the way to the store, dancing along with a sidestep and laughing: \"Any second now, you'll see, right this second for sure.\" I had to pull a little trick Dryunya taught me—he lives in the same building as her, and it's what his mom used to do: \"I'm calling the loony bin!\" While I was poking at my phone, Diplodocus vanished."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0009",
+        "text": "She dances along gracefully, of course, despite her age—no wonder she has some award or other. Bush has an award too—the \"Playact\" Award—and Uncle Misha has the \"Orpheus\" Award, which is cooler, so Bush doesn't much care for him. Quite the opera and ballet theater, and all right in our courtyard.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "She dances along gracefully, of course, despite her age—no wonder she has some award or other. Bush has an award too—the \"Playact\" Award—and Uncle Misha has the \"Orpheus\" Award, which is cooler, so Bush doesn't much care for him. Quite the opera and ballet theater, and all right in our courtyard."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0010",
+        "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "On the next street over lives the painter Cherepavel. He joked one time too many that little turtles grow up to become Cherepavels, and now he's Cherepavel himself. He doesn't have any awards; Bush said a neural network has more ideas than he does. Then again, like a true master, he has his periods—not drinking binges, like Bush, but a \"red\" period, then a \"black\" one, and right now he's in his \"blonde\" period; it all depends on the woman he's living with. In his paintings, each of his women is invariably radiant-faced and innocent, like Artemis."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0011",
+        "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Bush and I decided that what he looks for in ladies is the embodiment of \"purity and light\"; I figure Cherepavel is a romantic, while Bush figures he's impotent. Bush turned out to be right."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0012",
+        "text": "For years, Bush had promised to take me with him to the theater for a premiere afterparty. In the end, the afterparty turned out to be nowhere near as grand and exciting as he'd described it. Maybe I should've just been boozing?",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "For years, Bush had promised to take me with him to the theater for a premiere afterparty. In the end, the afterparty turned out to be nowhere near as grand and exciting as he'd described it. Maybe I should've just been boozing?"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0013",
+        "text": "\"Uncle Vitya, you yourself promised to invite me, didn't you?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Uncle Vitya, you yourself promised to invite me, didn't you?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0014",
+        "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"What I promise tipsy and what I promise dry are two different promises, sweetheart! Yes, yes, of course, absolutely! Next month, for sure!\" Bush bulges his eyes and gives quick little nods."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0015",
+        "text": "\"Your next month passed two years ago.\" I don't back down.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Your next month passed two years ago.\" I don't back down."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0016",
+        "text": "\"And which play did I invite you to?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"And which play did I invite you to?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0017",
+        "text": "\"Not to a play—backstage, to celebrate the premiere!\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Not to a play—backstage, to celebrate the premiere!\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0018",
+        "text": "\"Well, the premiere's next season! In September! Much Ado About Nothing—be sure to come!\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Well, the premiere's next season! In September! Much Ado About Nothing—be sure to come!\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0019",
+        "text": "\"Uncle Vitya, your premiere of Khlestakov is tomorrow! You have the lead role!\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Uncle Vitya, your premiere of Khlestakov is tomorrow! You have the lead role!\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0020",
+        "text": "Bush let out a doomed sigh and decided to grasp at straws:",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Bush let out a doomed sigh and decided to grasp at straws:"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0021",
+        "text": "\"And will your Dryunya let you go? Should we ask him? Everyone over there is pretty hot-blooded, you know!\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"And will your Dryunya let you go? Should we ask him? Everyone over there is pretty hot-blooded, you know!\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0022",
+        "text": "\"If you take responsibility for me, he will.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"If you take responsibility for me, he will.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0023",
+        "text": "I don't know why I wanted so badly to get backstage at the \"Drama,\" with the gilded Goncharov quote across its facade. I already knew all the theater characters anyway! Luiza Ivanovna is the most decorated, the oldest, the sole winner of the Golden Mask in the entire region—a true empress. She was invited to Moscow several times. Bush was invited too, back when he was young, but he decided he wanted to be a big fish in a small pond. That's what I think, anyway, because he never says so out loud; instead our conversations usually go like this: \"I want to move to Moscow.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "I don't know why I wanted so badly to get backstage at the \"Drama,\" with the gilded Goncharov quote across its facade. I already knew all the theater characters anyway! Luiza Ivanovna is the most decorated, the oldest, the sole winner of the Golden Mask in the entire region—a true empress. She was invited to Moscow several times. Bush was invited too, back when he was young, but he decided he wanted to be a big fish in a small pond. That's what I think, anyway, because he never says so out loud; instead our conversations usually go like this: \"I want to move to Moscow.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0024",
+        "text": "— \"To that Lit Institute of yours? Don't want to study philology here?\" — \"I don't like kids.\" — \"And I don't like Moscow.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "— \"To that Lit Institute of yours? Don't want to study philology here?\" — \"I don't like kids.\" — \"And I don't like Moscow.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0025",
+        "text": "Uncle Lyosha likes kids; he was invited to the back rooms of the \"Drama\" too. He used to host a TV show called \"Tales After Tales,\" and kids wrote him sackfuls of letters and sent drawings. But his show, like so many others, ended, and he fell into a real depression. There he is, sitting in the corner, quietly drinking. Across from him is the young, loud actor Lebedev, who dreams of becoming a director; he's already enrolled in a correspondence program in Moscow.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Uncle Lyosha likes kids; he was invited to the back rooms of the \"Drama\" too. He used to host a TV show called \"Tales After Tales,\" and kids wrote him sackfuls of letters and sent drawings. But his show, like so many others, ended, and he fell into a real depression. There he is, sitting in the corner, quietly drinking. Across from him is the young, loud actor Lebedev, who dreams of becoming a director; he's already enrolled in a correspondence program in Moscow."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0026",
+        "text": "Next to him is Cherepavel, the only painter in town, squinting his narrow eyes, tugging at his curly hair, and listening in silence to Lebedev's proposals that he paint the sets for the play \"About Irons.\" At Luiza Ivanovna's feet, Masha smiles modestly—she plays all the children, Poor Liza, and the Snow Maiden. The actor Ugolny is arguing loudly with Bush about \"the spectator who sticks his nose where it doesn't belong\"; they're reading comments on VK.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Next to him is Cherepavel, the only painter in town, squinting his narrow eyes, tugging at his curly hair, and listening in silence to Lebedev's proposals that he paint the sets for the play \"About Irons.\" At Luiza Ivanovna's feet, Masha smiles modestly—she plays all the children, Poor Liza, and the Snow Maiden. The actor Ugolny is arguing loudly with Bush about \"the spectator who sticks his nose where it doesn't belong\"; they're reading comments on VK."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0027",
+        "text": "I remember Ugolny back when he was young and played the hind legs of the horse in a production based on Yershov; now he's old and plays King Stag. Yulia, who collected all the bouquets in the auditorium, joins the argument; she calls the spectator a \"theatergoer\" and believes all spectators are wonderful and the kindest of people. Lebedev dashes out to the nearest store for champagne.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "I remember Ugolny back when he was young and played the hind legs of the horse in a production based on Yershov; now he's old and plays King Stag. Yulia, who collected all the bouquets in the auditorium, joins the argument; she calls the spectator a \"theatergoer\" and believes all spectators are wonderful and the kindest of people. Lebedev dashes out to the nearest store for champagne."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0028",
+        "text": "Cherepavel breaks free and heads off somewhere with Masha; about fifteen minutes later Lebedev returns, then Masha and Cherepavel, and this scene ends with Bush winning our argument about the spiritual and the physical.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "Cherepavel breaks free and heads off somewhere with Masha; about fifteen minutes later Lebedev returns, then Masha and Cherepavel, and this scene ends with Bush winning our argument about the spiritual and the physical."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0029",
+        "text": "I'd like to leave, because a dreamy, anxious poetess fits right into their company. We're sitting by the entrance as the evening deepens into blue, slipping altogether into blackness. Everyone rejoices in the unpredictable warmth of the night: midges beat against the streetlamp, tapping out a rhythm on the hot glass, crickets chirr mournfully from their hiding places, the maples rustle their carved crowns, Dryunya drinks \"Vityaz,\" and all of it merges into sad farewell poetry.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "I'd like to leave, because a dreamy, anxious poetess fits right into their company. We're sitting by the entrance as the evening deepens into blue, slipping altogether into blackness. Everyone rejoices in the unpredictable warmth of the night: midges beat against the streetlamp, tapping out a rhythm on the hot glass, crickets chirr mournfully from their hiding places, the maples rustle their carved crowns, Dryunya drinks \"Vityaz,\" and all of it merges into sad farewell poetry."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0030",
+        "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Our town is a little lump. We all live on some tiny patch of ground: here's school, here's university too, right here's work and the library, the museum and the theater, and up on the hill is the cemetery. Study, work, get cultured, and die,\" I tell Dryunya."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0031",
+        "text": "\"And you're Lumpy Space Princess.\"[1]",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"And you're Lumpy Space Princess.\"[1]"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0032",
+        "text": "\"She's too pretentious.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"She's too pretentious.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0033",
+        "text": "\"So are you. Getting all lumpy for some reason.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"So are you. Getting all lumpy for some reason.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0034",
+        "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "I jump up; his \"Vityaz\" clinks and spills in a dark stain beneath the bench. I wouldn't want to be Lumpy Space Princess! Where is my Valinor? Most likely it's yellow and white, with pilasters, Corinthian capitals, and creators under the sign of the sun gazing onward in inspiration."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0035",
+        "text": "\"Mom, I need to leave.\" I race up the stairs to my floor.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Mom, I need to leave.\" I race up the stairs to my floor."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0036",
+        "text": "\"Where to?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Where to?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0037",
+        "text": "\"West, like the elves—through the Grey Havens to the sea, across the sea to the Undying Lands...\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"West, like the elves—through the Grey Havens to the sea, across the sea to the Undying Lands...\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0038",
+        "text": "\"To Moscow, or what?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"To Moscow, or what?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0039",
+        "text": "I want to get into the Lit Institute. To stand across from the creators under the sign of the sun on the yellow-and-white facade with pilasters, leave Lumpy Kingdom behind, become the fair Galadriel. Life here in Lumpy does you, to put it in Diplodocus's words, \"the usual way or in the back passage,\" and everything has its pros and cons.",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "I want to get into the Lit Institute. To stand across from the creators under the sign of the sun on the yellow-and-white facade with pilasters, leave Lumpy Kingdom behind, become the fair Galadriel. Life here in Lumpy does you, to put it in Diplodocus's words, \"the usual way or in the back passage,\" and everything has its pros and cons."
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0040",
+        "text": "In the morning, Bush crawled out of a hangover haze:",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "In the morning, Bush crawled out of a hangover haze:"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0041",
+        "text": "\"Lyubochka went on maternity leave. Want to take her place?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Lyubochka went on maternity leave. Want to take her place?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0042",
+        "text": "\"Who is she?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Who is she?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0043",
+        "text": "\"Why, our minister's secretary. I'll arrange it! Mikhan sang on the same stage with her in Novy Gorod twenty years ago—she's a choir singer, you know.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Why, our minister's secretary. I'll arrange it! Mikhan sang on the same stage with her in Novy Gorod twenty years ago—she's a choir singer, you know.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0044",
+        "text": "\"Uncle Vitya, function kills a person.\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Uncle Vitya, function kills a person.\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0045",
+        "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "The ringing ship sped me to the Undying Lands, and I felt a wild triumph when the sun-faced ones looked at me, noticed me, the princess of Lumpy Kingdom, stuck somewhere between Kazan and Samara, while the inhabitants of my kingdom—Bush, Orpheus, Diplodocus, and Cherepavel—remained sitting on a hillock of distant Lumpy... How will I live far away from Lumpy?"
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0046",
+        "text": "\"Bush, what will happen if I stay?\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Bush, what will happen if I stay?\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0047",
+        "text": "\"Until you grow up, we'll stroll and laugh, and when you grow up, you'll decide for yourself whether you're Lumpy or Galadriel. Either way, I love you!\"",
+        "kind": "body",
+        "runs": [
+          {
+            "text": "\"Until you grow up, we'll stroll and laugh, and when you grow up, you'll decide for yourself whether you're Lumpy or Galadriel. Either way, I love you!\""
+          }
+        ]
+      },
+      {
+        "id": "story-01-p0048",
+        "text": "[1] The animated series Adventure Time.",
+        "kind": "note",
+        "runs": [
+          {
+            "text": "[1] The animated series Adventure Time."
+          }
+        ]
+      }
+    ]
+  }
+}
