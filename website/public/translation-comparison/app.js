@@ -6,7 +6,7 @@ const labels = {
   source: {name: 'Original', credit: 'Russian', region: 'Russian original'},
   human: {name: 'Human', credit: 'Yana Zlochistaya', region: 'Human translation by Yana Zlochistaya'},
   azalea: {name: 'Azalea AI', credit: '', region: 'Azalea AI translation'},
-  direct: {name: 'Raw AI', credit: 'Inkling-2-Mini', region: 'Raw AI translation by Inkling-2-Mini'}
+  direct: {name: 'Raw AI', credit: '', region: 'Raw AI translation'}
 };
 const byId = (id) => document.getElementById(id);
 const deck = byId('story-deck');
