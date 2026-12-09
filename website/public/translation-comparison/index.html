@@ -17,6 +17,7 @@
     <header class="app-header">
       <a class="brand" href="/" aria-label="Azalea home"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M15 32V14M15 23C4 23 4 12 4 12s11 0 11 11ZM15 15C15 4 27 3 27 3s1 12-12 12ZM6 32h19"/></svg><span>azalea</span></a>
       <nav class="utilities" aria-label="Reader tools">
+        <button type="button" id="toggle-highlights" aria-pressed="true" hidden>Highlights</button>
         <button type="button" id="open-about">About</button>
         <details class="downloads">
           <summary aria-label="Download Word documents" title="Download Word documents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg></summary>
@@ -45,6 +46,10 @@
       <p class="sr-only" id="version-announcement" role="status" aria-live="polite"></p>
     </main>
   </div>
+  <dialog id="annotation-dialog" class="annotation-dialog" aria-labelledby="annotation-title" aria-describedby="annotation-explanation">
+    <div class="dialog-header"><h2 id="annotation-title">Phrase note</h2><button type="button" data-close="annotation-dialog" aria-label="Close phrase note">×</button></div>
+    <div class="annotation-content" id="annotation-content"><p id="annotation-explanation"></p><div id="annotation-comparisons"></div></div>
+  </dialog>
   <dialog id="about-dialog" aria-labelledby="about-title">
     <div class="dialog-header"><h2 id="about-title">About the versions</h2><button type="button" data-close="about-dialog" aria-label="Close about">×</button></div>
     <div class="about-content">
@@ -52,7 +57,7 @@
       <section><h3>Human</h3><p>Yana Zlochistaya’s independently commissioned translation, reproduced from her original Word document.</p></section>
       <section><h3>Azalea AI</h3><p>Our translation workflow uses whole-story preparation, a shared name/style register, drafting, bilingual audits, revision, English editing, and a final continuity check. Three sections were processed in parallel.</p><p class="editorial-note">This is AI-stage output before final human review. The working title and Sveta’s family relationship remain editorial questions.</p></section>
       <section><h3>Raw AI</h3><p>A fresh Inkling-2-Mini translation. It received the complete Russian story and a simple translation request, without Yana’s translation, Azalea’s register, or separate editing and audit passes.</p></section>
-      <section><h3>Reading the comparison</h3><p>The Russian original and all three English translations are complete. Wording, emphasis, and paragraph breaks are preserved, with matching typography. Switching versions follows corresponding passages; different paragraph lengths mean the exact line can vary.</p><p>The models and workflows differ, so this is an illustrative comparison rather than a controlled test of the process.</p></section>
+      <section><h3>Reading the comparison</h3><p>The Russian original and all three English translations are complete. Wording, emphasis, and paragraph breaks are preserved, with matching typography. Switching versions follows corresponding passages; different paragraph lengths mean the exact line can vary.</p><p>Subtle highlights mark selected idioms, images, and wording choices. Tap a highlighted phrase for an editorial note, or turn Highlights off for uninterrupted reading.</p><p>The models and workflows differ, so this is an illustrative comparison rather than a controlled test of the process.</p></section>
       <p class="source-credit">By Klementina Shirshova. Original: <a href="https://nm1925.ru/articles/2025/12-2025/chertova-shapka/" target="_blank" rel="noopener noreferrer" lang="ru">Новый мир, №12 (2025)</a>. AI versions generated December 8, 2026.</p>
     </div>
   </dialog>

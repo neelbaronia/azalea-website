@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "notes": [
+    {
+      "id": "cremation-instructions",
+      "title": "Cremation instructions",
+      "groupId": "alignment-0001",
+      "explanation": "Her mother had left instructions for cremation. The versions differ in how naturally that instruction reads in English.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0004",
+          "quote": "Мама завещала себя кремировать",
+          "note": "An instruction concerning cremation after her death."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0004",
+          "quote": "Mama left instructions to be cremated",
+          "note": "Renders the instruction in ordinary English."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0004",
+          "quote": "Mom left instructions to be cremated",
+          "note": "Renders the instruction in ordinary English."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0004",
+          "quote": "Mom had bequeathed herself to be cremated",
+          "note": "“Bequeathed herself” is an awkward literal rendering of the instruction."
+        }
+      }
+    },
+    {
+      "id": "distant-relative",
+      "title": "A distant relative",
+      "groupId": "alignment-0008",
+      "explanation": "The Russian expression means a very distant relative. The wording around Sveta also leaves the exact family relationship unclear.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0012",
+          "quote": "седьмая вода на киселе",
+          "note": "A food image used idiomatically to describe a very distant relative."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0012",
+          "quote": "all hardly any relations at all, who knows how many times removed",
+          "note": "Conveys distance conversationally, but “all” extends the description beyond Sveta."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0012",
+          "quote": "barely even a relation",
+          "note": "Conveys a distant relationship without specifying a precise degree."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0012",
+          "quote": "seventh water on kefir",
+          "note": "Takes the idiom literally and changes кисель to kefir, losing the intended meaning."
+        }
+      }
+    },
+    {
+      "id": "persuading-security",
+      "title": "Persuading security",
+      "groupId": "alignment-0009",
+      "explanation": "She gets into the closing crematorium after persuading security with difficulty. The Russian emphasizes how hard it was to gain entry.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0013",
+          "quote": "насилу уговорила охрану",
+          "note": "Насилу means “with difficulty” or “barely managed” here."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0013",
+          "quote": "forcibly convinced the guard",
+          "note": "Suggests coercion, adding force that the source does not establish."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0013",
+          "quote": "barely managed to convince security",
+          "note": "Preserves the difficulty of gaining entry."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0013",
+          "quote": "managed to talk the guards into it",
+          "note": "Preserves persuasion, with less emphasis on how difficult it was."
+        }
+      }
+    },
+    {
+      "id": "watchfulness",
+      "title": "Keeping a close eye",
+      "groupId": "alignment-0010",
+      "explanation": "This Russian idiom means needing constant, close supervision. It contributes to the mother’s controlling voice.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0014",
+          "quote": "за мной вечно нужен глаз да глаз",
+          "note": "An idiom for needing someone to watch over her very closely."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0015",
+          "quote": "you can’t ever take an eye off me",
+          "note": "Preserves constant supervision; the English phrasing is slightly unusual."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0014",
+          "quote": "you always have to keep a close eye on me",
+          "note": "Uses a familiar English expression for close supervision."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0014",
+          "quote": "I always need an eye and an eye",
+          "note": "Copies the image literally, producing an unidiomatic English phrase."
+        }
+      }
+    },
+    {
+      "id": "familiar-name",
+      "title": "A familiar name form",
+      "groupId": "alignment-0012",
+      "explanation": "The Russian uses a familiar, colloquial form of Anna in an aggressive shout. The name form contributes to the speaker’s register.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0016",
+          "quote": "Анька",
+          "note": "A colloquial form of Anna used here in a hostile address."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0017",
+          "quote": "An’ka",
+          "note": "Retains the Russian name form, with an apostrophe in transliteration."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0016",
+          "quote": "Anka",
+          "note": "Retains the colloquial name form in simpler spelling."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0016",
+          "quote": "Anya",
+          "note": "Uses another diminutive of Anna, softening this particular name form."
+        }
+      }
+    },
+    {
+      "id": "hat-speaks",
+      "title": "The hat’s imagined voice",
+      "groupId": "alignment-0023",
+      "explanation": "The hat is imagined speaking in the first person and threatening to throw itself down. This keeps the object active in the story’s personification.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0030",
+          "quote": "Вот сброшусь прямо на грязные ботинки, будешь знать!",
+          "note": "Сброшусь makes the speaker the one who will throw itself down."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0032",
+          "quote": "I’ll go and fall right into the dirty boots, then you’ll see!",
+          "note": "Retains the hat as speaker, with a gentler suggestion of falling."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0030",
+          "quote": "I'll throw myself straight down onto the dirty boots—then you'll be sorry!",
+          "note": "Preserves the self-directed action and the threatening tone."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0030",
+          "quote": "I'll just drop it right on the dirty boots, you'll know!",
+          "note": "Changes the action to dropping another object, weakening the hat’s voice."
+        }
+      }
+    },
+    {
+      "id": "lost-hat-idiom",
+      "title": "Losing the hat",
+      "groupId": "alignment-0035",
+      "explanation": "The mother is accusing Zhenya of losing the hat. The Russian uses a colloquial verb whose literal sense involves sowing.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0042",
+          "quote": "ты все-таки ее посеяла",
+          "note": "Посеяла is used colloquially to mean “lost” or “mislaid.”"
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0045",
+          "quote": "you actually managed to lose it",
+          "note": "Carries over the accusation, with exasperation in “managed to lose it.”"
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0042",
+          "quote": "you went and lost it after all",
+          "note": "Carries over the accusation in conversational English."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0042",
+          "quote": "you did plant it",
+          "note": "Uses the planting sense, changing the mother’s meaning."
+        }
+      }
+    },
+    {
+      "id": "warmth-motif",
+      "title": "Physical and emotional warmth",
+      "groupId": "alignment-0041",
+      "explanation": "The hat’s physical warmth and the mother’s affection meet in this image. All three versions preserve that link.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0048",
+          "quote": "ничего по-настоящему теплого в этом мире",
+          "note": "Warmth can describe both the hat and the closeness she has lost."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0051",
+          "quote": "nothing truly warm left in the world",
+          "note": "Preserves the connection between physical warmth and affection."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0048",
+          "quote": "nothing truly warm left in this world",
+          "note": "Preserves the connection between physical warmth and affection."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0048",
+          "quote": "nothing truly warm in this world",
+          "note": "Preserves the connection between physical warmth and affection."
+        }
+      }
+    },
+    {
+      "id": "fever-perception",
+      "title": "A fevered perception",
+      "groupId": "alignment-0042",
+      "explanation": "This moment is presented through Zhenya’s fevered perception. The versions differ in how explicitly they label the experience.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0049",
+          "quote": "Ей чудилось",
+          "note": "Describes what seemed or appeared to her during the fever."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0052",
+          "quote": "She thought",
+          "note": "Preserves subjective perception through “thought.”"
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0049",
+          "quote": "She hallucinated",
+          "note": "Names the experience explicitly as hallucination, making it more definite."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0049",
+          "quote": "It seemed to her",
+          "note": "Retains the source’s subjective, tentative framing."
+        }
+      }
+    },
+    {
+      "id": "permission-motif",
+      "title": "Permission and release",
+      "groupId": "alignment-0043",
+      "explanation": "The exchange brings the mother’s authority and Zhenya’s wish for release together. Repeated permission language can strengthen that connection.",
+      "versions": {
+        "source": {
+          "paragraphId": "story-02-p0050",
+          "quote": "Разрешаю",
+          "note": "An explicit granting of permission after she asks to remove the hat."
+        },
+        "human": {
+          "paragraphId": "yana-docx-p0053",
+          "quote": "You have my permission.",
+          "note": "Echoes the earlier request for permission in the same vocabulary."
+        },
+        "azalea": {
+          "paragraphId": "story-02-p0050",
+          "quote": "You have my permission.",
+          "note": "Echoes the earlier request for permission in the same vocabulary."
+        },
+        "direct": {
+          "paragraphId": "story-02-p0050",
+          "quote": "I allow it.",
+          "note": "Keeps the mother’s authority in a shorter, more literal formula."
+        }
+      }
+    }
+  ]
+}

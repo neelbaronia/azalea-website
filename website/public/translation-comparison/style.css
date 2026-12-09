@@ -20,6 +20,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .utilities{display:flex;align-items:center;gap:5px}
 .utilities>button,.downloads summary{border:0;background:transparent;font-size:.875rem;font-weight:550;min-height:40px;padding:8px 11px;border-radius:7px}
 .utilities>button:hover,.downloads summary:hover{background:#dfe8e1}
+.utilities #toggle-highlights[aria-pressed=true]{background:#dfe8e1}
 .downloads{position:relative}
 .downloads summary{list-style:none;display:grid;place-items:center;width:40px}
 .downloads summary::-webkit-details-marker{display:none}
@@ -53,6 +54,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .story-opening h2{font:1.8rem/1.25 var(--serif);letter-spacing:-.035em;margin:0}
 .prose{font:1.2rem/1.8 var(--serif);letter-spacing:0;color:#26372d;overflow-wrap:break-word}
 .prose p{margin:0 0 1.05em}
+.highlights-on .translation-highlight{background:rgba(207,177,91,.14);box-shadow:inset 0 -1px 0 rgba(163,132,45,.5);border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone;cursor:pointer}
+.highlights-on .translation-highlight:hover,.highlights-on .translation-highlight:focus-visible{background:rgba(207,177,91,.27)}
 .story-group{display:flow-root}
 .story-group p:last-child{margin-bottom:1.05em}
 .story-ending{font:italic .95rem/1.6 var(--serif);color:#78867c;text-align:center;margin:30px 0 0;padding-top:17px;border-top:1px solid #e4eae6}
@@ -79,6 +82,15 @@ dialog[open]{display:flex;flex-direction:column}
 .about-content p{margin:0 0 10px;color:#53665a}
 .about-content .editorial-note{padding-left:14px;border-left:2px solid #9bb6a1;font-size:.85rem}
 .about-content .source-credit{border-top:1px solid var(--line);padding-top:18px;margin:0;font-size:.8rem}
+.annotation-dialog{width:min(580px,calc(100% - 32px))}
+.annotation-content{overflow:auto;overscroll-behavior:contain;padding:20px 24px 24px;font-size:.9rem;line-height:1.6}
+#annotation-explanation{margin:0 0 18px;color:#53665a}
+.annotation-version{border-top:1px solid var(--line);padding:14px 0}
+.annotation-version:last-child{padding-bottom:0}
+.annotation-version h3{margin:0 0 5px;font-size:.75rem;font-weight:650;color:var(--muted)}
+.annotation-version.is-current h3{color:var(--forest)}
+.annotation-version blockquote{font:1.05rem/1.55 var(--serif);margin:0 0 5px;color:var(--ink)}
+.annotation-version p{margin:0;color:#637269;font-size:.82rem;line-height:1.6}
 .no-script{position:fixed;inset:auto 16px 16px;background:white;border:1px solid var(--line);padding:20px;z-index:20}
 @media(max-width:600px){.app-header{padding:10px 16px 3px}.brand span{font-size:1.65rem}.brand svg{width:20px;height:25px}.utilities{gap:0}.utilities>button{padding-inline:10px}.book-context{padding-top:8px;padding-bottom:12px}.book-context h1{font-size:1.45rem}.book-context p{font-size:.8rem}.language-note{display:none}.version-tabs{margin-bottom:12px;padding:3px}.version-tabs button{min-height:37px;font-size:.8rem}.card-header{min-height:65px;padding:12px 19px 11px}.card-label{font-size:.85rem}.card-credit{font-size:.75rem}.story-scroll{padding:20px 21px 32px}.story-opening{padding-bottom:20px}.story-opening h2{font-size:1.6rem}.prose{font-size:1.15rem;line-height:1.8}.reading-toolbar{gap:12px;padding-top:9px}.progress-label{font-size:.72rem}.dialog-header{padding:15px 18px}.about-content{padding:20px}}
 @media(max-height:620px){.book-context{display:none}.app-header{padding-block:5px}.version-tabs{margin-bottom:8px}.card-header{padding-block:9px}.reading-toolbar{padding-block:7px}}

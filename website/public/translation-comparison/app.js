@@ -1,4 +1,5 @@
 import {locateReadingPosition, resolveReadingScroll, readingProgress} from './reader-position.js';
+import {createAnnotationIndex, partitionAnnotatedRuns} from './reader-annotations.js';
 
 const ids = ['source', 'human', 'azalea', 'direct'];
 const labels = {
@@ -29,6 +30,10 @@ let restoring = false;
 let ready = false;
 let storageKey = '';
 let resizeObserver;
+let annotationIndex = new Map();
+const notes = new Map();
+let highlightsEnabled = true;
+let annotationTrigger = null;
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -79,10 +84,8 @@ function validateData(value) {
   }
 }
 
-function makeParagraph(item) {
-  const p = document.createElement('p');
-  p.dataset.paragraphId = item.id;
-  for (const run of item.runs || [{text: item.text}]) {
+function appendRuns(parent, runs) {
+  for (const run of runs) {
     let node = document.createTextNode(run.text);
     for (const [condition, tag] of [
       [run.bold, 'strong'], [run.italic, 'em'], [run.underline, 'u'], [run.strike, 's'],
@@ -94,7 +97,23 @@ function makeParagraph(item) {
         node = wrapper;
       }
     }
-    p.append(node);
+    parent.append(node);
+  }
+}
+
+function makeParagraph(item, role) {
+  const p = document.createElement('p');
+  p.dataset.paragraphId = item.id;
+  const ranges = annotationIndex.get(role)?.get(item.id) || [];
+  for (const segment of partitionAnnotatedRuns(item, ranges)) {
+    if (!segment.noteId) appendRuns(p, segment.runs);
+    else {
+      const mark = document.createElement('span');
+      mark.className = 'translation-highlight';
+      mark.dataset.noteId = segment.noteId;
+      appendRuns(mark, segment.runs);
+      p.append(mark);
+    }
   }
   return p;
 }
@@ -107,7 +126,7 @@ function makeGroups(role) {
     const wrapper = document.createElement('div');
     wrapper.className = 'story-group';
     wrapper.dataset.groupId = group.id;
-    for (const id of group[key]) wrapper.append(makeParagraph(map.get(id)));
+    for (const id of group[key]) wrapper.append(makeParagraph(map.get(id), role));
     fragment.append(wrapper);
   }
   return fragment;
@@ -410,6 +429,78 @@ function restoreLocation() {
   requestAnimationFrame(() => {restoring = false; persist('replace');});
 }
 
+function setHighlights(enabled, save = true) {
+  highlightsEnabled = Boolean(enabled);
+  document.body.classList.toggle('highlights-on', highlightsEnabled);
+  byId('toggle-highlights').setAttribute('aria-pressed', String(highlightsEnabled));
+  byId('toggle-highlights').title = highlightsEnabled ? 'Hide phrase highlights' : 'Show phrase highlights';
+  for (const mark of deck.querySelectorAll('.translation-highlight')) {
+    if (highlightsEnabled) {
+      mark.setAttribute('role', 'button');
+      mark.tabIndex = 0;
+      mark.setAttribute('aria-haspopup', 'dialog');
+      mark.setAttribute('aria-controls', 'annotation-dialog');
+      mark.setAttribute('aria-label', notes.get(mark.dataset.noteId).title + ': ' + mark.textContent);
+    } else {
+      for (const attribute of ['role', 'tabindex', 'aria-haspopup', 'aria-controls', 'aria-label']) mark.removeAttribute(attribute);
+    }
+  }
+  if (save) {
+    try {localStorage.setItem('azalea:translation-highlights:v1', String(highlightsEnabled));} catch {}
+  }
+}
+
+function openAnnotation(trigger) {
+  if (!highlightsEnabled) return;
+  const note = notes.get(trigger.dataset.noteId);
+  if (!note) return;
+  annotationTrigger = trigger;
+  byId('annotation-title').textContent = note.title;
+  byId('annotation-explanation').textContent = note.explanation;
+  const fragment = document.createDocumentFragment();
+  for (const id of ids) {
+    const version = note.versions[id];
+    const section = document.createElement('section');
+    section.className = 'annotation-version';
+    section.classList.toggle('is-current', id === ids[activeIndex]);
+    const label = document.createElement('h3');
+    label.textContent = labels[id].name;
+    const quote = document.createElement('blockquote');
+    quote.lang = id === 'source' ? 'ru' : 'en';
+    quote.textContent = version.quote;
+    const explanation = document.createElement('p');
+    explanation.textContent = version.note;
+    section.append(label, quote, explanation);
+    fragment.append(section);
+  }
+  byId('annotation-comparisons').replaceChildren(fragment);
+  byId('annotation-dialog').showModal();
+  byId('annotation-content').scrollTop = 0;
+}
+
+function wireAnnotations() {
+  if (!notes.size) return;
+  try {highlightsEnabled = localStorage.getItem('azalea:translation-highlights:v1') !== 'false';} catch {}
+  setHighlights(highlightsEnabled, false);
+  byId('toggle-highlights').hidden = false;
+  byId('toggle-highlights').addEventListener('click', () => setHighlights(!highlightsEnabled));
+  deck.addEventListener('click', (event) => {
+    const mark = event.target.closest('.translation-highlight');
+    if (mark && window.getSelection()?.isCollapsed !== false) openAnnotation(mark);
+  });
+  deck.addEventListener('keydown', (event) => {
+    if (!highlightsEnabled || !['Enter', ' '].includes(event.key)) return;
+    const mark = event.target.closest('.translation-highlight');
+    if (!mark) return;
+    event.preventDefault();
+    openAnnotation(mark);
+  });
+  byId('annotation-dialog').addEventListener('close', () => {
+    if (annotationTrigger?.isConnected) annotationTrigger.focus({preventScroll: true});
+    annotationTrigger = null;
+  });
+}
+
 function wireDialogs() {
   byId('open-about').addEventListener('click', () => byId('about-dialog').showModal());
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => byId(button.dataset.close).close()));
@@ -460,10 +551,22 @@ function wireReader() {
 async function init() {
   wireDialogs();
   try {
-    const response = await fetch('/translation-comparison/site-data.json');
+    const [response, annotationResponse] = await Promise.all([
+      fetch('/translation-comparison/site-data.json'),
+      fetch('/translation-comparison/annotations.json').catch(() => null)
+    ]);
     assert(response.ok, 'Could not load translation data.');
     data = await response.json();
     validateData(data);
+    try {
+      assert(annotationResponse?.ok, 'Phrase notes are unavailable.');
+      const payload = await annotationResponse.json();
+      annotationIndex = createAnnotationIndex(payload, data);
+      for (const note of payload.notes) notes.set(note.id, note);
+    } catch {
+      // An optional editorial overlay must not prevent reading the story.
+      console.warn('Phrase notes are unavailable.');
+    }
     groupIds = data.alignmentGroups.map((group) => group.id);
     groupSet = new Set(groupIds);
     for (const id of ids) paragraphs.set(id, new Map(versionData(id).paragraphs.map((row) => [row.id, row])));
@@ -477,6 +580,7 @@ async function init() {
     ready = true;
     restoreLocation();
     wireReader();
+    wireAnnotations();
   } catch (error) {
     byId('load-status').textContent = 'The reader could not load. Please refresh, or download the Word documents above.';
     byId('load-status').setAttribute('role', 'alert');
