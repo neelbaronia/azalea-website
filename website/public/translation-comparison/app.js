@@ -1,7 +1,8 @@
 import {locateReadingPosition, resolveReadingScroll, readingProgress} from './reader-position.js';
 
-const ids = ['human', 'azalea', 'direct'];
+const ids = ['source', 'human', 'azalea', 'direct'];
 const labels = {
+  source: {name: 'Original', credit: 'Russian', region: 'Russian original'},
   human: {name: 'Human', credit: 'Yana Zlochistaya', region: 'Human translation by Yana Zlochistaya'},
   azalea: {name: 'Azalea AI', credit: '', region: 'Azalea AI translation'},
   direct: {name: 'Raw AI', credit: 'Inkling-2-Mini', region: 'Raw AI translation by Inkling-2-Mini'}
@@ -33,6 +34,10 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+function versionData(id, value = data) {
+  return id === 'source' ? value.fullSource : value.fullVersions[id];
+}
+
 function validateParagraphs(rows) {
   assert(Array.isArray(rows) && rows.length > 0, 'Missing story paragraphs.');
   const seen = new Set();
@@ -49,11 +54,10 @@ function validateParagraphs(rows) {
 function validateData(value) {
   assert(value && value.story && value.fullVersions && Array.isArray(value.alignmentGroups) && value.alignmentGroups.length, 'The full story is unavailable.');
   for (const id of ids) {
-    const version = value.fullVersions[id];
-    assert(version && typeof version.title === 'string' && version.title.trim(), 'A translation title is missing.');
+    const version = versionData(id, value);
+    assert(version && typeof version.title === 'string' && version.title.trim(), 'A story title is missing.');
     validateParagraphs(version.paragraphs);
   }
-  validateParagraphs(value.fullSource?.paragraphs);
   assert(value.fullAzalea?.paragraphs?.length === value.story.sourceParagraphCount, 'The Azalea AI source coverage is incomplete.');
   const frozenBody = value.fullAzalea.paragraphs.filter((row) => row.kind === 'body');
   assert(JSON.stringify(frozenBody.map((row) => [row.id, row.text])) ===
@@ -66,8 +70,8 @@ function validateData(value) {
       assert(Array.isArray(group[key]) && group[key].length && group[key].every((id) => typeof id === 'string'), 'Incomplete passage alignment.');
     }
   }
-  for (const role of [...ids, 'source']) {
-    const rows = role === 'source' ? value.fullSource.paragraphs : value.fullVersions[role].paragraphs;
+  for (const role of ids) {
+    const rows = versionData(role, value).paragraphs;
     const key = role === 'source' ? 'sourceParagraphIds' : role + 'ParagraphIds';
     const aligned = value.alignmentGroups.flatMap((group) => group[key]);
     assert(JSON.stringify(aligned) === JSON.stringify(rows.map((row) => row.id)) &&
@@ -131,11 +135,12 @@ function buildReader() {
     heading.append(label, credit);
     const counter = document.createElement('span');
     counter.className = 'card-counter';
-    counter.textContent = (index + 1) + ' / 3';
+    counter.textContent = (index + 1) + ' / ' + ids.length;
     header.append(heading, counter);
     const pane = document.createElement('div');
     pane.className = 'story-scroll prose';
     pane.dataset.version = id;
+    pane.lang = id === 'source' ? 'ru' : 'en';
     pane.setAttribute('role', 'region');
     pane.setAttribute('aria-label', meta.region);
     pane.tabIndex = 0;
@@ -144,14 +149,14 @@ function buildReader() {
     const opening = document.createElement('div');
     opening.className = 'story-opening';
     const title = document.createElement('h2');
-    title.textContent = data.fullVersions[id].title;
+    title.textContent = versionData(id).title;
     opening.append(title);
     const body = document.createElement('div');
     body.className = 'story-text';
     body.append(makeGroups(id));
     const ending = document.createElement('p');
     ending.className = 'story-ending';
-    ending.textContent = 'End';
+    ending.textContent = id === 'source' ? 'Конец' : 'End';
     content.append(opening, body, ending);
     pane.append(content);
     card.append(header, pane);
@@ -161,7 +166,6 @@ function buildReader() {
     pane.addEventListener('scroll', () => onReadingScroll(id), {passive: true});
   }
   deck.replaceChildren(fragment);
-  byId('source-reader').replaceChildren(makeGroups('source'));
 }
 
 function anchorsFor(pane) {
@@ -247,8 +251,10 @@ function updateVersionUI(announce = false) {
   }
   byId('previous-version').disabled = activeIndex === 0;
   byId('next-version').disabled = activeIndex === ids.length - 1;
-  document.title = data.fullVersions[ids[activeIndex]].title + ' · ' + labels[ids[activeIndex]].name + ' · Azalea';
-  if (announce) byId('version-announcement').textContent = labels[ids[activeIndex]].name + ' translation. Your place in the story is kept.';
+  const id = ids[activeIndex];
+  document.title = versionData(id).title + ' · ' + labels[id].name + ' · Azalea';
+  if (announce) byId('version-announcement').textContent = labels[id].name +
+    (id === 'source' ? '.' : ' translation.') + ' Your place in the story is kept.';
 }
 
 function chooseVersion(index, {animate = true, push = true, focusPane = false} = {}) {
@@ -404,19 +410,8 @@ function restoreLocation() {
   requestAnimationFrame(() => {restoring = false; persist('replace');});
 }
 
-function openSource() {
-  if (!ready) return;
-  flushReading();
-  const dialog = byId('source-dialog');
-  dialog.showModal();
-  const pane = byId('source-reader');
-  measurements.delete(pane);
-  applyPosition(pane);
-}
-
 function wireDialogs() {
   byId('open-about').addEventListener('click', () => byId('about-dialog').showModal());
-  byId('open-source').addEventListener('click', openSource);
   document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => byId(button.dataset.close).close()));
   document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => {
     if (event.target === dialog) {
@@ -464,7 +459,6 @@ function wireReader() {
 
 async function init() {
   wireDialogs();
-  byId('open-source').disabled = true;
   try {
     const response = await fetch('/translation-comparison/site-data.json');
     assert(response.ok, 'Could not load translation data.');
@@ -472,8 +466,7 @@ async function init() {
     validateData(data);
     groupIds = data.alignmentGroups.map((group) => group.id);
     groupSet = new Set(groupIds);
-    for (const id of ids) paragraphs.set(id, new Map(data.fullVersions[id].paragraphs.map((row) => [row.id, row])));
-    paragraphs.set('source', new Map(data.fullSource.paragraphs.map((row) => [row.id, row])));
+    for (const id of ids) paragraphs.set(id, new Map(versionData(id).paragraphs.map((row) => [row.id, row])));
     storageKey = 'azalea:translation-reader:v3:' + fingerprint(JSON.stringify([
       data.story.originalTitle, data.story.sourceUrl, data.fullVersions
     ]));
@@ -481,7 +474,6 @@ async function init() {
     document.querySelector('.reader-shell').hidden = false;
     document.querySelector('.reading-toolbar').hidden = false;
     byId('load-status').hidden = true;
-    byId('open-source').disabled = false;
     ready = true;
     restoreLocation();
     wireReader();
