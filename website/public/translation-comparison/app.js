@@ -1,141 +1,487 @@
-'use strict';
+import {locateReadingPosition, resolveReadingScroll, readingProgress} from './reader-position.js';
 
-(() => {
-  const byId = (id) => document.getElementById(id);
-  const englishIds = ['human', 'neon', 'direct'];
-  let data;
-  let selectedIndex = 0;
-  let selectedVersion = 'human';
-  let view = 'compare';
+const ids = ['human', 'neon', 'direct'];
+const labels = {
+  human: {name: 'Human', credit: 'Yana Zlochistaya', region: 'Human translation by Yana Zlochistaya'},
+  neon: {name: 'Azalea', credit: 'Gemini 4 Neon', region: 'Azalea translation by Gemini 4 Neon'},
+  direct: {name: 'Raw AI', credit: 'GPT-6.2 Sol · Ultra', region: 'Raw AI translation by GPT-6.2 Sol'}
+};
+const byId = (id) => document.getElementById(id);
+const deck = byId('story-deck');
+const cards = new Map();
+const panes = new Map();
+const paragraphs = new Map();
+const programmaticTops = new WeakMap();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let data;
+let groupIds = [];
+let groupSet;
+let activeIndex = 0;
+let position;
+let measurements = new WeakMap();
+let readingFrame = 0;
+let resizeFrame = 0;
+let saveTimer = 0;
+let settleTimer = 0;
+let requestedDeck = null;
+let restoring = false;
+let ready = false;
+let storageKey = '';
+let resizeObserver;
 
-  function readLocation() {
-    const params = new URLSearchParams(location.search);
-    const caseNumber = Number(params.get('excerpt') || 1);
-    selectedIndex = Number.isInteger(caseNumber) && caseNumber > 0 && caseNumber <= data.examples.length ? caseNumber - 1 : 0;
-    selectedVersion = englishIds.includes(params.get('version')) ? params.get('version') : 'human';
-    view = params.get('view') === 'story' ? 'story' : 'compare';
-  }
+function assert(condition, message) {
+  if (!condition) throw new Error(message);
+}
 
-  function saveLocation() {
-    const next = new URL(location.href);
-    next.search = '';
-    if (view === 'story') next.searchParams.set('view', 'story');
-    else {
-      if (selectedIndex) next.searchParams.set('excerpt', String(selectedIndex + 1));
-      if (selectedVersion !== 'human') next.searchParams.set('version', selectedVersion);
+function validateParagraphs(rows) {
+  assert(Array.isArray(rows) && rows.length > 0, 'Missing story paragraphs.');
+  const seen = new Set();
+  for (const row of rows) {
+    assert(row && typeof row.id === 'string' && !seen.has(row.id) && typeof row.text === 'string' && row.text.trim(), 'Invalid story paragraph.');
+    seen.add(row.id);
+    if (row.runs !== undefined) {
+      assert(Array.isArray(row.runs) && row.runs.length > 0 && row.runs.every((r) => r && typeof r.text === 'string') &&
+        row.runs.map((r) => r.text).join('') === row.text, 'Paragraph formatting does not match its text.');
     }
-    history.pushState(null, '', next);
   }
+}
 
-  function makeParagraph(item) {
-    const p = document.createElement('p');
-    p.dataset.paragraphId = item.id;
-    if (item.kind === 'note') p.classList.add('publisher-note');
-    if (item.kind === 'heading') p.classList.add('story-title-paragraph');
-    const runs = item.runs?.length ? item.runs : [{text: item.text}];
-    if (runs.map((r) => r.text).join('') !== item.text) throw new Error('The paragraph formatting does not match its text.');
-    for (const run of runs) {
-      let node = document.createTextNode(run.text);
-      for (const [condition, tag] of [[run.bold, 'strong'], [run.italic, 'em'], [run.underline, 'u'], [run.strike, 's'], [run.verticalAlign === 'superscript', 'sup'], [run.verticalAlign === 'subscript', 'sub']]) {
-        if (condition) {
-          const wrapper = document.createElement(tag);
-          wrapper.append(node);
-          node = wrapper;
-        }
+function validateData(value) {
+  assert(value && value.story && value.fullVersions && Array.isArray(value.alignmentGroups) && value.alignmentGroups.length, 'The full story is unavailable.');
+  for (const id of ids) {
+    const version = value.fullVersions[id];
+    assert(version && typeof version.title === 'string' && version.title.trim(), 'A translation title is missing.');
+    validateParagraphs(version.paragraphs);
+  }
+  validateParagraphs(value.fullSource?.paragraphs);
+  assert(value.fullNeon?.paragraphs?.length === value.story.sourceParagraphCount, 'The Neon source coverage is incomplete.');
+  const frozenBody = value.fullNeon.paragraphs.filter((row) => row.kind === 'body');
+  assert(JSON.stringify(frozenBody.map((row) => [row.id, row.text])) ===
+    JSON.stringify(value.fullVersions.neon.paragraphs.map((row) => [row.id, row.text])), 'The full Neon text differs from the frozen translation.');
+  const seen = new Set();
+  for (const group of value.alignmentGroups) {
+    assert(group && typeof group.id === 'string' && !seen.has(group.id), 'Invalid passage alignment.');
+    seen.add(group.id);
+    for (const key of ['sourceParagraphIds', 'humanParagraphIds', 'neonParagraphIds', 'directParagraphIds']) {
+      assert(Array.isArray(group[key]) && group[key].length && group[key].every((id) => typeof id === 'string'), 'Incomplete passage alignment.');
+    }
+  }
+  for (const role of [...ids, 'source']) {
+    const rows = role === 'source' ? value.fullSource.paragraphs : value.fullVersions[role].paragraphs;
+    const key = role === 'source' ? 'sourceParagraphIds' : role + 'ParagraphIds';
+    const aligned = value.alignmentGroups.flatMap((group) => group[key]);
+    assert(JSON.stringify(aligned) === JSON.stringify(rows.map((row) => row.id)) &&
+      new Set(aligned).size === aligned.length, 'Passage alignment must cover every paragraph exactly once in source order.');
+  }
+}
+
+function makeParagraph(item) {
+  const p = document.createElement('p');
+  p.dataset.paragraphId = item.id;
+  for (const run of item.runs || [{text: item.text}]) {
+    let node = document.createTextNode(run.text);
+    for (const [condition, tag] of [
+      [run.bold, 'strong'], [run.italic, 'em'], [run.underline, 'u'], [run.strike, 's'],
+      [run.verticalAlign === 'superscript', 'sup'], [run.verticalAlign === 'subscript', 'sub']
+    ]) {
+      if (condition) {
+        const wrapper = document.createElement(tag);
+        wrapper.append(node);
+        node = wrapper;
       }
-      p.append(node);
     }
-    return p;
+    p.append(node);
   }
+  return p;
+}
 
-  function renderParagraphs(id, paragraphs) {
-    const content = document.createDocumentFragment();
-    for (const paragraph of paragraphs) content.append(makeParagraph(paragraph));
-    byId(id).replaceChildren(content);
+function makeGroups(role) {
+  const fragment = document.createDocumentFragment();
+  const key = role === 'source' ? 'sourceParagraphIds' : role + 'ParagraphIds';
+  const map = paragraphs.get(role);
+  for (const group of data.alignmentGroups) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'story-group';
+    wrapper.dataset.groupId = group.id;
+    for (const id of group[key]) wrapper.append(makeParagraph(map.get(id)));
+    fragment.append(wrapper);
   }
+  return fragment;
+}
 
-  function renderVersions() {
-    document.querySelectorAll('.mobile-versions button').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.version === selectedVersion));
-    });
-    document.querySelectorAll('.version-card').forEach((card) => {
-      card.classList.toggle('selected', card.dataset.version === selectedVersion);
-    });
+function buildReader() {
+  const fragment = document.createDocumentFragment();
+  for (const [index, id] of ids.entries()) {
+    const meta = labels[id];
+    const card = document.createElement('article');
+    card.className = 'story-card';
+    card.dataset.version = id;
+    card.setAttribute('aria-labelledby', 'version-label-' + id);
+    const header = document.createElement('header');
+    header.className = 'card-header';
+    const heading = document.createElement('div');
+    const label = document.createElement('div');
+    label.className = 'card-label';
+    label.id = 'version-label-' + id;
+    label.textContent = meta.name;
+    const credit = document.createElement('p');
+    credit.className = 'card-credit';
+    credit.textContent = meta.credit;
+    heading.append(label, credit);
+    const counter = document.createElement('span');
+    counter.className = 'card-counter';
+    counter.textContent = (index + 1) + ' / 3';
+    header.append(heading, counter);
+    const pane = document.createElement('div');
+    pane.className = 'story-scroll prose';
+    pane.dataset.version = id;
+    pane.setAttribute('role', 'region');
+    pane.setAttribute('aria-label', meta.region);
+    pane.tabIndex = 0;
+    const content = document.createElement('div');
+    content.className = 'story-content';
+    const opening = document.createElement('div');
+    opening.className = 'story-opening';
+    const title = document.createElement('h2');
+    title.textContent = data.fullVersions[id].title;
+    opening.append(title);
+    const body = document.createElement('div');
+    body.className = 'story-text';
+    body.append(makeGroups(id));
+    const ending = document.createElement('p');
+    ending.className = 'story-ending';
+    ending.textContent = 'End';
+    content.append(opening, body, ending);
+    pane.append(content);
+    card.append(header, pane);
+    fragment.append(card);
+    cards.set(id, card);
+    panes.set(id, pane);
+    pane.addEventListener('scroll', () => onReadingScroll(id), {passive: true});
   }
+  deck.replaceChildren(fragment);
+  byId('source-reader').replaceChildren(makeGroups('source'));
+}
 
-  function render() {
-    const example = data.examples[selectedIndex];
-    byId('excerpt-select').value = String(selectedIndex);
-    byId('excerpt-count').textContent = `${selectedIndex + 1} of ${data.examples.length}`;
-    byId('previous').disabled = selectedIndex === 0;
-    byId('next').disabled = selectedIndex === data.examples.length - 1;
-    for (const version of example.versions) renderParagraphs(`${version.id}-text`, version.paragraphs);
-    byId('compare-panel').hidden = view !== 'compare';
-    byId('story-panel').hidden = view !== 'story';
-    for (const id of ['compare', 'story']) {
-      const button = byId(`${id}-view`);
-      button.classList.toggle('active', view === id);
-      button.setAttribute('aria-pressed', String(view === id));
+function anchorsFor(pane) {
+  const cached = measurements.get(pane);
+  if (cached) return cached;
+  const rect = pane.getBoundingClientRect();
+  // Cards are not transformed. Preserve fractional CSS pixels; offsetHeight is
+  // rounded to an integer and must not be used as an apparent scale factor.
+  const rows = [...pane.querySelectorAll('.story-group')].map((group) => {
+    const bounds = group.getBoundingClientRect();
+    return {groupId: group.dataset.groupId, top: bounds.top - rect.top + pane.scrollTop, height: bounds.height};
+  });
+  measurements.set(pane, rows);
+  return rows;
+}
+
+function capturePosition() {
+  const pane = panes.get(ids[activeIndex]);
+  position = locateReadingPosition(anchorsFor(pane), pane.scrollTop, pane.clientHeight, pane.scrollHeight);
+}
+
+function applyPosition(pane) {
+  const target = resolveReadingScroll(anchorsFor(pane), position, pane.clientHeight, pane.scrollHeight);
+  if (Math.abs(pane.scrollTop - target) > 0.5) {
+    programmaticTops.set(pane, target);
+    pane.scrollTop = target;
+  }
+}
+
+function syncPanes(includeActive = false) {
+  for (const [id, pane] of panes) {
+    if (includeActive || id !== ids[activeIndex]) applyPosition(pane);
+  }
+}
+
+function updateProgress() {
+  const percent = Math.round(readingProgress(position, groupIds) * 100);
+  byId('story-progress').value = percent;
+  byId('progress-text').textContent = percent + '%';
+}
+
+function onReadingScroll(id) {
+  const pane = panes.get(id);
+  const expected = programmaticTops.get(pane);
+  if (expected !== undefined) {
+    programmaticTops.delete(pane);
+    if (Math.abs(pane.scrollTop - expected) < 1.5) return;
+  }
+  if (!ready || restoring || id !== ids[activeIndex]) return;
+  if (readingFrame) return;
+  readingFrame = requestAnimationFrame(() => {
+    readingFrame = 0;
+    capturePosition();
+    syncPanes();
+    updateProgress();
+    queueSave();
+  });
+}
+
+function flushReading() {
+  if (readingFrame) {
+    cancelAnimationFrame(readingFrame);
+    readingFrame = 0;
+  }
+  if (ready && !restoring) capturePosition();
+}
+
+function cardCenter(index) {
+  const card = cards.get(ids[index]);
+  // offsetLeft includes the deck's actual leading padding and is untransformed.
+  const left = card.offsetLeft + card.offsetWidth / 2 - deck.clientWidth / 2;
+  return Math.max(0, Math.min(deck.scrollWidth - deck.clientWidth, left));
+}
+
+function updateVersionUI(announce = false) {
+  for (const [index, id] of ids.entries()) {
+    const selected = index === activeIndex;
+    const card = cards.get(id);
+    card.classList.toggle('is-active', selected);
+    card.inert = !selected;
+    card.setAttribute('aria-hidden', String(!selected));
+    document.querySelector('.version-tabs [data-version="' + id + '"]').setAttribute('aria-pressed', String(selected));
+  }
+  byId('previous-version').disabled = activeIndex === 0;
+  byId('next-version').disabled = activeIndex === ids.length - 1;
+  document.title = data.fullVersions[ids[activeIndex]].title + ' · ' + labels[ids[activeIndex]].name + ' · Azalea';
+  if (announce) byId('version-announcement').textContent = labels[ids[activeIndex]].name + ' translation. Your place in the story is kept.';
+}
+
+function chooseVersion(index, {animate = true, push = true, focusPane = false} = {}) {
+  if (!ready || index < 0 || index >= ids.length || index === activeIndex) return;
+  flushReading();
+  syncPanes();
+  activeIndex = index;
+  applyPosition(panes.get(ids[activeIndex]));
+  updateVersionUI(true);
+  updateProgress();
+  requestedDeck = {index, until: performance.now() + 1000};
+  deck.scrollTo({left: cardCenter(index), behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto'});
+  persist(push ? 'push' : 'replace');
+  if (focusPane) panes.get(ids[index]).focus({preventScroll: true});
+}
+
+function settleDeck() {
+  clearTimeout(settleTimer);
+  if (!ready || restoring) return;
+  let nearest = 0;
+  for (let i = 1; i < ids.length; i++) {
+    if (Math.abs(cardCenter(i) - deck.scrollLeft) < Math.abs(cardCenter(nearest) - deck.scrollLeft)) nearest = i;
+  }
+  if (requestedDeck && nearest !== requestedDeck.index && performance.now() < requestedDeck.until) {
+    settleTimer = setTimeout(settleDeck, 100);
+    return;
+  }
+  requestedDeck = null;
+  if (nearest !== activeIndex) {
+    // Inactive panes have already followed the active reading position during the swipe.
+    activeIndex = nearest;
+    applyPosition(panes.get(ids[activeIndex]));
+    updateVersionUI(true);
+    updateProgress();
+    persist('push');
+  }
+}
+
+function queueSettle() {
+  if (!ready || restoring) return;
+  syncPanes();
+  clearTimeout(settleTimer);
+  settleTimer = setTimeout(settleDeck, 140);
+}
+
+function queueReflow() {
+  if (!ready || resizeFrame) return;
+  resizeFrame = requestAnimationFrame(() => {
+    resizeFrame = 0;
+    measurements = new WeakMap();
+    syncPanes(true);
+    deck.scrollTo({left: cardCenter(activeIndex), behavior: 'auto'});
+    updateProgress();
+  });
+}
+
+function beginning() {
+  return {groupId: groupIds[0], fraction: 0, atStart: true, atEnd: false};
+}
+
+function validPosition(value) {
+  return value && groupSet.has(value.groupId) && Number.isFinite(value.fraction) &&
+    value.fraction >= 0 && value.fraction <= 1 &&
+    typeof value.atStart === 'boolean' && typeof value.atEnd === 'boolean';
+}
+
+function readSaved() {
+  try {
+    const value = JSON.parse(localStorage.getItem(storageKey));
+    if (value?.schemaVersion === 1 && ids.includes(value.version) && validPosition(value.position)) return value;
+  } catch {}
+  return null;
+}
+
+function readLocation() {
+  const saved = readSaved();
+  const params = new URLSearchParams(location.search);
+  const explicitVersion = ids.includes(params.get('version')) ? params.get('version') :
+    params.get('view') === 'story' ? 'neon' : null;
+  const version = explicitVersion || saved?.version || 'human';
+  let nextPosition = saved?.position || beginning();
+  if (params.has('at')) {
+    const at = params.get('at');
+    if (at === 'start') nextPosition = beginning();
+    else if (at === 'end') nextPosition = {groupId: groupIds.at(-1), fraction: 1, atStart: false, atEnd: true};
+    else if (groupSet.has(at)) {
+      const fraction = Number(params.get('fraction') || 0);
+      nextPosition = {groupId: at, fraction: Number.isFinite(fraction) ? Math.max(0, Math.min(1, fraction)) : 0, atStart: false, atEnd: false};
+    } else nextPosition = beginning();
+  } else if (params.has('excerpt')) {
+    const number = Number(params.get('excerpt'));
+    const groupNumber = Number.isInteger(number) && number > 0 ? data.examples?.[number - 1]?.alignmentGroupNumbers?.[0] : null;
+    const group = Number.isInteger(groupNumber) ? data.alignmentGroups[groupNumber - 1] : null;
+    nextPosition = group ? {groupId: group.id, fraction: 0, atStart: false, atEnd: false} : beginning();
+  } else if (params.get('view') === 'story') nextPosition = beginning();
+  return {version, position: nextPosition};
+}
+
+function fingerprint(value) {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+  return (hash >>> 0).toString(16);
+}
+
+function persist(mode = 'replace') {
+  if (!ready || restoring || !validPosition(position)) return;
+  clearTimeout(saveTimer);
+  const snapshot = {schemaVersion: 1, version: ids[activeIndex], position};
+  try {localStorage.setItem(storageKey, JSON.stringify(snapshot));} catch {}
+  const url = new URL(location.href);
+  url.searchParams.delete('view');
+  url.searchParams.delete('excerpt');
+  url.searchParams.set('version', snapshot.version);
+  url.searchParams.set('at', position.atStart ? 'start' : position.atEnd ? 'end' : position.groupId);
+  if (!position.atStart && !position.atEnd && position.fraction > 0) url.searchParams.set('fraction', position.fraction.toFixed(4));
+  else url.searchParams.delete('fraction');
+  const current = location.pathname + location.search + location.hash;
+  const next = url.pathname + url.search + url.hash;
+  if (next !== current) {
+    // Browser history can be rate-limited or inactive during pagehide; the local
+    // reading bookmark above remains useful even when the address cannot update.
+    try {history[mode === 'push' ? 'pushState' : 'replaceState'](snapshot, '', next);} catch {}
+  }
+}
+
+function queueSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => persist('replace'), 250);
+}
+
+function restoreLocation() {
+  clearTimeout(saveTimer);
+  clearTimeout(settleTimer);
+  if (readingFrame) cancelAnimationFrame(readingFrame);
+  readingFrame = 0;
+  requestedDeck = null;
+  restoring = true;
+  const state = readLocation();
+  activeIndex = ids.indexOf(state.version);
+  position = state.position;
+  updateVersionUI();
+  syncPanes(true);
+  deck.scrollTo({left: cardCenter(activeIndex), behavior: 'auto'});
+  updateProgress();
+  requestAnimationFrame(() => {restoring = false; persist('replace');});
+}
+
+function openSource() {
+  if (!ready) return;
+  flushReading();
+  const dialog = byId('source-dialog');
+  dialog.showModal();
+  const pane = byId('source-reader');
+  measurements.delete(pane);
+  applyPosition(pane);
+}
+
+function wireDialogs() {
+  byId('open-about').addEventListener('click', () => byId('about-dialog').showModal());
+  byId('open-source').addEventListener('click', openSource);
+  document.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => byId(button.dataset.close).close()));
+  document.querySelectorAll('dialog').forEach((dialog) => dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
     }
-    document.title = view === 'story' ? `${data.fullNeon.title} · Neon translation · Azalea` : `${example.title} · Translation samples · Azalea`;
-    renderVersions();
-  }
+  }));
+  const downloads = document.querySelector('.downloads');
+  document.addEventListener('click', (event) => {
+    if (downloads.open && (!downloads.contains(event.target) || event.target.closest('a'))) downloads.open = false;
+  });
+  document.addEventListener('keydown', (event) => {if (event.key === 'Escape') downloads.open = false;});
+}
 
-  function chooseExcerpt(index) {
-    selectedIndex = index;
-    render();
-    saveLocation();
-  }
-
-  function chooseView(nextView) {
-    if (view === nextView) return;
-    view = nextView;
-    render();
-    saveLocation();
-  }
-
-  async function init() {
-    try {
-      const response = await fetch('/translation-comparison/site-data.json');
-      if (!response.ok) throw new Error('Could not load the translation data.');
-      data = await response.json();
-      if (!Array.isArray(data.examples) || data.examples.length !== 6 || !Number.isInteger(data.story?.sourceParagraphCount) || data.story.sourceParagraphCount < 1 || data.fullNeon?.paragraphs?.length !== data.story.sourceParagraphCount) throw new Error('The sample data is incomplete.');
-      const options = data.examples.map((example, index) => {
-        const option = document.createElement('option');
-        option.value = String(index);
-        option.textContent = example.title;
-        return option;
-      });
-      byId('excerpt-select').replaceChildren(...options);
-      byId('story-title').textContent = data.fullNeon.title;
-      renderParagraphs('full-story', data.fullNeon.paragraphs);
-      readLocation();
-      render();
-      byId('load-status').hidden = true;
-      byId('excerpt-select').addEventListener('change', (event) => chooseExcerpt(Number(event.target.value)));
-      byId('previous').addEventListener('click', () => {if (selectedIndex > 0) chooseExcerpt(selectedIndex - 1);});
-      byId('next').addEventListener('click', () => {if (selectedIndex < data.examples.length - 1) chooseExcerpt(selectedIndex + 1);});
-      byId('compare-view').addEventListener('click', () => chooseView('compare'));
-      byId('story-view').addEventListener('click', () => chooseView('story'));
-      document.querySelectorAll('.mobile-versions button').forEach((button) => button.addEventListener('click', () => {
-        selectedVersion = button.dataset.version;
-        renderVersions();
-        saveLocation();
-      }));
-      window.addEventListener('popstate', () => {readLocation(); render();});
-      document.addEventListener('click', (event) => {
-        const menu = document.querySelector('.download-menu');
-        if (menu.open && (!menu.contains(event.target) || event.target.closest('a'))) menu.open = false;
-      });
-      document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape') document.querySelector('.download-menu').open = false;
-      });
-    } catch (error) {
-      byId('load-status').textContent = 'The reader could not load. Please refresh, or use the Word downloads above.';
-      byId('load-status').setAttribute('role', 'alert');
-      console.error(error);
+function wireReader() {
+  document.querySelectorAll('.version-tabs [data-version]').forEach((button) => {
+    button.addEventListener('click', () => chooseVersion(ids.indexOf(button.dataset.version)));
+  });
+  byId('previous-version').addEventListener('click', () => chooseVersion(activeIndex - 1));
+  byId('next-version').addEventListener('click', () => chooseVersion(activeIndex + 1));
+  deck.addEventListener('scroll', queueSettle, {passive: true});
+  deck.addEventListener('scrollend', settleDeck);
+  deck.addEventListener('focus', (event) => {
+    if (event.target === deck && ready) panes.get(ids[activeIndex]).focus({preventScroll: true});
+  });
+  deck.addEventListener('pointerdown', () => {if (ready) {flushReading(); syncPanes();}}, {passive: true});
+  deck.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+    event.preventDefault();
+    chooseVersion(activeIndex + (event.key === 'ArrowRight' ? 1 : -1), {focusPane: true});
+  });
+  window.addEventListener('resize', queueReflow, {passive: true});
+  if ('ResizeObserver' in window) {
+    resizeObserver = new ResizeObserver(queueReflow);
+    for (const pane of panes.values()) {
+      resizeObserver.observe(pane);
+      resizeObserver.observe(pane.firstElementChild);
     }
   }
+  document.fonts?.ready.then(queueReflow).catch(() => {});
+  window.addEventListener('popstate', restoreLocation);
+  window.addEventListener('pagehide', () => {flushReading(); persist('replace');});
+  document.addEventListener('visibilitychange', () => {if (document.hidden) {flushReading(); persist('replace');}});
+}
 
-  init();
-})();
+async function init() {
+  wireDialogs();
+  byId('open-source').disabled = true;
+  try {
+    const response = await fetch('/translation-comparison/site-data.json');
+    assert(response.ok, 'Could not load translation data.');
+    data = await response.json();
+    validateData(data);
+    groupIds = data.alignmentGroups.map((group) => group.id);
+    groupSet = new Set(groupIds);
+    for (const id of ids) paragraphs.set(id, new Map(data.fullVersions[id].paragraphs.map((row) => [row.id, row])));
+    paragraphs.set('source', new Map(data.fullSource.paragraphs.map((row) => [row.id, row])));
+    storageKey = 'azalea:translation-reader:v3:' + fingerprint(JSON.stringify([
+      data.story.originalTitle, data.story.sourceUrl, data.fullVersions
+    ]));
+    buildReader();
+    document.querySelector('.reader-shell').hidden = false;
+    document.querySelector('.reading-toolbar').hidden = false;
+    byId('load-status').hidden = true;
+    byId('open-source').disabled = false;
+    ready = true;
+    restoreLocation();
+    wireReader();
+  } catch (error) {
+    byId('load-status').textContent = 'The reader could not load. Please refresh, or download the Word documents above.';
+    byId('load-status').setAttribute('role', 'alert');
+    document.querySelectorAll('.version-tabs button').forEach((button) => {button.disabled = true;});
+    console.error(error);
+  }
+}
+
+init();
