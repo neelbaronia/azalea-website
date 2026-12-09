@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "title": "Russian translation comparison",
-  "subtitle": "Selected excerpts from Чертова шапка by Klementina Shirshova",
-  "intro": "Six excerpts show the same Russian passages and three English versions. The complete Neon translation is available separately.",
+  "subtitle": "Чертова шапка by Klementina Shirshova",
+  "intro": "Read the complete human, Azalea AI, and raw AI translations of the same Russian story.",
   "story": {
     "originalTitle": "Чертова шапка",
     "author": "Клементина Ширшова",
     "authorEnglish": "Klementina Shirshova",
     "humanTitle": "Damn Hat",
-    "neonTitle": "The Damned Hat",
+    "azaleaTitle": "The Damned Hat",
     "directTitle": "The Damn Hat",
     "sourceLanguage": "Russian",
     "targetLanguage": "English",
@@ -23,9 +23,9 @@
       "description": "Yana Zlochistaya’s independently commissioned English translation, reproduced from her submitted Word document."
     },
     {
-      "id": "neon",
-      "label": "Azalea workflow",
-      "description": "Gemini 4 Neon with xhigh reasoning, using whole-story preparation, a shared name/style register, drafting, bilingual audits, source-grounded revision, and English editing. The current workflow also checks contextual names, linked motifs, and cultural references. Sections were processed in parallel with the same shared register. Generated December 8, 2026; AI output before final human editorial review."
+      "id": "azalea",
+      "label": "Azalea AI",
+      "description": "Azalea AI uses whole-story preparation, a shared name/style register, drafting, bilingual audits, source-grounded revision, and English editing. The current workflow also checks contextual names, linked motifs, and cultural references. Sections were processed in parallel with the same shared register. Generated December 8, 2026; AI output before final human editorial review."
     },
     {
       "id": "direct",
@@ -36,23 +36,18 @@
   "caveats": [
     "These excerpts were chosen from the source and human translation before the selector inspected either new model output. They are curated examples, not a random or blinded benchmark. Because the model and workflow both differ, this comparison cannot isolate the effect of the process or establish a statistical winner.",
     "Wording, emphasis, and paragraph divisions are retained. Typography is matched across versions. The AI versions have not received final human editorial review.",
-    "Neon’s audits leave the working title and Sveta’s family relationship for human editorial review."
+    "Azalea AI’s audits leave the working title and Sveta’s family relationship for human editorial review."
   ],
-  "editorialNote": "Neon’s audits leave the working title and Sveta’s family relationship for human editorial review.",
+  "editorialNote": "Azalea AI’s audits leave the working title and Sveta’s family relationship for human editorial review.",
   "documentDate": "2026-12-08",
   "versions": {
     "human": {
       "label": "Human translation: Yana Zlochistaya",
       "translator": "Yana Zlochistaya"
     },
-    "neon": {
-      "label": "Azalea workflow: Gemini 4 Neon",
-      "model": "gemini-4-neon",
-      "reasoning": "xhigh",
-      "maxOutputTokens": 65536,
-      "promptVersion": "literary-book-2026-12-07-v3",
+    "azalea": {
+      "label": "Azalea AI",
       "generatedDate": "2026-12-08",
-      "sectionContextPolicy": "shared-source-v1",
       "workflowStatus": "needs_review",
       "humanEditorialReviewComplete": false
     },
@@ -169,8 +164,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -303,8 +298,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -434,8 +429,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -628,8 +623,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -752,8 +747,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -892,8 +887,8 @@
           ]
         },
         {
-          "id": "neon",
-          "label": "Azalea workflow: Gemini 4 Neon",
+          "id": "azalea",
+          "label": "Azalea AI",
           "language": "en",
           "paragraphs": [
             {
@@ -968,7 +963,7 @@
       ]
     }
   ],
-  "fullNeon": {
+  "fullAzalea": {
     "title": "The Damned Hat",
     "paragraphs": [
       {
@@ -2417,7 +2412,7 @@
         }
       ]
     },
-    "neon": {
+    "azalea": {
       "title": "The Damned Hat",
       "paragraphs": [
         {
@@ -3461,7 +3456,7 @@
         "yana-docx-p0003",
         "yana-docx-p0004"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0002",
         "story-02-p0003",
         "story-02-p0004"
@@ -3480,7 +3475,7 @@
       "humanParagraphIds": [
         "yana-docx-p0005"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0005"
       ],
       "directParagraphIds": [
@@ -3495,7 +3490,7 @@
       "humanParagraphIds": [
         "yana-docx-p0006"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0006"
       ],
       "directParagraphIds": [
@@ -3510,7 +3505,7 @@
       "humanParagraphIds": [
         "yana-docx-p0007"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0007"
       ],
       "directParagraphIds": [
@@ -3526,7 +3521,7 @@
         "yana-docx-p0008",
         "yana-docx-p0009"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0008"
       ],
       "directParagraphIds": [
@@ -3541,7 +3536,7 @@
       "humanParagraphIds": [
         "yana-docx-p0010"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0009"
       ],
       "directParagraphIds": [
@@ -3556,7 +3551,7 @@
       "humanParagraphIds": [
         "yana-docx-p0011"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0010"
       ],
       "directParagraphIds": [
@@ -3572,7 +3567,7 @@
       "humanParagraphIds": [
         "yana-docx-p0012"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0011",
         "story-02-p0012"
       ],
@@ -3590,7 +3585,7 @@
         "yana-docx-p0013",
         "yana-docx-p0014"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0013"
       ],
       "directParagraphIds": [
@@ -3605,7 +3600,7 @@
       "humanParagraphIds": [
         "yana-docx-p0015"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0014"
       ],
       "directParagraphIds": [
@@ -3620,7 +3615,7 @@
       "humanParagraphIds": [
         "yana-docx-p0016"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0015"
       ],
       "directParagraphIds": [
@@ -3635,7 +3630,7 @@
       "humanParagraphIds": [
         "yana-docx-p0017"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0016"
       ],
       "directParagraphIds": [
@@ -3650,7 +3645,7 @@
       "humanParagraphIds": [
         "yana-docx-p0018"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0017"
       ],
       "directParagraphIds": [
@@ -3667,7 +3662,7 @@
         "yana-docx-p0019",
         "yana-docx-p0020"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0018",
         "story-02-p0019"
       ],
@@ -3686,7 +3681,7 @@
         "yana-docx-p0021",
         "yana-docx-p0022"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0020",
         "story-02-p0021"
       ],
@@ -3703,7 +3698,7 @@
       "humanParagraphIds": [
         "yana-docx-p0023"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0022"
       ],
       "directParagraphIds": [
@@ -3718,7 +3713,7 @@
       "humanParagraphIds": [
         "yana-docx-p0024"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0023"
       ],
       "directParagraphIds": [
@@ -3733,7 +3728,7 @@
       "humanParagraphIds": [
         "yana-docx-p0025"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0024"
       ],
       "directParagraphIds": [
@@ -3750,7 +3745,7 @@
         "yana-docx-p0026",
         "yana-docx-p0027"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0025",
         "story-02-p0026"
       ],
@@ -3767,7 +3762,7 @@
       "humanParagraphIds": [
         "yana-docx-p0028"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0027"
       ],
       "directParagraphIds": [
@@ -3782,7 +3777,7 @@
       "humanParagraphIds": [
         "yana-docx-p0029"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0028"
       ],
       "directParagraphIds": [
@@ -3797,7 +3792,7 @@
       "humanParagraphIds": [
         "yana-docx-p0030"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0029"
       ],
       "directParagraphIds": [
@@ -3814,7 +3809,7 @@
         "yana-docx-p0032",
         "yana-docx-p0033"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0030"
       ],
       "directParagraphIds": [
@@ -3829,7 +3824,7 @@
       "humanParagraphIds": [
         "yana-docx-p0034"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0031"
       ],
       "directParagraphIds": [
@@ -3844,7 +3839,7 @@
       "humanParagraphIds": [
         "yana-docx-p0035"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0032"
       ],
       "directParagraphIds": [
@@ -3859,7 +3854,7 @@
       "humanParagraphIds": [
         "yana-docx-p0036"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0033"
       ],
       "directParagraphIds": [
@@ -3874,7 +3869,7 @@
       "humanParagraphIds": [
         "yana-docx-p0037"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0034"
       ],
       "directParagraphIds": [
@@ -3889,7 +3884,7 @@
       "humanParagraphIds": [
         "yana-docx-p0038"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0035"
       ],
       "directParagraphIds": [
@@ -3904,7 +3899,7 @@
       "humanParagraphIds": [
         "yana-docx-p0039"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0036"
       ],
       "directParagraphIds": [
@@ -3919,7 +3914,7 @@
       "humanParagraphIds": [
         "yana-docx-p0040"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0037"
       ],
       "directParagraphIds": [
@@ -3934,7 +3929,7 @@
       "humanParagraphIds": [
         "yana-docx-p0041"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0038"
       ],
       "directParagraphIds": [
@@ -3949,7 +3944,7 @@
       "humanParagraphIds": [
         "yana-docx-p0042"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0039"
       ],
       "directParagraphIds": [
@@ -3964,7 +3959,7 @@
       "humanParagraphIds": [
         "yana-docx-p0043"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0040"
       ],
       "directParagraphIds": [
@@ -3979,7 +3974,7 @@
       "humanParagraphIds": [
         "yana-docx-p0044"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0041"
       ],
       "directParagraphIds": [
@@ -3994,7 +3989,7 @@
       "humanParagraphIds": [
         "yana-docx-p0045"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0042"
       ],
       "directParagraphIds": [
@@ -4009,7 +4004,7 @@
       "humanParagraphIds": [
         "yana-docx-p0046"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0043"
       ],
       "directParagraphIds": [
@@ -4024,7 +4019,7 @@
       "humanParagraphIds": [
         "yana-docx-p0047"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0044"
       ],
       "directParagraphIds": [
@@ -4039,7 +4034,7 @@
       "humanParagraphIds": [
         "yana-docx-p0048"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0045"
       ],
       "directParagraphIds": [
@@ -4054,7 +4049,7 @@
       "humanParagraphIds": [
         "yana-docx-p0049"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0046"
       ],
       "directParagraphIds": [
@@ -4069,7 +4064,7 @@
       "humanParagraphIds": [
         "yana-docx-p0050"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0047"
       ],
       "directParagraphIds": [
@@ -4084,7 +4079,7 @@
       "humanParagraphIds": [
         "yana-docx-p0051"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0048"
       ],
       "directParagraphIds": [
@@ -4099,7 +4094,7 @@
       "humanParagraphIds": [
         "yana-docx-p0052"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0049"
       ],
       "directParagraphIds": [
@@ -4114,7 +4109,7 @@
       "humanParagraphIds": [
         "yana-docx-p0053"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0050"
       ],
       "directParagraphIds": [
@@ -4129,7 +4124,7 @@
       "humanParagraphIds": [
         "yana-docx-p0054"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0051"
       ],
       "directParagraphIds": [
@@ -4144,7 +4139,7 @@
       "humanParagraphIds": [
         "yana-docx-p0055"
       ],
-      "neonParagraphIds": [
+      "azaleaParagraphIds": [
         "story-02-p0052"
       ],
       "directParagraphIds": [

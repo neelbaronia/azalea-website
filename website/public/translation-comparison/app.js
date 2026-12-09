@@ -1,9 +1,9 @@
 import {locateReadingPosition, resolveReadingScroll, readingProgress} from './reader-position.js';
 
-const ids = ['human', 'neon', 'direct'];
+const ids = ['human', 'azalea', 'direct'];
 const labels = {
   human: {name: 'Human', credit: 'Yana Zlochistaya', region: 'Human translation by Yana Zlochistaya'},
-  neon: {name: 'Azalea', credit: 'Gemini 4 Neon', region: 'Azalea translation by Gemini 4 Neon'},
+  azalea: {name: 'Azalea AI', credit: '', region: 'Azalea AI translation'},
   direct: {name: 'Raw AI', credit: 'GPT-6.2 Sol · Ultra', region: 'Raw AI translation by GPT-6.2 Sol'}
 };
 const byId = (id) => document.getElementById(id);
@@ -54,15 +54,15 @@ function validateData(value) {
     validateParagraphs(version.paragraphs);
   }
   validateParagraphs(value.fullSource?.paragraphs);
-  assert(value.fullNeon?.paragraphs?.length === value.story.sourceParagraphCount, 'The Neon source coverage is incomplete.');
-  const frozenBody = value.fullNeon.paragraphs.filter((row) => row.kind === 'body');
+  assert(value.fullAzalea?.paragraphs?.length === value.story.sourceParagraphCount, 'The Azalea AI source coverage is incomplete.');
+  const frozenBody = value.fullAzalea.paragraphs.filter((row) => row.kind === 'body');
   assert(JSON.stringify(frozenBody.map((row) => [row.id, row.text])) ===
-    JSON.stringify(value.fullVersions.neon.paragraphs.map((row) => [row.id, row.text])), 'The full Neon text differs from the frozen translation.');
+    JSON.stringify(value.fullVersions.azalea.paragraphs.map((row) => [row.id, row.text])), 'The full Azalea AI text differs from the frozen translation.');
   const seen = new Set();
   for (const group of value.alignmentGroups) {
     assert(group && typeof group.id === 'string' && !seen.has(group.id), 'Invalid passage alignment.');
     seen.add(group.id);
-    for (const key of ['sourceParagraphIds', 'humanParagraphIds', 'neonParagraphIds', 'directParagraphIds']) {
+    for (const key of ['sourceParagraphIds', 'humanParagraphIds', 'azaleaParagraphIds', 'directParagraphIds']) {
       assert(Array.isArray(group[key]) && group[key].length && group[key].every((id) => typeof id === 'string'), 'Incomplete passage alignment.');
     }
   }
@@ -127,6 +127,7 @@ function buildReader() {
     const credit = document.createElement('p');
     credit.className = 'card-credit';
     credit.textContent = meta.credit;
+    if (!meta.credit) credit.setAttribute('aria-hidden', 'true');
     heading.append(label, credit);
     const counter = document.createElement('span');
     counter.className = 'card-counter';
@@ -315,18 +316,26 @@ function validPosition(value) {
 }
 
 function readSaved() {
-  try {
-    const value = JSON.parse(localStorage.getItem(storageKey));
-    if (value?.schemaVersion === 1 && ids.includes(value.version) && validPosition(value.position)) return value;
-  } catch {}
+  // Preserve the previous public reader's bookmark through this branding change.
+  const previousKey = 'azalea:translation-reader:v3:4829deaf';
+  for (const key of [storageKey, previousKey]) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key));
+      if (value?.schemaVersion !== 1 || !validPosition(value.position)) continue;
+      const version = ids.includes(value.version) ? value.version :
+        key === previousKey ? 'azalea' : null;
+      if (version) return {...value, version};
+    } catch {}
+  }
   return null;
 }
 
 function readLocation() {
   const saved = readSaved();
   const params = new URLSearchParams(location.search);
+  // Old links to our translation retain their passage and use the public name.
   const explicitVersion = ids.includes(params.get('version')) ? params.get('version') :
-    params.get('view') === 'story' ? 'neon' : null;
+    params.has('version') || params.get('view') === 'story' ? 'azalea' : null;
   const version = explicitVersion || saved?.version || 'human';
   let nextPosition = saved?.position || beginning();
   if (params.has('at')) {
