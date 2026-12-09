@@ -9,7 +9,7 @@
     "authorEnglish": "Klementina Shirshova",
     "humanTitle": "Damn Hat",
     "azaleaTitle": "The Damned Hat",
-    "directTitle": "The Damn Hat",
+    "directTitle": "The Devil's Hat",
     "sourceLanguage": "Russian",
     "targetLanguage": "English",
     "sourceUrl": "https://nm1925.ru/articles/2025/12-2025/chertova-shapka/",
@@ -30,7 +30,7 @@
     {
       "id": "direct",
       "label": "Direct model baseline",
-      "description": "GPT-6.2 Sol with ultra reasoning, generated December 8, 2026 in a fresh source-only session. It received the complete Russian story and a simple translation request, without the other translations, shared register, or separate audit and editing stages."
+      "description": "Inkling-2-Mini, generated December 8, 2026 in a fresh source-only request with a simple translation prompt. It received the complete Russian story, without the other translations, shared register, or separate audit and editing stages."
     }
   ],
   "caveats": [
@@ -52,12 +52,12 @@
       "humanEditorialReviewComplete": false
     },
     "direct": {
-      "label": "Direct model baseline: GPT-6.2 Sol, ultra",
-      "model": "gpt-6.2-sol",
-      "reasoning": "ultra",
+      "label": "Direct model baseline: Inkling-2-Mini",
+      "model": "thinkingmachines/Inkling-2-Mini",
+      "reasoning": "none",
       "generatedDate": "2026-12-08",
       "sourceOnly": true,
-      "modelVersionSeparatelyReported": false
+      "modelVersionSeparatelyReported": true
     }
   },
   "examples": [
@@ -202,36 +202,36 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0002",
-              "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke.",
+              "text": "— Here, take the gift. Never take it off, — Mom said with a smile, as if joking.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke."
+                  "text": "— Here, take the gift. Never take it off, — Mom said with a smile, as if joking."
                 }
               ]
             },
             {
               "id": "story-02-p0003",
-              "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment.",
+              "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat, knitted by her mother. Not in summer, not in the bathroom, not in the apartment.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment."
+                  "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat, knitted by her mother. Not in summer, not in the bathroom, not in the apartment."
                 }
               ]
             },
             {
               "id": "story-02-p0004",
-              "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn.",
+              "text": "Mom had bequeathed herself to be cremated and died of cancer in early winter. With her mind, Zhenya understood that her parents' apartment was full of her mother's things, that the hat was not the last thing that remained of her. But when the coffin went into the furnace's throat, she dug her fingers into the white yarn.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn."
+                  "text": "Mom had bequeathed herself to be cremated and died of cancer in early winter. With her mind, Zhenya understood that her parents' apartment was full of her mother's things, that the hat was not the last thing that remained of her. But when the coffin went into the furnace's throat, she dug her fingers into the white yarn."
                 }
               ]
             }
@@ -326,26 +326,26 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0011",
-              "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order.",
+              "text": "By the way, about Dad — she would soon see him. Zhenya pulled herself together and went with everyone first to bury the ashes, and then to the memorial meal. A rare occasion when you can see all the relatives at once. As if on purpose, at the memorial they sat opposite each other. He ate for three; Zhenya watched with disgust as he piled up pies with meat, apple, cabbage, all mixed together.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order."
+                  "text": "By the way, about Dad — she would soon see him. Zhenya pulled herself together and went with everyone first to bury the ashes, and then to the memorial meal. A rare occasion when you can see all the relatives at once. As if on purpose, at the memorial they sat opposite each other. He ate for three; Zhenya watched with disgust as he piled up pies with meat, apple, cabbage, all mixed together."
                 }
               ]
             },
             {
               "id": "story-02-p0012",
-              "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!",
+              "text": "They had been sitting in this restaurant for several hours; everything in it seemed to be from the nineties: wooden tables, benches on which their distant relatives sat in a row — Aunt Lyuba with bright pink lipstick and black-lined eyes, drunk Uncle Gena, her sister Sveta — seventh water on kefir. Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And she discovered that the hat was not in the bag!",
               "kind": "body",
               "runs": [
                 {
-                  "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!"
+                  "text": "They had been sitting in this restaurant for several hours; everything in it seemed to be from the nineties: wooden tables, benches on which their distant relatives sat in a row — Aunt Lyuba with bright pink lipstick and black-lined eyes, drunk Uncle Gena, her sister Sveta — seventh water on kefir. Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And she discovered that the hat was not in the bag!"
                 }
               ]
             }
@@ -457,26 +457,26 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0025",
-              "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”",
+              "text": "— Oh, — the man, as if waking up, — you really aren't Anya! But you look like her from behind, also thin, small. And Anya also has a similar hat.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”"
+                  "text": "— Oh, — the man, as if waking up, — you really aren't Anya! But you look like her from behind, also thin, small. And Anya also has a similar hat."
                 }
               ]
             },
             {
               "id": "story-02-p0026",
-              "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed.",
+              "text": "The rest of the way, Zhenya cursed the hat. And the hat didn't hold back — it stung so much that she wanted to rip it off her head and throw it into the first trash can she came across.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed."
+                  "text": "The rest of the way, Zhenya cursed the hat. And the hat didn't hold back — it stung so much that she wanted to rip it off her head and throw it into the first trash can she came across."
                 }
               ]
             }
@@ -661,36 +661,36 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0030",
-              "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast.",
+              "text": "Zhenya woke up in the morning as if with a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, did her hair... Before leaving the house, a whimsical thought came: maybe not this hat? Not wearing it today? As if sensing betrayal, the hat lay alone on the dresser, threateningly drooping down. \"I'll just drop it right on the dirty boots, you'll know!\" Zhenya decided that the hat irritated her and she would leave it at home, but first she would check the weather forecast.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast."
+                  "text": "Zhenya woke up in the morning as if with a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, did her hair... Before leaving the house, a whimsical thought came: maybe not this hat? Not wearing it today? As if sensing betrayal, the hat lay alone on the dresser, threateningly drooping down. \"I'll just drop it right on the dirty boots, you'll know!\" Zhenya decided that the hat irritated her and she would leave it at home, but first she would check the weather forecast."
                 }
               ]
             },
             {
               "id": "story-02-p0031",
-              "text": "“Don’t even think about going out without a hat,” Mom said inside her head.",
+              "text": "\"Don't even think about going without the hat,\" Mom commented inside her head.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "“Don’t even think about going out without a hat,” Mom said inside her head."
+                  "text": "\"Don't even think about going without the hat,\" Mom commented inside her head."
                 }
               ]
             },
             {
               "id": "story-02-p0032",
-              "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something.",
+              "text": "And she was right — it was minus ten outside. Yes, yesterday there was only a light frost, but what did she want when winter was in full swing. Zhenya put on her shoes, pulled on her jacket, said goodbye to her hairstyle and pulled the hat on. Then she turned toward the door to leave and felt that she had stepped on something.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something."
+                  "text": "And she was right — it was minus ten outside. Yes, yesterday there was only a light frost, but what did she want when winter was in full swing. Zhenya put on her shoes, pulled on her jacket, said goodbye to her hairstyle and pulled the hat on. Then she turned toward the door to leave and felt that she had stepped on something."
                 }
               ]
             }
@@ -765,16 +765,16 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0048",
-              "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world.",
+              "text": "The hat, it seemed, was also angry at Zhenya, which is why it was causing her all these troubles. On the other hand, Zhenya thought, the hat is just an object; it can't be angry. So, it's the other way around — Zhenya is angry at the hat. And it's understandable why. Because it came to her at such a terrible price, because now she was left completely alone, and besides the hat, she had, practically, nothing truly warm in this world.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world."
+                  "text": "The hat, it seemed, was also angry at Zhenya, which is why it was causing her all these troubles. On the other hand, Zhenya thought, the hat is just an object; it can't be angry. So, it's the other way around — Zhenya is angry at the hat. And it's understandable why. Because it came to her at such a terrible price, because now she was left completely alone, and besides the hat, she had, practically, nothing truly warm in this world."
                 }
               ]
             }
@@ -925,36 +925,36 @@
         },
         {
           "id": "direct",
-          "label": "Direct model baseline: GPT-6.2 Sol, ultra",
+          "label": "Direct model baseline: Inkling-2-Mini",
           "language": "en",
           "paragraphs": [
             {
               "id": "story-02-p0050",
-              "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”",
+              "text": "Zhenya alternately pulled Mom to herself and pushed her away, crying and wailing: \"Mom, forgive me, let me go. Please, let me take off the hat.\" Mom frowned, argued and got angry. But finally she said: \"I allow it.\"",
               "kind": "body",
               "runs": [
                 {
-                  "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”"
+                  "text": "Zhenya alternately pulled Mom to herself and pushed her away, crying and wailing: \"Mom, forgive me, let me go. Please, let me take off the hat.\" Mom frowned, argued and got angry. But finally she said: \"I allow it.\""
                 }
               ]
             },
             {
               "id": "story-02-p0051",
-              "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave.",
+              "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom's photo for a long time. The mother's steel gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and placed it on the grave.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave."
+                  "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom's photo for a long time. The mother's steel gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and placed it on the grave."
                 }
               ]
             },
             {
               "id": "story-02-p0052",
-              "text": "The hat looked perfectly ordinary, at peace.",
+              "text": "The hat looked completely ordinary, calmed down.",
               "kind": "body",
               "runs": [
                 {
-                  "text": "The hat looked perfectly ordinary, at peace."
+                  "text": "The hat looked completely ordinary, calmed down."
                 }
               ]
             }
@@ -2928,515 +2928,515 @@
       ]
     },
     "direct": {
-      "title": "The Damn Hat",
+      "title": "The Devil's Hat",
       "paragraphs": [
         {
           "id": "story-02-p0002",
-          "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke.",
+          "text": "— Here, take the gift. Never take it off, — Mom said with a smile, as if joking.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Here, a present for you. Never take it off,” Mom said with a smile, as if she’d made a joke."
+              "text": "— Here, take the gift. Never take it off, — Mom said with a smile, as if joking."
             }
           ]
         },
         {
           "id": "story-02-p0003",
-          "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment.",
+          "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat, knitted by her mother. Not in summer, not in the bathroom, not in the apartment.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat Mom had knitted her. Not in the summer, not in the bath, not even in the apartment."
+              "text": "Zhenya laughed through her tears. She imagined actually never taking off this warm hat, knitted by her mother. Not in summer, not in the bathroom, not in the apartment."
             }
           ]
         },
         {
           "id": "story-02-p0004",
-          "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn.",
+          "text": "Mom had bequeathed herself to be cremated and died of cancer in early winter. With her mind, Zhenya understood that her parents' apartment was full of her mother's things, that the hat was not the last thing that remained of her. But when the coffin went into the furnace's throat, she dug her fingers into the white yarn.",
           "kind": "body",
           "runs": [
             {
-              "text": "Mom had left instructions to be cremated and died of cancer at the beginning of winter. Zhenya knew perfectly well that her parents’ apartment was full of Mom’s things, that the hat wasn’t all she had left of her. But when the coffin slid into the mouth of the furnace, she dug her fingers into the white yarn."
+              "text": "Mom had bequeathed herself to be cremated and died of cancer in early winter. With her mind, Zhenya understood that her parents' apartment was full of her mother's things, that the hat was not the last thing that remained of her. But when the coffin went into the furnace's throat, she dug her fingers into the white yarn."
             }
           ]
         },
         {
           "id": "story-02-p0005",
-          "text": "It looked like a child’s hat, baggy, with a jaunty pom-pom. Truth be told, it was a little big on Zhenya, but what could she do about that? You could hardly go altering a sacred object.",
+          "text": "The hat looked like a child's — baggy, with a jaunty pom-pom. Honestly, it was a bit too big for Zhenya, oversized, but what could you do? You couldn't remake a sacred object.",
           "kind": "body",
           "runs": [
             {
-              "text": "It looked like a child’s hat, baggy, with a jaunty pom-pom. Truth be told, it was a little big on Zhenya, but what could she do about that? You could hardly go altering a sacred object."
+              "text": "The hat looked like a child's — baggy, with a jaunty pom-pom. Honestly, it was a bit too big for Zhenya, oversized, but what could you do? You couldn't remake a sacred object."
             }
           ]
         },
         {
           "id": "story-02-p0006",
-          "text": "That was what Zhenya thought about as she sobbed in the crematorium bathroom and wiped her face with gray toilet paper. She thought about Mom, about how she was going to live without her now. At eighteen, Zhenya knew there was no way she could.",
+          "text": "Zhenya thought about this, sobbing in the crematorium bathroom and wiping her face with gray toilet paper. She thought about her mother, about how she would now live without her. At eighteen, Zhenya understood that she wouldn't.",
           "kind": "body",
           "runs": [
             {
-              "text": "That was what Zhenya thought about as she sobbed in the crematorium bathroom and wiped her face with gray toilet paper. She thought about Mom, about how she was going to live without her now. At eighteen, Zhenya knew there was no way she could."
+              "text": "Zhenya thought about this, sobbing in the crematorium bathroom and wiping her face with gray toilet paper. She thought about her mother, about how she would now live without her. At eighteen, Zhenya understood that she wouldn't."
             }
           ]
         },
         {
           "id": "story-02-p0007",
-          "text": "Mom, and Mom alone, had raised her. There’d been no preschool, no babysitters. Besides learning to read and write, Zhenya took dance lessons, played chess, and studied English. All before she started school. Mom kept close tabs on her health and dressed her in three layers no matter the season. Sometimes all that overheating made Zhenya ill, at which point it was promptly decided that she was in delicate health, and a doctor was called.",
+          "text": "It was her mother — and only her mother — who raised her; there were no kindergartens or nannies. Besides writing and reading, Zhenya took dancing, played chess, studied English. And all of this before school. Mom monitored her health, dressed her in three layers of clothing at any time of year. Because of such overheating, Zhenya sometimes got sick, after which the conclusion was immediately drawn that her health was weak and a doctor was called in.",
           "kind": "body",
           "runs": [
             {
-              "text": "Mom, and Mom alone, had raised her. There’d been no preschool, no babysitters. Besides learning to read and write, Zhenya took dance lessons, played chess, and studied English. All before she started school. Mom kept close tabs on her health and dressed her in three layers no matter the season. Sometimes all that overheating made Zhenya ill, at which point it was promptly decided that she was in delicate health, and a doctor was called."
+              "text": "It was her mother — and only her mother — who raised her; there were no kindergartens or nannies. Besides writing and reading, Zhenya took dancing, played chess, studied English. And all of this before school. Mom monitored her health, dressed her in three layers of clothing at any time of year. Because of such overheating, Zhenya sometimes got sick, after which the conclusion was immediately drawn that her health was weak and a doctor was called in."
             }
           ]
         },
         {
           "id": "story-02-p0008",
-          "text": "Zhenya went to a fee-paying college, and when the time came, Mom found her a job at the front desk of a business center. “It’s a very easy job. Just do what you do so well and be an obedient girl.” Her mother was one of her bosses. She worked in personnel and kept an eye on exactly what her daughter wore to work, what color her nails were, and whether her makeup was too bright. You could get fired for the smallest infraction, and her mother kept saying that if Zhenya made a mistake, she, her mother, would catch hell for it right away.",
+          "text": "Zhenya went to university on a paid basis, and when the time came, Mom found her daughter a job at the reception of a business center. \"It's a very simple job; you just have to do what you're so good at — being an obedient girl.\" The mother was among her supervisors, handled personnel, monitored what exactly the daughter wore to work, what color her nails were, and whether her makeup was too bright. She could be fired for any misstep, and the mother kept repeating that if Zhenya made a mistake, Mom would be in for it right away.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya went to a fee-paying college, and when the time came, Mom found her a job at the front desk of a business center. “It’s a very easy job. Just do what you do so well and be an obedient girl.” Her mother was one of her bosses. She worked in personnel and kept an eye on exactly what her daughter wore to work, what color her nails were, and whether her makeup was too bright. You could get fired for the smallest infraction, and her mother kept saying that if Zhenya made a mistake, she, her mother, would catch hell for it right away."
+              "text": "Zhenya went to university on a paid basis, and when the time came, Mom found her daughter a job at the reception of a business center. \"It's a very simple job; you just have to do what you're so good at — being an obedient girl.\" The mother was among her supervisors, handled personnel, monitored what exactly the daughter wore to work, what color her nails were, and whether her makeup was too bright. She could be fired for any misstep, and the mother kept repeating that if Zhenya made a mistake, Mom would be in for it right away."
             }
           ]
         },
         {
           "id": "story-02-p0009",
-          "text": "Mom also kept telling her to think about getting married, so there’d be someone to look after her once Mom and Dad were gone.",
+          "text": "Mom also kept repeating that the daughter needed to think about getting married, so that someone would take care of her when they were gone, her and Dad.",
           "kind": "body",
           "runs": [
             {
-              "text": "Mom also kept telling her to think about getting married, so there’d be someone to look after her once Mom and Dad were gone."
+              "text": "Mom also kept repeating that the daughter needed to think about getting married, so that someone would take care of her when they were gone, her and Dad."
             }
           ]
         },
         {
           "id": "story-02-p0010",
-          "text": "Work had always come first for Zhenya’s father. He was forever going away on business and bringing her back porcelain dolls. A whole cabinet of beauties with vacant eyes and assorted little outfits still stood in the family apartment. Sometimes Zhenya thought she was just another doll to Dad. Still, he took his duties as head of the family seriously, and she and Mom had always had everything they needed.",
+          "text": "For Zhenya's father, work was always first. He was constantly away on business trips, from which he brought Zhenya porcelain dolls. A whole cabinet of pretty dolls with empty eyes in various little outfits still stood in their home. Sometimes Zhenya thought that she herself was just as much a doll to Dad. However, he took his duties as head of the family responsibly; they, her and Mom, always had everything they needed.",
           "kind": "body",
           "runs": [
             {
-              "text": "Work had always come first for Zhenya’s father. He was forever going away on business and bringing her back porcelain dolls. A whole cabinet of beauties with vacant eyes and assorted little outfits still stood in the family apartment. Sometimes Zhenya thought she was just another doll to Dad. Still, he took his duties as head of the family seriously, and she and Mom had always had everything they needed."
+              "text": "For Zhenya's father, work was always first. He was constantly away on business trips, from which he brought Zhenya porcelain dolls. A whole cabinet of pretty dolls with empty eyes in various little outfits still stood in their home. Sometimes Zhenya thought that she herself was just as much a doll to Dad. However, he took his duties as head of the family responsibly; they, her and Mom, always had everything they needed."
             }
           ]
         },
         {
           "id": "story-02-p0011",
-          "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order.",
+          "text": "By the way, about Dad — she would soon see him. Zhenya pulled herself together and went with everyone first to bury the ashes, and then to the memorial meal. A rare occasion when you can see all the relatives at once. As if on purpose, at the memorial they sat opposite each other. He ate for three; Zhenya watched with disgust as he piled up pies with meat, apple, cabbage, all mixed together.",
           "kind": "body",
           "runs": [
             {
-              "text": "Speaking of her father, she’d be seeing him soon. Zhenya pulled herself together and went with the others to bury the ashes, then on to the wake. A rare chance to see all the relatives at once. Just her luck, she and her father ended up sitting across from each other at the wake. He ate enough for three, and Zhenya watched in disgust as he wolfed down little meat pies and apple pies and cabbage pies in no particular order."
+              "text": "By the way, about Dad — she would soon see him. Zhenya pulled herself together and went with everyone first to bury the ashes, and then to the memorial meal. A rare occasion when you can see all the relatives at once. As if on purpose, at the memorial they sat opposite each other. He ate for three; Zhenya watched with disgust as he piled up pies with meat, apple, cabbage, all mixed together."
             }
           ]
         },
         {
           "id": "story-02-p0012",
-          "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!",
+          "text": "They had been sitting in this restaurant for several hours; everything in it seemed to be from the nineties: wooden tables, benches on which their distant relatives sat in a row — Aunt Lyuba with bright pink lipstick and black-lined eyes, drunk Uncle Gena, her sister Sveta — seventh water on kefir. Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And she discovered that the hat was not in the bag!",
           "kind": "body",
           "runs": [
             {
-              "text": "They’d been sitting in the restaurant for several hours by then. Everything looked straight out of the nineties, from the wooden tables to the benches where their distant relatives sat in a row. Aunt Lyuba in bright pink lipstick, her eyes lined in black, Uncle Gena, worn ragged by drink, and Lyuba’s sister Sveta, a cousin umpteen times removed. Zhenya reached absently into her bag for her phone, hoping to escape the company by scrolling through social media. And found the hat wasn’t there!"
+              "text": "They had been sitting in this restaurant for several hours; everything in it seemed to be from the nineties: wooden tables, benches on which their distant relatives sat in a row — Aunt Lyuba with bright pink lipstick and black-lined eyes, drunk Uncle Gena, her sister Sveta — seventh water on kefir. Lost in thought, Zhenya reached into her bag for her phone to distract herself from such company by scrolling through social media. And she discovered that the hat was not in the bag!"
             }
           ]
         },
         {
           "id": "story-02-p0013",
-          "text": "She’d left it at the crematorium. She said a hasty goodbye to everyone, including her father, who didn’t seem to look up from his food, got a cab, and went back. The crematorium was closing and they didn’t want to let her in, but she just managed to talk the guards into it. The hat was in the bathroom by the sink, right where she’d left it. “I nearly lost you!” Zhenya thought, as though the hat were alive. In reply it dangled indifferently from her hand.",
+          "text": "Zhenya had left it at the crematorium. She hastily said goodbye to everyone, including Dad, who, it seemed, had not even stopped eating, took a taxi and went back. They didn't want to let her in — the crematorium was already closing — but she managed to talk the guards into it. The hat was lying in the bathroom, by the sink, right where she had left it. \"I almost lost you!\" Zhenya thought about the hat as if it were alive, and the hat, in return, indifferently hung in her hand.",
           "kind": "body",
           "runs": [
             {
-              "text": "She’d left it at the crematorium. She said a hasty goodbye to everyone, including her father, who didn’t seem to look up from his food, got a cab, and went back. The crematorium was closing and they didn’t want to let her in, but she just managed to talk the guards into it. The hat was in the bathroom by the sink, right where she’d left it. “I nearly lost you!” Zhenya thought, as though the hat were alive. In reply it dangled indifferently from her hand."
+              "text": "Zhenya had left it at the crematorium. She hastily said goodbye to everyone, including Dad, who, it seemed, had not even stopped eating, took a taxi and went back. They didn't want to let her in — the crematorium was already closing — but she managed to talk the guards into it. The hat was lying in the bathroom, by the sink, right where she had left it. \"I almost lost you!\" Zhenya thought about the hat as if it were alive, and the hat, in return, indifferently hung in her hand."
             }
           ]
         },
         {
           "id": "story-02-p0014",
-          "text": "“What would Mom say about that? That I’m forever losing things, that somebody has to keep an eye on me every minute,” Zhenya thought with a sigh, and headed home.",
+          "text": "\"What would Mom say to this? That I'm always losing everything, that I always need an eye and an eye,\" — sighing, Zhenya thought and headed home.",
           "kind": "body",
           "runs": [
             {
-              "text": "“What would Mom say about that? That I’m forever losing things, that somebody has to keep an eye on me every minute,” Zhenya thought with a sigh, and headed home."
+              "text": "\"What would Mom say to this? That I'm always losing everything, that I always need an eye and an eye,\" — sighing, Zhenya thought and headed home."
             }
           ]
         },
         {
           "id": "story-02-p0015",
-          "text": "She lived in a rented apartment. It was about ten stops from the crematorium to her place on the same metro line. By the time Zhenya reached her station and came up into the street, it was already dark. She checked the display at the bus stop. Fifteen minutes until the bus came. She was getting colder and colder just standing there, so she decided to walk.",
+          "text": "She lived in a rented apartment. From the crematorium to her home was about ten stops straight on the metro; by the time Zhenya got to her station and got out onto the street, it was already dark. She looked at the display at the stop; the bus was fifteen minutes away. Standing still grew colder and colder, so Zhenya decided to walk.",
           "kind": "body",
           "runs": [
             {
-              "text": "She lived in a rented apartment. It was about ten stops from the crematorium to her place on the same metro line. By the time Zhenya reached her station and came up into the street, it was already dark. She checked the display at the bus stop. Fifteen minutes until the bus came. She was getting colder and colder just standing there, so she decided to walk."
+              "text": "She lived in a rented apartment. From the crematorium to her home was about ten stops straight on the metro; by the time Zhenya got to her station and got out onto the street, it was already dark. She looked at the display at the stop; the bus was fifteen minutes away. Standing still grew colder and colder, so Zhenya decided to walk."
             }
           ]
         },
         {
           "id": "story-02-p0016",
-          "text": "“Anka! Stop right there, you bitch!”",
+          "text": "— Anya! Hey, stop, you bastard!",
           "kind": "body",
           "runs": [
             {
-              "text": "“Anka! Stop right there, you bitch!”"
+              "text": "— Anya! Hey, stop, you bastard!"
             }
           ]
         },
         {
           "id": "story-02-p0017",
-          "text": "Zhenya was a little scared, but she kept walking. She wasn’t Anka, so whoever it was must be talking to somebody else. Then the voice called again from behind her.",
+          "text": "Zhenya was a little frightened, but she kept walking, because she was not Anya, so the address must have been for someone else. But from behind came again:",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya was a little scared, but she kept walking. She wasn’t Anka, so whoever it was must be talking to somebody else. Then the voice called again from behind her."
+              "text": "Zhenya was a little frightened, but she kept walking, because she was not Anya, so the address must have been for someone else. But from behind came again:"
             }
           ]
         },
         {
           "id": "story-02-p0018",
-          "text": "“I said stop!” At that very instant a hand grabbed her.",
+          "text": "— Stop, who are you talking to! — And in the same second, someone's hand grabbed her.",
           "kind": "body",
           "runs": [
             {
-              "text": "“I said stop!” At that very instant a hand grabbed her."
+              "text": "— Stop, who are you talking to! — And in the same second, someone's hand grabbed her."
             }
           ]
         },
         {
           "id": "story-02-p0019",
-          "text": "She turned around and saw a man of no fixed address.",
+          "text": "Turning around, she saw a person without a fixed place of residence.",
           "kind": "body",
           "runs": [
             {
-              "text": "She turned around and saw a man of no fixed address."
+              "text": "Turning around, she saw a person without a fixed place of residence."
             }
           ]
         },
         {
           "id": "story-02-p0020",
-          "text": "“Give me back my money.”",
+          "text": "— Give me back my money.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Give me back my money.”"
+              "text": "— Give me back my money."
             }
           ]
         },
         {
           "id": "story-02-p0021",
-          "text": "Zhenya was taken aback.",
+          "text": "Zhenya was stunned:",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya was taken aback."
+              "text": "Zhenya was stunned:"
             }
           ]
         },
         {
           "id": "story-02-p0022",
-          "text": "“What money?”",
+          "text": "— What money?",
           "kind": "body",
           "runs": [
             {
-              "text": "“What money?”"
+              "text": "— What money?"
             }
           ]
         },
         {
           "id": "story-02-p0023",
-          "text": "“The money you borrowed from me! Drank it all away, did you?”",
+          "text": "— The ones you borrowed from me! You drank it all, right?",
           "kind": "body",
           "runs": [
             {
-              "text": "“The money you borrowed from me! Drank it all away, did you?”"
+              "text": "— The ones you borrowed from me! You drank it all, right?"
             }
           ]
         },
         {
           "id": "story-02-p0024",
-          "text": "“I don’t even drink!” Zhenya yelled, shaking off his unwashed hand.",
+          "text": "— I don't drink at all! — Zhenya shouted, shaking off the unwashed hand.",
           "kind": "body",
           "runs": [
             {
-              "text": "“I don’t even drink!” Zhenya yelled, shaking off his unwashed hand."
+              "text": "— I don't drink at all! — Zhenya shouted, shaking off the unwashed hand."
             }
           ]
         },
         {
           "id": "story-02-p0025",
-          "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”",
+          "text": "— Oh, — the man, as if waking up, — you really aren't Anya! But you look like her from behind, also thin, small. And Anya also has a similar hat.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Oh.” The man seemed to come to. “You really aren’t Anka! You look like her from behind, though. Skinny and little, same as her. And Anka’s got a hat like that.”"
+              "text": "— Oh, — the man, as if waking up, — you really aren't Anya! But you look like her from behind, also thin, small. And Anya also has a similar hat."
             }
           ]
         },
         {
           "id": "story-02-p0026",
-          "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed.",
+          "text": "The rest of the way, Zhenya cursed the hat. And the hat didn't hold back — it stung so much that she wanted to rip it off her head and throw it into the first trash can she came across.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya cursed the hat the rest of the way home. The hat gave as good as it got, prickling so badly that she wanted to tear it off and toss it into the first trash can she passed."
+              "text": "The rest of the way, Zhenya cursed the hat. And the hat didn't hold back — it stung so much that she wanted to rip it off her head and throw it into the first trash can she came across."
             }
           ]
         },
         {
           "id": "story-02-p0027",
-          "text": "Mom’s voice rang in her head. “Of course, if you go traipsing down dark alleys at this hour, who knows what sort of people you’ll run into.”",
+          "text": "Mom's voice sounded in her head: \"Of course, if you wander around dark alleys at night, you'll bump into who knows who.\"",
           "kind": "body",
           "runs": [
             {
-              "text": "Mom’s voice rang in her head. “Of course, if you go traipsing down dark alleys at this hour, who knows what sort of people you’ll run into.”"
+              "text": "Mom's voice sounded in her head: \"Of course, if you wander around dark alleys at night, you'll bump into who knows who.\""
             }
           ]
         },
         {
           "id": "story-02-p0028",
-          "text": "“Honestly, Mom. I’m on my way home from your funeral,” Zhenya thought miserably.",
+          "text": "\"Well, you know, Mom. I'm actually going from your funeral,\" Zhenya thought with longing.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Honestly, Mom. I’m on my way home from your funeral,” Zhenya thought miserably."
+              "text": "\"Well, you know, Mom. I'm actually going from your funeral,\" Zhenya thought with longing."
             }
           ]
         },
         {
           "id": "story-02-p0029",
-          "text": "She didn’t leave the apartment for several days. She had a job interview lined up for Friday. A few months before Mom’s death, sensing that it would be unbearable to stay at her old job, Zhenya had decided to find a completely different kind of work. The job was in copywriting, which was related to her journalism training. The employer had clearly taken note of her diploma and seemed well disposed toward her.",
+          "text": "For several days she didn't leave the house. And there was an interview scheduled for Friday. Even several months before Mom's death, sensing that staying in her old position would be unbearable, Zhenya decided to get a fundamentally different job. It was related to her journalism education — copywriting; the employer clearly noticed her diploma and was well-disposed.",
           "kind": "body",
           "runs": [
             {
-              "text": "She didn’t leave the apartment for several days. She had a job interview lined up for Friday. A few months before Mom’s death, sensing that it would be unbearable to stay at her old job, Zhenya had decided to find a completely different kind of work. The job was in copywriting, which was related to her journalism training. The employer had clearly taken note of her diploma and seemed well disposed toward her."
+              "text": "For several days she didn't leave the house. And there was an interview scheduled for Friday. Even several months before Mom's death, sensing that staying in her old position would be unbearable, Zhenya decided to get a fundamentally different job. It was related to her journalism education — copywriting; the employer clearly noticed her diploma and was well-disposed."
             }
           ]
         },
         {
           "id": "story-02-p0030",
-          "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast.",
+          "text": "Zhenya woke up in the morning as if with a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, did her hair... Before leaving the house, a whimsical thought came: maybe not this hat? Not wearing it today? As if sensing betrayal, the hat lay alone on the dresser, threateningly drooping down. \"I'll just drop it right on the dirty boots, you'll know!\" Zhenya decided that the hat irritated her and she would leave it at home, but first she would check the weather forecast.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya got up that morning feeling hungover, her head aching from crying the night before. She ate a tasteless breakfast, took a shower, did her hair… Just as she was about to leave, a wild thought struck her. What if she said to hell with the hat? What if she didn’t wear it today? As though it sensed the coming betrayal, the hat lay all alone on the dresser, drooping ominously over the edge. “I’ll throw myself right down onto your dirty boots. That’ll show you!” Zhenya decided the hat was getting on her nerves and she’d leave it at home, but first she’d check the forecast."
+              "text": "Zhenya woke up in the morning as if with a hangover, her head aching from yesterday's tears. She ate a tasteless breakfast, took a shower, did her hair... Before leaving the house, a whimsical thought came: maybe not this hat? Not wearing it today? As if sensing betrayal, the hat lay alone on the dresser, threateningly drooping down. \"I'll just drop it right on the dirty boots, you'll know!\" Zhenya decided that the hat irritated her and she would leave it at home, but first she would check the weather forecast."
             }
           ]
         },
         {
           "id": "story-02-p0031",
-          "text": "“Don’t even think about going out without a hat,” Mom said inside her head.",
+          "text": "\"Don't even think about going without the hat,\" Mom commented inside her head.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Don’t even think about going out without a hat,” Mom said inside her head."
+              "text": "\"Don't even think about going without the hat,\" Mom commented inside her head."
             }
           ]
         },
         {
           "id": "story-02-p0032",
-          "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something.",
+          "text": "And she was right — it was minus ten outside. Yes, yesterday there was only a light frost, but what did she want when winter was in full swing. Zhenya put on her shoes, pulled on her jacket, said goodbye to her hairstyle and pulled the hat on. Then she turned toward the door to leave and felt that she had stepped on something.",
           "kind": "body",
           "runs": [
             {
-              "text": "And she was right. It was minus ten Celsius outside. Yesterday there’d only been a touch of frost, but what did she expect in the middle of winter? Zhenya put on her boots and jacket, said goodbye to her hairdo, and pulled on the hat. Then she turned to go and felt herself step on something."
+              "text": "And she was right — it was minus ten outside. Yes, yesterday there was only a light frost, but what did she want when winter was in full swing. Zhenya put on her shoes, pulled on her jacket, said goodbye to her hairstyle and pulled the hat on. Then she turned toward the door to leave and felt that she had stepped on something."
             }
           ]
         },
         {
           "id": "story-02-p0033",
-          "text": "It was the pom-pom! It had come off. Zhenya picked it up nervously, then risked a look in the mirror. The hat looked awful without the pom-pom, as though something were missing from her head. Should she wear a different hat? Leave it at home after all?",
+          "text": "It was the pom-pom! It had come off. Zhenya nervously picked it up, then dared to look in the mirror. Without the pom-pom, the look was terrible, as if something was missing from Zhenya's head. Replace the hat? Leave it at home anyway?",
           "kind": "body",
           "runs": [
             {
-              "text": "It was the pom-pom! It had come off. Zhenya picked it up nervously, then risked a look in the mirror. The hat looked awful without the pom-pom, as though something were missing from her head. Should she wear a different hat? Leave it at home after all?"
+              "text": "It was the pom-pom! It had come off. Zhenya nervously picked it up, then dared to look in the mirror. Without the pom-pom, the look was terrible, as if something was missing from Zhenya's head. Replace the hat? Leave it at home anyway?"
             }
           ]
         },
         {
           "id": "story-02-p0034",
-          "text": "Suddenly she could see Mom’s face before her in the smallest detail. “Well? Giving up that easily?” Zhenya kicked off her boots in a fluster and ran to find a needle and thread.",
+          "text": "Suddenly, Mom's face appeared before her in every detail: \"Well, are you just going to give up so easily?\" Zhenya nervously kicked off her shoes and ran to look for a needle and thread.",
           "kind": "body",
           "runs": [
             {
-              "text": "Suddenly she could see Mom’s face before her in the smallest detail. “Well? Giving up that easily?” Zhenya kicked off her boots in a fluster and ran to find a needle and thread."
+              "text": "Suddenly, Mom's face appeared before her in every detail: \"Well, are you just going to give up so easily?\" Zhenya nervously kicked off her shoes and ran to look for a needle and thread."
             }
           ]
         },
         {
           "id": "story-02-p0035",
-          "text": "She deftly sewed the pom-pom back on, flew out of the apartment, and tore off to the bus stop. Unfortunately, when she was almost there, she saw the very bus she’d meant to catch pulling away. Zhenya checked the time. The next one wouldn’t come for another twenty minutes. She said to hell with it and headed home. If she was going to be that late, there was no point in going at all. She’d just be wasting her time and theirs.",
+          "text": "She skillfully sewed the pom-pom back on, flew out of the house and raced to the stop. Unfortunately, when she had almost reached it, she saw the very bus she had planned to take pulling away. Zhenya looked at her watch. The next one would come only in twenty minutes. Then she shrugged and headed home — since she was so late, there was no point in going; it would only waste her own and other people's time.",
           "kind": "body",
           "runs": [
             {
-              "text": "She deftly sewed the pom-pom back on, flew out of the apartment, and tore off to the bus stop. Unfortunately, when she was almost there, she saw the very bus she’d meant to catch pulling away. Zhenya checked the time. The next one wouldn’t come for another twenty minutes. She said to hell with it and headed home. If she was going to be that late, there was no point in going at all. She’d just be wasting her time and theirs."
+              "text": "She skillfully sewed the pom-pom back on, flew out of the house and raced to the stop. Unfortunately, when she had almost reached it, she saw the very bus she had planned to take pulling away. Zhenya looked at her watch. The next one would come only in twenty minutes. Then she shrugged and headed home — since she was so late, there was no point in going; it would only waste her own and other people's time."
             }
           ]
         },
         {
           "id": "story-02-p0036",
-          "text": "“So what, you didn’t go?” Olya asked when Zhenya called her from home. “You could’ve called and told them you’d be late. Why give up just like that?”",
+          "text": "— And why didn't you go? — asked Olya, whom she had called when she was already home. — Well, you could have warned me, why give up so quickly!",
           "kind": "body",
           "runs": [
             {
-              "text": "“So what, you didn’t go?” Olya asked when Zhenya called her from home. “You could’ve called and told them you’d be late. Why give up just like that?”"
+              "text": "— And why didn't you go? — asked Olya, whom she had called when she was already home. — Well, you could have warned me, why give up so quickly!"
             }
           ]
         },
         {
           "id": "story-02-p0037",
-          "text": "“I don’t even know,” Zhenya said dejectedly, turning the pom-pom over in her hands. It had come loose again when she’d tried to take off the hat. “By the way, do you know how to sew enormous balls of wool onto hats?”",
+          "text": "— I don't even know, — Zhenya answered her in a drooping voice, turning the pom-pom in her hands, which had come off again when she tried to take off the hat. — By the way, can you sew huge woolen balls onto hats?",
           "kind": "body",
           "runs": [
             {
-              "text": "“I don’t even know,” Zhenya said dejectedly, turning the pom-pom over in her hands. It had come loose again when she’d tried to take off the hat. “By the way, do you know how to sew enormous balls of wool onto hats?”"
+              "text": "— I don't even know, — Zhenya answered her in a drooping voice, turning the pom-pom in her hands, which had come off again when she tried to take off the hat. — By the way, can you sew huge woolen balls onto hats?"
             }
           ]
         },
         {
           "id": "story-02-p0038",
-          "text": "Instead of answering, Olya told her she was having a party at her apartment that very night. She knew Zhenya was grieving and all, but maybe she’d like to take her mind off things.",
+          "text": "Instead of answering, Olya announced that she was throwing a party in her apartment today. Well, she understood everything, she had grief, but maybe she would want to switch gears.",
           "kind": "body",
           "runs": [
             {
-              "text": "Instead of answering, Olya told her she was having a party at her apartment that very night. She knew Zhenya was grieving and all, but maybe she’d like to take her mind off things."
+              "text": "Instead of answering, Olya announced that she was throwing a party in her apartment today. Well, she understood everything, she had grief, but maybe she would want to switch gears."
             }
           ]
         },
         {
           "id": "story-02-p0039",
-          "text": "Zhenya didn’t feel like going anywhere, but she knew that if she stayed home she’d spend the whole evening lying there sobbing over Mom and the interview that hadn’t happened.",
+          "text": "Zhenya didn't want to go anywhere, but she understood that if she didn't go, she would lie all evening crying about Mom and the unrealized interview.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya didn’t feel like going anywhere, but she knew that if she stayed home she’d spend the whole evening lying there sobbing over Mom and the interview that hadn’t happened."
+              "text": "Zhenya didn't want to go anywhere, but she understood that if she didn't go, she would lie all evening crying about Mom and the unrealized interview."
             }
           ]
         },
         {
           "id": "story-02-p0040",
-          "text": "When Zhenya turned up on Olya’s doorstep in the hat without its pom-pom, neither of them could keep from laughing. Olya armed herself with a needle and thread while Zhenya poured her heart out about Mom and what she’d told her about the hat. By the time Olya had put the hat back together, the guests were starting to arrive.",
+          "text": "When Zhenya appeared at Olya's doorstep in the hat without the pom-pom, they both couldn't hold back laughter. Olya armed herself with thread and needle while Zhenya poured out her soul to her about Mom and her commandment about the hat. By the time Olya restored the hat's integrity, guests began to arrive.",
           "kind": "body",
           "runs": [
             {
-              "text": "When Zhenya turned up on Olya’s doorstep in the hat without its pom-pom, neither of them could keep from laughing. Olya armed herself with a needle and thread while Zhenya poured her heart out about Mom and what she’d told her about the hat. By the time Olya had put the hat back together, the guests were starting to arrive."
+              "text": "When Zhenya appeared at Olya's doorstep in the hat without the pom-pom, they both couldn't hold back laughter. Olya armed herself with thread and needle while Zhenya poured out her soul to her about Mom and her commandment about the hat. By the time Olya restored the hat's integrity, guests began to arrive."
             }
           ]
         },
         {
           "id": "story-02-p0041",
-          "text": "They stayed late at the party and danced, and Zhenya took her mind off things by reading tarot cards for the girls she’d gone to school with. When it was time to leave, she threw on her down jacket, jumped into her boots, and… couldn’t find the hat anywhere.",
+          "text": "At the party they stayed late, danced, Zhenya got distracted, reading tarot cards for her classmates. When it was time to leave, she pulled on her down jacket, slid into her boots and... couldn't find the hat.",
           "kind": "body",
           "runs": [
             {
-              "text": "They stayed late at the party and danced, and Zhenya took her mind off things by reading tarot cards for the girls she’d gone to school with. When it was time to leave, she threw on her down jacket, jumped into her boots, and… couldn’t find the hat anywhere."
+              "text": "At the party they stayed late, danced, Zhenya got distracted, reading tarot cards for her classmates. When it was time to leave, she pulled on her down jacket, slid into her boots and... couldn't find the hat."
             }
           ]
         },
         {
           "id": "story-02-p0042",
-          "text": "“Don’t tell me you went and lost it after all,” Mom said at once inside her head.",
+          "text": "\"Just don't say that you did plant it,\" Mom commented inside her right away.",
           "kind": "body",
           "runs": [
             {
-              "text": "“Don’t tell me you went and lost it after all,” Mom said at once inside her head."
+              "text": "\"Just don't say that you did plant it,\" Mom commented inside her right away."
             }
           ]
         },
         {
           "id": "story-02-p0043",
-          "text": "She and Olya threw themselves into the search. They turned the entryway upside down, got the remaining guests all worked up, then started texting and calling the ones who’d already left. Just when the tension was at its worst, with Zhenya already crying in despair and Olya solemnly swearing to sew her another hat in memory of her mother, one of the girls called.",
+          "text": "Together with Olya, they threw all their strength into the search. They turned the hallway upside down, alarmed the remaining guests, and then began to write and call those who had already left. At the moment when the tension reached its peak, Zhenya was already crying from despair, and Olya solemnly promised her she would sew her another hat in memory of her mother, one of the girls called:",
           "kind": "body",
           "runs": [
             {
-              "text": "She and Olya threw themselves into the search. They turned the entryway upside down, got the remaining guests all worked up, then started texting and calling the ones who’d already left. Just when the tension was at its worst, with Zhenya already crying in despair and Olya solemnly swearing to sew her another hat in memory of her mother, one of the girls called."
+              "text": "Together with Olya, they threw all their strength into the search. They turned the hallway upside down, alarmed the remaining guests, and then began to write and call those who had already left. At the moment when the tension reached its peak, Zhenya was already crying from despair, and Olya solemnly promised her she would sew her another hat in memory of her mother, one of the girls called:"
             }
           ]
         },
         {
           "id": "story-02-p0044",
-          "text": "“Yeah, sorry, I’m the one who took it!”",
+          "text": "— Yes, sorry, it was me!",
           "kind": "body",
           "runs": [
             {
-              "text": "“Yeah, sorry, I’m the one who took it!”"
+              "text": "— Yes, sorry, it was me!"
             }
           ]
         },
         {
           "id": "story-02-p0045",
-          "text": "Zhenya listened grimly to the carefree little voice on speakerphone.",
+          "text": "Zhenya listened gloomily to the carefree voice on speakerphone.",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya listened grimly to the carefree little voice on speakerphone."
+              "text": "Zhenya listened gloomily to the carefree voice on speakerphone."
             }
           ]
         },
         {
           "id": "story-02-p0046",
-          "text": "“I’ve got one just like it, you see. Exactly the same. I didn’t realize I had two hats until I got home.”",
+          "text": "— The thing is, I have exactly the same one, right down to the last detail. Only at home did I discover that there are now two hats.",
           "kind": "body",
           "runs": [
             {
-              "text": "“I’ve got one just like it, you see. Exactly the same. I didn’t realize I had two hats until I got home.”"
+              "text": "— The thing is, I have exactly the same one, right down to the last detail. Only at home did I discover that there are now two hats."
             }
           ]
         },
         {
           "id": "story-02-p0047",
-          "text": "Defeated and upset, Zhenya walked home in the ten-below cold without a hat. The Mom in her head didn’t even have a comment. She was so disappointed in Zhenya that she had nothing to say.",
+          "text": "Defeated and upset, Zhenya walked home in the ten-degree frost without a hat. Mom in her head didn't comment at all; she was so displeased with Zhenya that she had nothing to say.",
           "kind": "body",
           "runs": [
             {
-              "text": "Defeated and upset, Zhenya walked home in the ten-below cold without a hat. The Mom in her head didn’t even have a comment. She was so disappointed in Zhenya that she had nothing to say."
+              "text": "Defeated and upset, Zhenya walked home in the ten-degree frost without a hat. Mom in her head didn't comment at all; she was so displeased with Zhenya that she had nothing to say."
             }
           ]
         },
         {
           "id": "story-02-p0048",
-          "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world.",
+          "text": "The hat, it seemed, was also angry at Zhenya, which is why it was causing her all these troubles. On the other hand, Zhenya thought, the hat is just an object; it can't be angry. So, it's the other way around — Zhenya is angry at the hat. And it's understandable why. Because it came to her at such a terrible price, because now she was left completely alone, and besides the hat, she had, practically, nothing truly warm in this world.",
           "kind": "body",
           "runs": [
             {
-              "text": "The hat seemed angry with Zhenya, too. That must be why it was causing her all this trouble. Then again, Zhenya thought, the hat was just a thing. It couldn’t get angry. Which meant Zhenya was the one who was angry with the hat. And it was easy to see why. Because it had come to her at such a terrible price, because now she was all alone and the hat was pretty much the only truly warm thing she had left in the world."
+              "text": "The hat, it seemed, was also angry at Zhenya, which is why it was causing her all these troubles. On the other hand, Zhenya thought, the hat is just an object; it can't be angry. So, it's the other way around — Zhenya is angry at the hat. And it's understandable why. Because it came to her at such a terrible price, because now she was left completely alone, and besides the hat, she had, practically, nothing truly warm in this world."
             }
           ]
         },
         {
           "id": "story-02-p0049",
-          "text": "The next morning Zhenya fell terribly ill. She had a fever of thirty-nine degrees Celsius, and all she could do was lie in bed, drifting in and out of sleep. It seemed to her that Mom was there in the room, asking where her present was.",
+          "text": "The next morning Zhenya fell seriously ill. She had a temperature of 39 and all she could do was lie in bed, falling asleep and waking up. It seemed to her that Mom was here, in the room, asking where her gift was.",
           "kind": "body",
           "runs": [
             {
-              "text": "The next morning Zhenya fell terribly ill. She had a fever of thirty-nine degrees Celsius, and all she could do was lie in bed, drifting in and out of sleep. It seemed to her that Mom was there in the room, asking where her present was."
+              "text": "The next morning Zhenya fell seriously ill. She had a temperature of 39 and all she could do was lie in bed, falling asleep and waking up. It seemed to her that Mom was here, in the room, asking where her gift was."
             }
           ]
         },
         {
           "id": "story-02-p0050",
-          "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”",
+          "text": "Zhenya alternately pulled Mom to herself and pushed her away, crying and wailing: \"Mom, forgive me, let me go. Please, let me take off the hat.\" Mom frowned, argued and got angry. But finally she said: \"I allow it.\"",
           "kind": "body",
           "runs": [
             {
-              "text": "Zhenya kept pulling Mom close and then pushing her away, crying and pleading, “Mom, forgive me. Let me go. Please let me take the hat off.” Mom frowned and argued and got angry. But at last she said, “You may.”"
+              "text": "Zhenya alternately pulled Mom to herself and pushed her away, crying and wailing: \"Mom, forgive me, let me go. Please, let me take off the hat.\" Mom frowned, argued and got angry. But finally she said: \"I allow it.\""
             }
           ]
         },
         {
           "id": "story-02-p0051",
-          "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave.",
+          "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom's photo for a long time. The mother's steel gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and placed it on the grave.",
           "kind": "body",
           "runs": [
             {
-              "text": "When Zhenya got better, she went to the cemetery with Olya and the hat. They looked at Mom’s photograph for a long time. Her mother’s steely gaze was at odds with the cozy roundness of her face. Zhenya took off the hat and laid it on the grave."
+              "text": "When Zhenya recovered, she went to the cemetery with Olya and the hat. They looked at Mom's photo for a long time. The mother's steel gaze contrasted sharply with her cozy, round face. Zhenya took off the hat and placed it on the grave."
             }
           ]
         },
         {
           "id": "story-02-p0052",
-          "text": "The hat looked perfectly ordinary, at peace.",
+          "text": "The hat looked completely ordinary, calmed down.",
           "kind": "body",
           "runs": [
             {
-              "text": "The hat looked perfectly ordinary, at peace."
+              "text": "The hat looked completely ordinary, calmed down."
             }
           ]
         }

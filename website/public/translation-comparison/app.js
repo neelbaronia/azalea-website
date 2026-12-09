@@ -4,7 +4,7 @@ const ids = ['human', 'azalea', 'direct'];
 const labels = {
   human: {name: 'Human', credit: 'Yana Zlochistaya', region: 'Human translation by Yana Zlochistaya'},
   azalea: {name: 'Azalea AI', credit: '', region: 'Azalea AI translation'},
-  direct: {name: 'Raw AI', credit: 'GPT-6.2 Sol · Ultra', region: 'Raw AI translation by GPT-6.2 Sol'}
+  direct: {name: 'Raw AI', credit: 'Inkling-2-Mini', region: 'Raw AI translation by Inkling-2-Mini'}
 };
 const byId = (id) => document.getElementById(id);
 const deck = byId('story-deck');
@@ -317,13 +317,13 @@ function validPosition(value) {
 
 function readSaved() {
   // Preserve the previous public reader's bookmark through this branding change.
-  const previousKey = 'azalea:translation-reader:v3:4829deaf';
-  for (const key of [storageKey, previousKey]) {
+  const previousKeys = ['azalea:translation-reader:v3:1f72655f', 'azalea:translation-reader:v3:4829deaf'];
+  for (const key of [storageKey, ...previousKeys]) {
     try {
       const value = JSON.parse(localStorage.getItem(key));
       if (value?.schemaVersion !== 1 || !validPosition(value.position)) continue;
       const version = ids.includes(value.version) ? value.version :
-        key === previousKey ? 'azalea' : null;
+        key === previousKeys.at(-1) ? 'azalea' : null;
       if (version) return {...value, version};
     } catch {}
   }
