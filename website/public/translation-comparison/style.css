@@ -14,9 +14,10 @@ svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-l
 .skip-link:focus{top:1rem}
 .app-shell{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 .app-header{width:min(100%,960px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:13px 24px 6px;flex-shrink:0;z-index:5}
-.brand{display:flex;align-items:center;gap:.45rem;text-decoration:none;color:var(--forest)}
-.brand svg{width:22px;height:29px}
-.brand span{font:1.9rem/1 var(--serif);letter-spacing:-.06em}
+/* Match the shared Azalea header artwork and uppercase wordmark. */
+.brand{display:inline-flex;align-items:center;gap:10px;flex-shrink:0;text-decoration:none;color:#080808}
+.brand img{display:block;width:32px;height:32px;flex:none;object-fit:contain;border-radius:22%}
+.brand-wordmark{display:flex;flex-direction:column;gap:1px;font:800 12px/1.15 Arial,Helvetica,sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .utilities{display:flex;align-items:center;gap:5px}
 .utilities>button,.downloads summary{border:0;background:transparent;font-size:.875rem;font-weight:550;min-height:40px;padding:8px 11px;border-radius:7px}
 .utilities>button:hover,.downloads summary:hover{background:#dfe8e1}
@@ -92,6 +93,6 @@ dialog[open]{display:flex;flex-direction:column}
 .annotation-version blockquote{font:1.05rem/1.55 var(--serif);margin:0 0 5px;color:var(--ink)}
 .annotation-version p{margin:0;color:#637269;font-size:.82rem;line-height:1.6}
 .no-script{position:fixed;inset:auto 16px 16px;background:white;border:1px solid var(--line);padding:20px;z-index:20}
-@media(max-width:600px){.app-header{padding:10px 16px 3px}.brand span{font-size:1.65rem}.brand svg{width:20px;height:25px}.utilities{gap:0}.utilities>button{padding-inline:10px}.book-context{padding-top:8px;padding-bottom:12px}.book-context h1{font-size:1.45rem}.book-context p{font-size:.8rem}.language-note{display:none}.version-tabs{margin-bottom:12px;padding:3px}.version-tabs button{min-height:37px;font-size:.8rem}.card-header{min-height:65px;padding:12px 19px 11px}.card-label{font-size:.85rem}.card-credit{font-size:.75rem}.story-scroll{padding:20px 21px 32px}.story-opening{padding-bottom:20px}.story-opening h2{font-size:1.6rem}.prose{font-size:1.15rem;line-height:1.8}.reading-toolbar{gap:12px;padding-top:9px}.progress-label{font-size:.72rem}.dialog-header{padding:15px 18px}.about-content{padding:20px}}
+@media(max-width:600px){.app-header{padding:10px 16px 3px}.brand{gap:8px}.brand img{width:28px;height:28px}.brand-wordmark{font-size:10px}.utilities{gap:0}.utilities>button{padding-inline:10px}.book-context{padding-top:8px;padding-bottom:12px}.book-context h1{font-size:1.45rem}.book-context p{font-size:.8rem}.language-note{display:none}.version-tabs{margin-bottom:12px;padding:3px}.version-tabs button{min-height:37px;font-size:.8rem}.card-header{min-height:65px;padding:12px 19px 11px}.card-label{font-size:.85rem}.card-credit{font-size:.75rem}.story-scroll{padding:20px 21px 32px}.story-opening{padding-bottom:20px}.story-opening h2{font-size:1.6rem}.prose{font-size:1.15rem;line-height:1.8}.reading-toolbar{gap:12px;padding-top:9px}.progress-label{font-size:.72rem}.dialog-header{padding:15px 18px}.about-content{padding:20px}}
 @media(max-height:620px){.book-context{display:none}.app-header{padding-block:5px}.version-tabs{margin-bottom:8px}.card-header{padding-block:9px}.reading-toolbar{padding-block:7px}}
 @media(prefers-reduced-motion:reduce){.story-card{transition:none}.story-deck{scroll-behavior:auto}}
