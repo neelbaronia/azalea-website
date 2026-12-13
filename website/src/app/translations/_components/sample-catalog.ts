@@ -12,6 +12,7 @@ import { jordanFoolsBusPairs, jordanSubstituteForFictionPairs } from "./jordan-t
 import { yunJewelCrabPairs } from "./yun-text-samples";
 import { yunPaipaiOpeningHeading, yunPaipaiPairs, yunPaipaiTranslatorNotes } from "./yun-paipai-text-samples";
 import { yanaBubblelandPairs, yanaDamnHatPairs, yanaDamnHatTranslatorNotes } from "./yana-text-samples";
+import { huseyinGreenDragonPairs, huseyinTheHostPairs, huseyinTheHostTranslatorNotes } from "./huseyin-text-samples";
 
 export type TranslationSample = {
   id: string;
@@ -48,6 +49,12 @@ const defaultLanguageTheme: LanguageTheme = {
 };
 
 const languageThemes: Record<string, LanguageTheme> = {
+  tr: {
+    accent: "#b84f36",
+    accentSoft: "#f9e8df",
+    accentInk: "#8e3522",
+    highlight: "rgba(184, 79, 54, 0.15)",
+  },
   ru: {
     accent: "#7051a8",
     accentSoft: "#eee7f7",
@@ -345,6 +352,33 @@ export const samples: TranslationSample[] = [
     sourceUrl: "https://nm1925.ru/articles/2025/12-2025/chertova-shapka/",
     pairs: yanaDamnHatPairs,
     translationNotes: yanaDamnHatTranslatorNotes,
+  },
+  {
+    id: "green-dragon-huseyin-arikan",
+    language: "Turkish",
+    languageCode: "tr",
+    originalTitle: "Yeşil Ejderha",
+    translatedTitle: "Green Dragon",
+    author: "Hande Gündüz",
+    englishAuthor: "Hande Gündüz",
+    translator: "Hüseyin S. Arıkan",
+    source: "İZDİHAM",
+    sourceUrl: "https://www.izdiham.com/hande-gunduz-yesil-ejderha/",
+    pairs: huseyinGreenDragonPairs,
+  },
+  {
+    id: "the-host-huseyin-arikan",
+    language: "Turkish",
+    languageCode: "tr",
+    originalTitle: "Ev Sahibi",
+    translatedTitle: "The Host",
+    author: "Hakan Bıçakcı",
+    englishAuthor: "Hakan Bıçakcı",
+    translator: "Hüseyin S. Arıkan",
+    source: "Pera Müzesi · 25 June 2016",
+    sourceUrl: "https://www.peramuzesi.org.tr/blog/gece-yarisi-korku-hik%C3%A2yeleri-ev-sahibi/1349",
+    pairs: huseyinTheHostPairs,
+    translationNotes: huseyinTheHostTranslatorNotes,
   },
 ];
 
