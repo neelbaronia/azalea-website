@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
@@ -16,6 +17,11 @@ function getStripe() {
   }
 
   return new Stripe(secretKey);
+}
+
+// A retry racing another request should not create a second customer or session.
+function idempotencyKey(...parts: string[]) {
+  return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
 }
 
 export async function POST() {
@@ -40,7 +46,6 @@ export async function POST() {
     );
   }
 
-  // Get or create Stripe customer
   const admin = createAdminClient();
   const { data: existingSubscription, error: subscriptionError } = await admin
     .from("subscriptions")
@@ -81,13 +86,13 @@ export async function POST() {
     return NextResponse.json({ error: "Unable to verify billing profile" }, { status: 503 });
   }
 
-  let customerId = profile?.stripe_customer_id;
+  let customerId: string | null = profile.stripe_customer_id;
 
   if (!customerId) {
     const customer = await stripe.customers.create({
       email: user.email,
       metadata: { supabase_user_id: user.id },
-    });
+    }, { idempotencyKey: idempotencyKey("azalea-customer", user.id) });
     customerId = customer.id;
 
     const { error: updateError } = await admin
@@ -97,7 +102,36 @@ export async function POST() {
     if (updateError) {
       return NextResponse.json({ error: "Unable to save billing profile" }, { status: 503 });
     }
+  } else {
+    const customer = await stripe.customers.retrieve(customerId);
+    if (customer.deleted || customer.metadata.supabase_user_id !== user.id) {
+      return NextResponse.json({ error: "Unable to verify billing profile" }, { status: 503 });
+    }
   }
+
+  // Include expired sessions so an expired link gets a new idempotency key.
+  const [sessions, subscriptions] = await Promise.all([
+    stripe.checkout.sessions.list({
+      customer: customerId,
+      limit: 10,
+      expand: ["data.line_items"],
+    }),
+    stripe.subscriptions.list({ customer: customerId, status: "all", limit: 100 }),
+  ]);
+
+  // The payment may have succeeded before the subscription webhook arrived.
+  if (subscriptions.data.some(s => s.status === "active" || s.status === "trialing")) {
+    return NextResponse.json({ url: "/account?success=true" });
+  }
+
+  const open = sessions.data.find(s =>
+    s.status === "open" && s.mode === "subscription" && s.url &&
+    s.customer === customerId && s.client_reference_id === user.id &&
+    s.livemode === price.livemode && s.expires_at > Date.now() / 1000 &&
+    s.line_items?.data.length === 1 && !s.line_items.has_more &&
+    s.line_items.data[0].price?.id === priceId && s.line_items.data[0].quantity === 1
+  );
+  if (open) return NextResponse.json({ url: open.url });
 
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
@@ -110,6 +144,8 @@ export async function POST() {
     },
     success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/account?success=true`,
     cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/subscribe?canceled=true`,
+  }, {
+    idempotencyKey: idempotencyKey("azalea-checkout", customerId, priceId, sessions.data[0]?.id ?? "first"),
   });
 
   return NextResponse.json({ url: session.url });

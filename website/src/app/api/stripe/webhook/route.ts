@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { deletePendingPaymentAccount } from "@/lib/membership-access";
 import Stripe from "stripe";
 
 function getStripe() {
@@ -29,8 +28,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  const admin = createAdminClient();
-
+  // Expiring a Checkout Session only closes that payment link. The account
+  // and its billing profile must remain available for another attempt.
   switch (event.type) {
     case "checkout.session.completed": {
       const session = event.data.object as Stripe.Checkout.Session;
@@ -38,19 +37,7 @@ export async function POST(req: NextRequest) {
         const subscription = await stripe.subscriptions.retrieve(
           session.subscription as string
         );
-        await upsertSubscription(admin, subscription);
-      }
-      break;
-    }
-
-    case "checkout.session.expired": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      if (session.mode === "subscription" && session.customer) {
-        const customerId =
-          typeof session.customer === "string"
-            ? session.customer
-            : session.customer.id;
-        await deletePendingUserForCustomer(admin, customerId);
+        await upsertSubscription(subscription);
       }
       break;
     }
@@ -59,14 +46,7 @@ export async function POST(req: NextRequest) {
     case "customer.subscription.updated":
     case "customer.subscription.deleted": {
       const subscription = event.data.object as Stripe.Subscription;
-      await upsertSubscription(admin, subscription);
-      if (subscription.status === "incomplete_expired") {
-        const customerId =
-          typeof subscription.customer === "string"
-            ? subscription.customer
-            : subscription.customer.id;
-        await deletePendingUserForCustomer(admin, customerId);
-      }
+      await upsertSubscription(subscription);
       break;
     }
   }
@@ -74,10 +54,8 @@ export async function POST(req: NextRequest) {
   return NextResponse.json({ received: true });
 }
 
-async function upsertSubscription(
-  admin: ReturnType<typeof createAdminClient>,
-  subscription: Stripe.Subscription
-) {
+async function upsertSubscription(subscription: Stripe.Subscription) {
+  const admin = createAdminClient();
   // Find the user by stripe_customer_id
   const customerId =
     typeof subscription.customer === "string"
@@ -100,7 +78,8 @@ async function upsertSubscription(
     user_id: profile.id,
     stripe_subscription_id: subscription.id,
     stripe_price_id: item?.price.id ?? null,
-    status: subscription.status as string,
+    // Our subscription_status enum uses canceled for this terminal state.
+    status: subscription.status === "incomplete_expired" ? "canceled" : subscription.status,
     current_period_start: item
       ? new Date(item.current_period_start * 1000).toISOString()
       : null,
@@ -127,18 +106,4 @@ async function upsertSubscription(
       },
     });
   }
-}
-
-async function deletePendingUserForCustomer(
-  admin: ReturnType<typeof createAdminClient>,
-  customerId: string
-) {
-  const { data: profile, error } = await admin
-    .from("profiles")
-    .select("id")
-    .eq("stripe_customer_id", customerId)
-    .maybeSingle();
-
-  if (error) throw new Error("Unable to resolve pending account for Stripe customer");
-  if (profile) await deletePendingPaymentAccount(admin, profile.id);
 }

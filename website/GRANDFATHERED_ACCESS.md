@@ -29,15 +29,10 @@ ones. Revocation and temporary grants are administrator operations.
    Completed November 1, 2026 on the app's production Supabase project:
    migration history, caller-scoped RPC, RLS and privileges were verified on
    PostgreSQL 17.6. The grant table remained empty before the backfill.
-2. Deploy the website changes with `MEMBERSHIP_BACKFILL_PAUSED = true` in
-   `src/lib/membership-rollout.ts` and
-   drain in-flight requests from the previous deployment before any grants are
-   applied. This pauses both expired-checkout webhooks and canceled-signup
-   cleanup; explicit user-requested account deletion is unaffected. Grant
-   reads and the Auth admin delete API are separate operations, so the pause
-   closes that race during this one-time backfill. Build/release the iOS app using
-   `get_membership_access()`. Existing app versions that query only
-   `subscriptions` cannot recognize a grandfathered grant.
+2. Use the website and iOS app with `get_membership_access()`. Existing app
+   versions that query only `subscriptions` cannot recognize a grandfathered grant.
+   The original rollout temporarily paused checkout cleanup. The website now
+   retains unpaid accounts permanently when checkout is canceled or expires.
 3. Preview the approved cutoff and audit batch using an administrative database
    connection:
 
@@ -54,16 +49,14 @@ ones. Revocation and temporary grants are administrator operations.
    Completed November 1, 2026: the approved batch committed once and permanent
    grants were independently verified, with no grants outside the cutoff and
    unchanged Stripe subscription records. No auth-user or library data changed.
-5. Re-enable automated cleanup by setting `MEMBERSHIP_BACKFILL_PAUSED = false`
-   and releasing a second Git deployment after the backfill has committed.
-   `PENDING_ACCOUNT_CLEANUP_PAUSED=1` can independently keep cleanup paused.
-   Confirm `/api/membership-rollout` reports the expected Git commit and pause
-   state on all three production domains before and after the backfill. Use the same
-   pause-and-drain procedure before any later bulk grant operation.
+5. Verify that `/api/membership-rollout` returns the deployed commit and
+   `pending_account_policy: "retain"` on the three production domains.
+   The legacy `cleanup_paused` field stays true. There is no cleanup toggle.
 
 Signed-in users can read their own grant but cannot create, edit, or delete
-grants. The resolver has no user-ID parameter. Stripe cleanup must retain users
-with a valid grant; errors checking access must stop destructive cleanup.
+grants. The resolver has no user-ID parameter. Keeping an unpaid account
+does not confer access. Readers can sign in and resume checkout from their
+account page. An explicit account deletion still works as before.
 
 ## Billing and reversal
 
@@ -96,5 +89,5 @@ full default `npm run build` passed after updating this branch onto current
 GitHub main. Existing CSS module compilation blockers and three test typing
 errors were corrected without changing their intended behavior. The production
 website deployment follows the normal GitHub `main` release path. The public,
-uncached rollout marker verifies the deployed revision and effective cleanup
-pause without requiring privileged Vercel project API access.
+uncached rollout marker verifies the deployed revision and account retention
+policy without requiring privileged Vercel project API access.

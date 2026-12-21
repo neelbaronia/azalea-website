@@ -41,9 +41,11 @@ async function syncLatestStripeSubscription({
     limit: 10,
   });
 
+  // Only reconcile subscriptions created for this authenticated account.
+  const owned = subscriptions.data.filter(item => item.metadata.supabase_user_id === userId);
   const subscription =
-    subscriptions.data.find((item) => item.status === "active" || item.status === "trialing") ??
-    subscriptions.data[0];
+    owned.find((item) => item.status === "active" || item.status === "trialing") ??
+    owned[0];
 
   if (!subscription) return null;
 
@@ -52,7 +54,7 @@ async function syncLatestStripeSubscription({
     user_id: userId,
     stripe_subscription_id: subscription.id,
     stripe_price_id: item?.price.id ?? null,
-    status: subscription.status,
+    status: subscription.status === "incomplete_expired" ? "canceled" : subscription.status,
     current_period_start: item
       ? new Date(item.current_period_start * 1000).toISOString()
       : null,
@@ -115,12 +117,18 @@ export default async function AccountPage({
     .limit(1)
     .maybeSingle();
 
-  if (!subscription && params?.success === "true" && profile?.stripe_customer_id) {
-    subscription = await syncLatestStripeSubscription({
+  if (
+    params?.success === "true" && profile?.stripe_customer_id &&
+    subscription?.status !== "active" && subscription?.status !== "trialing"
+  ) {
+    const refreshed = await syncLatestStripeSubscription({
       userId: user.id,
       customerId: profile.stripe_customer_id,
     });
-    if (subscription) subscriptionError = null;
+    if (refreshed) {
+      subscription = refreshed;
+      subscriptionError = null;
+    }
   }
 
   let membership: MembershipAccess | null = null;
@@ -262,7 +270,11 @@ export default async function AccountPage({
           </div>
         </div>
 
-        <AccountActions hasBillingAccount={!!subscription || !!profile?.stripe_customer_id} hasAccess={hasAccess} />
+        <AccountActions
+          hasBillingAccount={!!subscription || !!profile?.stripe_customer_id}
+          hasAccess={hasAccess}
+          pendingPayment={user.user_metadata?.pending_payment === true}
+        />
       </div>
     </div>
   );

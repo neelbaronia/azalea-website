@@ -179,7 +179,11 @@ export default function SignUpPage() {
     });
 
     if (error) {
-      setError(error.message);
+      setError(
+        error.code === "user_already_exists" || error.code === "email_exists"
+          ? "You already have an account. Sign in below to continue checkout."
+          : error.message,
+      );
       setLoading(false);
       return;
     }

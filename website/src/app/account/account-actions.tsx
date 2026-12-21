@@ -8,9 +8,11 @@ import Link from "next/link";
 export default function AccountActions({
   hasBillingAccount,
   hasAccess,
+  pendingPayment,
 }: {
   hasBillingAccount: boolean;
   hasAccess: boolean | null;
+  pendingPayment: boolean;
 }) {
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -36,6 +38,15 @@ export default function AccountActions({
 
   return (
     <div className="mt-6 space-y-3">
+      {hasAccess === false && (
+        <Link
+          href="/subscribe"
+          className="flex h-[56px] w-full items-center justify-center rounded-xl bg-[#1f6b4e] px-5 text-center text-sm font-semibold text-white shadow-[0_16px_42px_rgba(31,107,78,0.18)] transition-colors hover:bg-[#184f3a] font-[family-name:var(--font-geist-sans)]"
+        >
+          {pendingPayment ? "Resume checkout" : "Subscribe Now"}
+        </Link>
+      )}
+
       {hasBillingAccount && (
         <button
           onClick={handleManageSubscription}
@@ -44,15 +55,6 @@ export default function AccountActions({
         >
           {loading ? "Loading..." : "Manage Billing"}
         </button>
-      )}
-
-      {hasAccess === false && (
-        <Link
-          href="/subscribe"
-          className="flex h-[56px] w-full items-center justify-center rounded-xl bg-[#1f6b4e] px-5 text-center text-sm font-semibold text-white shadow-[0_16px_42px_rgba(31,107,78,0.18)] transition-colors hover:bg-[#184f3a] font-[family-name:var(--font-geist-sans)]"
-        >
-          Subscribe Now
-        </Link>
       )}
 
       <button

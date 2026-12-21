@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { createAdminClient } from "@/lib/supabase/admin";
 import Link from "next/link";
-import { deletePendingPaymentAccount, getMembershipAccess } from "@/lib/membership-access";
+import { getMembershipAccess } from "@/lib/membership-access";
 import SubscribeButton from "./subscribe-button";
 
 export default async function SubscribePage({
@@ -17,7 +16,7 @@ export default async function SubscribePage({
   } = await supabase.auth.getUser();
 
   if (!user) {
-    redirect(params?.canceled === "true" ? "/signup?payment=canceled" : "/login");
+    redirect("/login");
   }
 
   let hasAccess: boolean;
@@ -30,21 +29,28 @@ export default async function SubscribePage({
 
   if (hasAccess) redirect("/account");
 
-  if (params?.canceled === "true" && user.user_metadata?.pending_payment === true) {
-    let deleted: boolean;
-    try {
-      deleted = await deletePendingPaymentAccount(createAdminClient(), user.id);
-    } catch (error) {
-      console.error("Error verifying pending account cleanup:", error);
-      return <AccessUnavailable />;
-    }
-    if (deleted) {
-      await supabase.auth.signOut();
-      redirect("/signup?payment=canceled");
-    }
-    // Access or account state changed since the initial check. Never restart
-    // checkout after declining a deletion for a protected account.
-    redirect("/account");
+  // Stripe's Back button must not restart checkout until the reader chooses to.
+  if (params?.canceled === "true") {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-[#fbfbfb] px-5">
+        <div className="w-full max-w-sm text-center font-[family-name:var(--font-geist-sans)]">
+          <h1 className="mb-3 text-3xl font-bold">Your account is saved</h1>
+          <p className="mb-7 text-gray-600">
+            You left checkout before finishing payment. You can continue now or
+            sign in later to start your membership.
+          </p>
+          <Link
+            href="/subscribe"
+            className="block rounded-xl bg-[#1f6b4e] px-5 py-4 font-semibold text-white hover:bg-[#184f3a]"
+          >
+            Resume checkout
+          </Link>
+          <Link href="/account" className="mt-3 inline-block p-3 font-medium underline">
+            Return to account
+          </Link>
+        </div>
+      </main>
+    );
   }
 
   return (

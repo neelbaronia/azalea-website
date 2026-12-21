@@ -1,7 +1,4 @@
-import {
-  isPendingAccountCleanupPaused,
-  MEMBERSHIP_ACCESS_VERSION,
-} from "@/lib/membership-rollout";
+import { MEMBERSHIP_ACCESS_VERSION } from "@/lib/membership-rollout";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +6,9 @@ export const dynamic = "force-dynamic";
 export async function GET() {
   return Response.json(
     {
-      cleanup_paused: isPendingAccountCleanupPaused(),
+      // Keep the legacy marker for clients that check the old rollout flag.
+      cleanup_paused: true,
+      pending_account_policy: "retain",
       commit: process.env.VERCEL_GIT_COMMIT_SHA ?? null,
       access_version: MEMBERSHIP_ACCESS_VERSION,
     },
