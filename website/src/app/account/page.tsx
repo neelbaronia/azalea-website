@@ -6,18 +6,18 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMembershipAccess, type MembershipAccess } from "@/lib/membership-access";
 import { AUDIO_APP_ICON } from "@/lib/audio-branding";
 import AccountActions from "./account-actions";
-import Stripe from "stripe";
+import { blocksCheckout } from "@/lib/billing-state";
+import { getBillingStripe } from "@/lib/billing";
+import { paypalEnabled } from "@/lib/paypal";
 
 const IOS_APP_URL = "https://apps.apple.com/us/app/azalea-audio/id6761150322";
-
-function getStripe() {
-  return new Stripe(process.env.STRIPE_SECRET_KEY!);
-}
 
 type SubscriptionRow = {
   id?: string;
   user_id: string;
-  stripe_subscription_id: string;
+  stripe_subscription_id: string | null;
+  paypal_subscription_id: string | null;
+  paypal_status: string | null;
   stripe_price_id: string | null;
   status: string;
   current_period_start: string | null;
@@ -33,7 +33,7 @@ async function syncLatestStripeSubscription({
   userId: string;
   customerId: string;
 }) {
-  const stripe = getStripe();
+  const stripe = getBillingStripe();
   const admin = createAdminClient();
   const subscriptions = await stripe.subscriptions.list({
     customer: customerId,
@@ -88,10 +88,15 @@ async function syncLatestStripeSubscription({
   return data as SubscriptionRow;
 }
 
+function isCurrent(row: SubscriptionRow) {
+  return ["active", "trialing"].includes(row.status) &&
+    (!row.current_period_end || Date.parse(row.current_period_end) > Date.now());
+}
+
 export default async function AccountPage({
   searchParams,
 }: {
-  searchParams?: Promise<{ success?: string }>;
+  searchParams?: Promise<{ success?: string; paypal?: string }>;
 }) {
   const params = await searchParams;
   const supabase = await createClient();
@@ -109,25 +114,30 @@ export default async function AccountPage({
     .eq("id", user.id)
     .single();
 
-  let { data: subscription, error: subscriptionError } = await supabase
+  const { data, error: subscriptionError } = await supabase
     .from("subscriptions")
     .select("*")
     .eq("user_id", user.id)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .order("created_at", { ascending: false });
+
+  // An abandoned checkout may be newer than a paid or retrying membership.
+  const rows: SubscriptionRow[] = data ?? [];
+  let subscription = rows.find(isCurrent) ?? rows.find(blocksCheckout) ?? rows[0];
 
   if (
     params?.success === "true" && profile?.stripe_customer_id &&
-    subscription?.status !== "active" && subscription?.status !== "trialing"
+    !rows.some(isCurrent)
   ) {
-    const refreshed = await syncLatestStripeSubscription({
-      userId: user.id,
-      customerId: profile.stripe_customer_id,
-    });
-    if (refreshed) {
-      subscription = refreshed;
-      subscriptionError = null;
+    try {
+      const refreshed = await syncLatestStripeSubscription({
+        userId: user.id,
+        customerId: profile.stripe_customer_id,
+      });
+      if (refreshed && (isCurrent(refreshed) || !subscription || !blocksCheckout(subscription))) {
+        subscription = refreshed;
+      }
+    } catch {
+      console.error("Unable to refresh Stripe membership");
     }
   }
 
@@ -138,8 +148,26 @@ export default async function AccountPage({
     console.error("Error verifying membership access:", error);
   }
   const hasAccess = membership?.has_access ?? null;
-  const isActive =
-    subscription?.status === "active" || subscription?.status === "trialing";
+  const isActive = subscription && isCurrent(subscription);
+  const paypalId = subscription?.paypal_subscription_id;
+  const state = subscription?.paypal_status;
+  const stopped = state === "CANCELLED" || state === "EXPIRED";
+  const processing = !!paypalId && !stopped && (
+    state === "ACTIVATING" ||
+    (state === "ACTIVE" && subscription.status === "incomplete") ||
+    params?.paypal === "processing"
+  );
+  const configured = !!paypalId && paypalEnabled();
+  const canSubscribe = hasAccess === false && !subscriptionError && !processing &&
+    !(subscription && blocksCheckout(subscription));
+  const approved = configured && state === "APPROVED";
+  const label = processing && !isActive ? "Confirming payment"
+    : stopped ? (isActive ? "Renewal canceled" : "Ended")
+    : state === "APPROVED" ? "Awaiting confirmation"
+    : state === "APPROVAL_PENDING" ? "Awaiting approval"
+    : state === "SUSPENDED" ? "Suspended"
+    : paypalId && !isActive && subscription.status === "active" ? "Payment needs attention"
+    : subscription?.status.replace("_", " ").replace(/^./, c => c.toUpperCase());
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#fbfbfb] px-4">
@@ -251,14 +279,19 @@ export default async function AccountPage({
               <div className="space-y-1">
                 <p className="text-sm font-medium font-[family-name:var(--font-geist-sans)]">
                   <span className={`inline-block w-2 h-2 rounded-full mr-2 ${isActive ? "bg-green-500" : "bg-red-400"}`} />
-                  {subscription.status.charAt(0).toUpperCase() +
-                    subscription.status.slice(1)}
-                  {subscription.cancel_at_period_end && " (cancels at period end)"}
+                  {label} · {paypalId ? "PayPal" : "Stripe"}
+                  {!stopped && subscription.cancel_at_period_end && " (cancels at period end)"}
                 </p>
                 {subscription.current_period_end && (
-                  <p className="text-xs text-gray-400 font-[family-name:var(--font-geist-sans)]">
-                    {isActive ? "Current billing period ends " : "Billing period ended "}
+                  <p className="text-xs text-gray-600">
+                    {isActive ? (paypalId ? "Paid through " : "Current billing period ends ") : "Billing period ended "}
                     {new Date(subscription.current_period_end).toLocaleDateString()}
+                  </p>
+                )}
+                {processing && (
+                  <p role="status" className="text-sm text-gray-600">
+                    {isActive ? "Your PayPal billing change is pending." : "We’re checking your PayPal payment."}{" "}
+                    Refresh the status before trying again.
                   </p>
                 )}
               </div>
@@ -271,9 +304,17 @@ export default async function AccountPage({
         </div>
 
         <AccountActions
-          hasBillingAccount={!!subscription || !!profile?.stripe_customer_id}
-          hasAccess={hasAccess}
+          hasStripeBilling={!paypalId && (!!subscription || !!profile?.stripe_customer_id)}
+          canSubscribe={canSubscribe}
           pendingPayment={user.user_metadata?.pending_payment === true}
+          paypal={paypalId ? {
+            id: paypalId,
+            approved,
+            canCancel: configured && params?.paypal !== "processing" && (state === "ACTIVE" || state === "SUSPENDED"),
+            canRefresh: configured && !stopped,
+            manage: state === "ACTIVE" || state === "SUSPENDED" || state === "ACTIVATING",
+            sandbox: process.env.PAYPAL_MODE === "sandbox" && process.env.VERCEL_ENV !== "production",
+          } : undefined}
         />
       </div>
     </div>

@@ -28,27 +28,32 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
 
-  // Expiring a Checkout Session only closes that payment link. The account
-  // and its billing profile must remain available for another attempt.
-  switch (event.type) {
-    case "checkout.session.completed": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      if (session.mode === "subscription" && session.subscription) {
-        const subscription = await stripe.subscriptions.retrieve(
-          session.subscription as string
-        );
-        await upsertSubscription(subscription);
+  if (process.env.VERCEL_ENV === "production" && !event.livemode) {
+    return NextResponse.json({ error: "Test event" }, { status: 400 });
+  }
+  // A delayed delivery must not reinstate a subscription that's since ended.
+  // Ignore expired checkouts. A database failure must cause Stripe to retry.
+  try {
+    switch (event.type) {
+      case "checkout.session.completed": {
+        const session = event.data.object;
+        if (session.mode === "subscription" && session.subscription) {
+          const id = typeof session.subscription === "string" ? session.subscription : session.subscription.id;
+          await upsertSubscription(await stripe.subscriptions.retrieve(id));
+        }
+        break;
       }
-      break;
+      case "customer.subscription.created":
+      case "customer.subscription.updated":
+        await upsertSubscription(await stripe.subscriptions.retrieve(event.data.object.id));
+        break;
+      case "customer.subscription.deleted":
+        await upsertSubscription(event.data.object);
+        break;
     }
-
-    case "customer.subscription.created":
-    case "customer.subscription.updated":
-    case "customer.subscription.deleted": {
-      const subscription = event.data.object as Stripe.Subscription;
-      await upsertSubscription(subscription);
-      break;
-    }
+  } catch {
+    console.error("Stripe subscription reconciliation failed", event.type);
+    return NextResponse.json({ error: "Unable to sync subscription" }, { status: 503 });
   }
 
   return NextResponse.json({ received: true });
@@ -62,17 +67,21 @@ async function upsertSubscription(subscription: Stripe.Subscription) {
       ? subscription.customer
       : subscription.customer.id;
 
-  const { data: profile } = await admin
+  const { data: profile, error: profileError } = await admin
     .from("profiles")
     .select("id")
     .eq("stripe_customer_id", customerId)
-    .single();
+    .maybeSingle();
+  if (profileError) throw profileError;
 
   if (!profile) {
     console.error("No profile found for Stripe customer:", customerId);
     return;
   }
 
+  if (subscription.metadata?.supabase_user_id && subscription.metadata.supabase_user_id !== profile.id) {
+    throw new Error("Mismatched billing profile");
+  }
   const item = subscription.items.data[0];
   const subscriptionData = {
     user_id: profile.id,
@@ -93,9 +102,7 @@ async function upsertSubscription(subscription: Stripe.Subscription) {
     .from("subscriptions")
     .upsert(subscriptionData, { onConflict: "stripe_subscription_id" });
 
-  if (error) {
-    console.error("Error upserting subscription:", error);
-  }
+  if (error) throw error;
 
   if (subscription.status === "active" || subscription.status === "trialing") {
     const { data: authUser } = await admin.auth.admin.getUserById(profile.id);

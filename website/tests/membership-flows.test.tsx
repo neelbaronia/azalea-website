@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
     prices: { retrieve: vi.fn() },
     customers: { create: vi.fn(), retrieve: vi.fn() },
     subscriptions: { list: vi.fn() },
-    checkout: { sessions: { create: vi.fn(), list: vi.fn() } },
+    checkout: { sessions: { create: vi.fn(), list: vi.fn(), expire: vi.fn() } },
   },
 }));
 
@@ -53,7 +53,8 @@ function fixture({
     const query = {
       select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(),
       update, in: vi.fn().mockReturnThis(),
-      order: vi.fn().mockReturnThis(), limit: vi.fn().mockReturnThis(),
+      order: vi.fn(async () => ({ data: result.data ? [result.data] : [], error: result.error })),
+      limit: vi.fn().mockReturnThis(),
       single: vi.fn(async () => result), maybeSingle: vi.fn(async () => result),
     };
     return query;
@@ -90,7 +91,7 @@ beforeEach(() => {
 
 const linkedProfile = { data: { stripe_customer_id: "cus_fixture" }, error: null };
 const openSession = {
-  id: "cs_open", customer: "cus_fixture", client_reference_id: "legacy-user",
+  payment_method_types: ["card", "link"], id: "cs_open", customer: "cus_fixture", client_reference_id: "legacy-user",
   status: "open", mode: "subscription", livemode: false, expires_at: 4102444800,
   url: "https://checkout.stripe.com/existing",
   line_items: { data: [{ price: { id: "price_fixture" }, quantity: 1 }], has_more: false },
@@ -136,6 +137,7 @@ describe("checkout protection", () => {
     );
     expect(mocks.stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({
       mode: "subscription",
+      payment_method_types: ["card", "link"],
       customer: "cus_fixture",
       client_reference_id: "legacy-user",
       line_items: [{ price: "price_fixture", quantity: 1 }],
@@ -163,6 +165,14 @@ describe("checkout protection", () => {
     expect(await (await checkout()).json()).toEqual({ url: "https://checkout.stripe.com/fixture" });
     expect(mocks.stripe.customers.create).not.toHaveBeenCalled();
     expect(mocks.stripe.checkout.sessions.create).toHaveBeenCalledTimes(1);
+  });
+
+  it("retires an older card-only session before replacing it with wallet checkout", async () => {
+    fixture({ membership: noAccess, profile: linkedProfile });
+    mocks.stripe.checkout.sessions.list.mockResolvedValue({ data: [{ ...openSession, payment_method_types: ["card"] }] });
+    expect((await checkout()).status).toBe(200);
+    expect(mocks.stripe.checkout.sessions.expire).toHaveBeenCalledWith("cs_open");
+    expect(mocks.stripe.checkout.sessions.create).toHaveBeenCalledOnce();
   });
 
   it("does not return payment links for a different Stripe customer owner", async () => {
