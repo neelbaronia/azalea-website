@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
-import Stripe from "stripe";
-
-function getStripe() {
-  return new Stripe(process.env.STRIPE_SECRET_KEY!);
-}
+import { billingError, getBillingStripe, verifyStripeCustomer } from "@/lib/billing";
 
 export async function POST() {
-  const stripe = getStripe();
   const supabase = await createClient();
   const {
     data: { user },
@@ -30,6 +25,11 @@ export async function POST() {
       { error: "No Stripe customer found" },
       { status: 400 }
     );
+  }
+
+  const stripe = getBillingStripe();
+  if (!await verifyStripeCustomer(stripe, profile.stripe_customer_id, user.id)) {
+    return billingError("Unable to verify billing profile");
   }
 
   const session = await stripe.billingPortal.sessions.create({

@@ -250,7 +250,7 @@ export default function SignUpPage() {
           {renderSignupForm("mobile-signup")}
 
           <p className="mt-3 text-center font-[family-name:var(--font-geist-sans)] text-xs leading-relaxed text-[#6f746f]">
-            Next: secure payment on Stripe. No card details stored by Azalea.
+            Pay by card or use Apple Pay, Google Pay or Link where available.
           </p>
         </section>
 
@@ -284,7 +284,7 @@ export default function SignUpPage() {
           </h1>
 
           <p className="mt-6 max-w-xl font-[family-name:var(--font-geist-sans)] text-lg leading-8 text-[#6f746f]">
-            Create your Azalea account, then finish payment through secure Stripe Checkout. The library is ready as soon as your subscription is active.
+            Create your Azalea account and choose a payment method at checkout. Your library opens as soon as your subscription is active.
           </p>
 
           <CoverStickers desktop />
@@ -308,7 +308,7 @@ export default function SignUpPage() {
           {renderSignupForm("desktop-signup")}
 
           <p className="mt-3 text-center font-[family-name:var(--font-geist-sans)] text-xs leading-relaxed text-[#6f746f]">
-            Next: secure payment on Stripe. No card details stored by Azalea.
+            Pay by card or use Apple Pay, Google Pay or Link where available.
           </p>
 
           <p className="mt-6 text-center font-[family-name:var(--font-geist-sans)] text-sm text-[#6f746f]">

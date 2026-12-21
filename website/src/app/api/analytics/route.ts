@@ -1,3 +1,4 @@
+import { paypalEnabled } from "@/lib/paypal";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
@@ -169,6 +170,25 @@ async function listRecentAuthUsers(supabase: ReturnType<typeof createAdminClient
   }
 
   return { data: users, error: null };
+}
+
+async function paypalGrossCents(supabase: ReturnType<typeof createAdminClient>, start: Date, end: Date) {
+  let total = 0;
+  let cursor: string | undefined;
+  // Page by the unique sale ID so concurrent updates cannot shift an offset.
+  while (true) {
+    let query = supabase.from("paypal_sales").select("sale_id, amount_cents")
+      .eq("reversed", false)
+      .gte("paid_at", start.toISOString())
+      .lt("paid_at", end.toISOString())
+      .order("sale_id").limit(500);
+    if (cursor) query = query.gt("sale_id", cursor);
+    const { data, error } = await query;
+    if (error) throw error;
+    if (!data.length) return total;
+    for (const sale of data) total += sale.amount_cents;
+    cursor = data[data.length - 1].sale_id;
+  }
 }
 
 export async function GET(req: NextRequest) {
@@ -881,9 +901,9 @@ export async function GET(req: NextRequest) {
     const gte = Math.floor(monthStart.getTime() / 1000);
     const lt = Math.floor(monthEnd.getTime() / 1000);
 
+    let grossCents = 0;
     try {
       const stripe = getStripe();
-      let grossCents = 0;
       let hasMore = true;
       let startingAfter: string | undefined;
 
@@ -905,22 +925,31 @@ export async function GET(req: NextRequest) {
           startingAfter = charges.data[charges.data.length - 1].id;
         }
       }
-
-      const monthlyGross = grossCents / 100;
-
-      // Prorate based on period length
-      let prorateFactor = 1;
-      if (period === "daily") {
-        prorateFactor = 1 / daysInMonth;
-      } else if (period === "weekly") {
-        prorateFactor = 7 / daysInMonth;
-      }
-
-      const gross = monthlyGross * prorateFactor;
-      revenue = { gross, royalty_pool: gross * 0.50, royalty_rate: 0.50 };
     } catch (e) {
+      grossCents = 0;
       console.error("Stripe revenue fetch error:", e);
     }
+
+    if (paypalEnabled()) {
+      try {
+        grossCents += await paypalGrossCents(supabase, monthStart, monthEnd);
+      } catch (e) {
+        console.error("PayPal revenue fetch error:", e);
+      }
+    }
+
+    const monthlyGross = grossCents / 100;
+
+    // Prorate based on period length
+    let prorateFactor = 1;
+    if (period === "daily") {
+      prorateFactor = 1 / daysInMonth;
+    } else if (period === "weekly") {
+      prorateFactor = 7 / daysInMonth;
+    }
+
+    const gross = monthlyGross * prorateFactor;
+    revenue = { gross, royalty_pool: gross * 0.50, royalty_rate: 0.50 };
   }
 
   // Calculate per-item payouts based on share of total platform seconds
@@ -947,7 +976,7 @@ export async function GET(req: NextRequest) {
     };
   });
 
-  // Fetch active subscriber count from Stripe
+  // Count currently paid subscriptions independently of the selected reporting period.
   let activeSubscribers = 0;
   try {
     const stripe = getStripe();
@@ -967,7 +996,22 @@ export async function GET(req: NextRequest) {
       }
     }
   } catch (e) {
+    activeSubscribers = 0;
     console.error("Stripe subscriber count error:", e);
+  }
+
+  if (paypalEnabled()) {
+    try {
+      const { count, error } = await supabase.from("subscriptions")
+        .select("id", { count: "exact", head: true })
+        .not("paypal_subscription_id", "is", null)
+        .eq("status", "active")
+        .gt("current_period_end", now.toISOString());
+      if (error) throw error;
+      activeSubscribers += count ?? 0;
+    } catch (e) {
+      console.error("PayPal subscriber count error:", e);
+    }
   }
 
   const personalRows = (personalAggRes.data ?? []) as ListeningTimeAggRow[];

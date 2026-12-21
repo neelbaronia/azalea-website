@@ -22,12 +22,14 @@ function deliver(type: string, object: object, signingSecret = secret) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.spyOn(console, "error").mockImplementation(() => {});
   vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_fixture");
   vi.stubEnv("STRIPE_WEBHOOK_SECRET", secret);
   const profiles = {
     select: vi.fn().mockReturnThis(),
     eq: vi.fn().mockReturnThis(),
-    single: async () => ({ data: { id: "reader" }, error: null }),
+    maybeSingle: async () => ({ data: { id: "reader" }, error: null }),
   };
   vi.mocked(createAdminClient).mockReturnValue({
     from: (table: string) => table === "profiles" ? profiles : { upsert },
@@ -40,6 +42,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllEnvs();
 });
 
@@ -59,12 +62,23 @@ describe("Stripe account retention", () => {
     expect(createAdminClient).not.toHaveBeenCalled();
   });
 
+  it("asks Stripe to retry a failed subscription write", async () => {
+    upsert.mockRejectedValueOnce(new Error("temporarily unavailable"));
+    const res = await deliver("customer.subscription.deleted", {
+      id: "sub_reader", customer: "cus_reader", status: "canceled", items: { data: [] },
+    });
+    expect(res.status).toBe(503);
+  });
+
   it.each([
     ["updated", "incomplete_expired", "canceled"],
     ["deleted", "canceled", "canceled"],
     ["created", "active", "active"],
     ["updated", "trialing", "trialing"],
   ])("keeps the account on subscription.%s with status %s", async (event, status, stored) => {
+    vi.spyOn(Object.getPrototypeOf(stripe.subscriptions), "retrieve").mockResolvedValue({
+      id: "sub_reader", customer: "cus_reader", status, items: { data: [] },
+    } as unknown as Stripe.Response<Stripe.Subscription>);
     const result = await deliver(`customer.subscription.${event}`, {
       id: "sub_reader", customer: "cus_reader", status, items: { data: [] },
     });

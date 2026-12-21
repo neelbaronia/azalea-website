@@ -40,6 +40,8 @@ expect_failure() {
 run_sql -f "$website_root/tests/db/bootstrap.sql"
 run_sql -f "$website_root/supabase/migrations/001_profiles_subscriptions.sql"
 run_sql -f "$website_root/supabase/migrations/20261101000000_access_entitlements.sql"
+run_sql -f "$website_root/supabase/migrations/20261221000000_paypal_billing.sql"
+run_sql -f "$website_root/tests/db/paypal-billing.sql"
 run_sql -f "$website_root/tests/db/membership-access.sql"
 run_sql -f "$website_root/tests/db/grandfathering-fixtures.sql"
 
