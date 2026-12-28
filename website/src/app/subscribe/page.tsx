@@ -18,7 +18,12 @@ export default async function SubscribePage({
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (!user) redirect("/login");
+  if (!user) {
+    // A reminder opens /subscribe directly. Provider returns must never
+    // automatically start another checkout after the reader signs in.
+    if (params?.canceled || params?.paypal || params?.subscription_id) redirect("/login");
+    redirect("/login?next=/subscribe");
+  }
 
   let hasAccess: boolean;
   try {

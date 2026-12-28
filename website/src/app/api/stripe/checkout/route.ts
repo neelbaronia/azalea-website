@@ -139,6 +139,7 @@ async function checkout(
   const session = await stripe.checkout.sessions.create({
     customer: customerId,
     client_reference_id: user.id,
+    metadata: { azalea_flow: "membership_v1" },
     // Stripe Checkout presents Apple Pay and Google Pay as card wallets
     // on eligible devices. Link is an explicit method for recurring billing.
     payment_method_types: ["card", "link"],
@@ -150,7 +151,7 @@ async function checkout(
     success_url: `${process.env.NEXT_PUBLIC_SITE_URL}/account?success=true`,
     cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL}/subscribe?canceled=true`,
   }, {
-    idempotencyKey: idempotencyKey("azalea-checkout-wallets", customerId, priceId, open?.id ?? sessions.data[0]?.id ?? "first"),
+    idempotencyKey: idempotencyKey("azalea-checkout-membership-v1", customerId, priceId, open?.id ?? sessions.data[0]?.id ?? "first"),
   });
 
   return NextResponse.json({ url: session.url });

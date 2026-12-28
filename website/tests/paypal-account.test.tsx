@@ -6,7 +6,7 @@ import AccountPage from "@/app/account/page";
 
 const mocks = vi.hoisted(() => ({
   enabled: vi.fn(), fetch: vi.fn(), assign: vi.fn(), replace: vi.fn(),
-  order: vi.fn(), rpc: vi.fn(),
+  order: vi.fn(), rpc: vi.fn(), updateUser: vi.fn(),
 }));
 vi.mock("@/lib/paypal", () => ({ paypalEnabled: mocks.enabled }));
 vi.mock("@/lib/supabase/server", () => ({
@@ -20,7 +20,7 @@ vi.mock("@/lib/supabase/server", () => ({
     }),
   }),
 }));
-vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({}) }));
+vi.mock("@/lib/supabase/client", () => ({ createClient: () => ({ auth: { updateUser: mocks.updateUser } }) }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("next/image", () => ({
   default: ({ src, alt }: React.ImgHTMLAttributes<HTMLImageElement>) => React.createElement("img", { src, alt }),
@@ -59,9 +59,34 @@ afterEach(() => {
 });
 
 describe("billing on the account page", () => {
+  it("lets a reader opt in and opt out without changing billing or opening checkout", async () => {
+    await openAccount([]);
+    mocks.updateUser.mockResolvedValue({ error: null });
+    const checkbox = screen.getByRole<HTMLInputElement>("checkbox", { name: /Email me one reminder/ });
+    expect(checkbox.checked).toBe(false);
+    for (const checked of [true, false]) {
+      fireEvent.click(checkbox);
+      await waitFor(() => expect(checkbox.disabled).toBe(false));
+      expect(checkbox.checked).toBe(checked);
+      expect(mocks.updateUser).toHaveBeenLastCalledWith({ data: { checkout_reminder: checked } });
+    }
+    expect(mocks.fetch).not.toHaveBeenCalled();
+  });
+
+  it("restores the previous setting if saving the reminder fails", async () => {
+    await openAccount([]);
+    mocks.updateUser.mockResolvedValue({ error: { message: "offline" } });
+    const checkbox = screen.getByRole<HTMLInputElement>("checkbox", { name: /Email me one reminder/ });
+    fireEvent.click(checkbox);
+    expect((await screen.findByRole("alert")).textContent).toContain("reminder preference");
+    expect(checkbox.checked).toBe(false);
+    expect(screen.getByText("Subscribe Now")).toBeDefined();
+  });
+
   it("shows active PayPal ahead of a more recent checkout and asks before canceling", async () => {
     await openAccount([pending, current], true);
     expect(screen.getByText(/Paid through/)).toBeDefined();
+    expect(screen.queryByRole("checkbox")).toBeNull();
     expect(screen.getByRole("link", {name: "Manage billing on PayPal"}).getAttribute("href"))
       .toBe("https://www.paypal.com/myaccount/autopay/");
     expect(screen.queryByRole("button", { name: "Manage Billing" })).toBeNull();

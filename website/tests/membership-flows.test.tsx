@@ -138,6 +138,7 @@ describe("checkout protection", () => {
     expect(mocks.stripe.checkout.sessions.create).toHaveBeenCalledWith(expect.objectContaining({
       mode: "subscription",
       payment_method_types: ["card", "link"],
+      metadata: { azalea_flow: "membership_v1" },
       customer: "cus_fixture",
       client_reference_id: "legacy-user",
       line_items: [{ price: "price_fixture", quantity: 1 }],
@@ -219,9 +220,20 @@ describe("subscribe and account pages", () => {
     expect(mocks.createAdmin).not.toHaveBeenCalled();
   });
 
+  it("continues a reminder at checkout after signing in", async () => {
+    fixture({ signedIn: false });
+    await expect(SubscribePage({})).rejects.toThrow("REDIRECT:/login?next=/subscribe");
+  });
+
+  it("does not send a signed-out PayPal return straight back to checkout", async () => {
+    fixture({ signedIn: false });
+    await expect(SubscribePage({ searchParams: Promise.resolve({ paypal: "confirm", subscription_id: "I-ABC" }) }))
+      .rejects.toThrow(/^REDIRECT:\/login$/);
+  });
+
   it("sends signed-out readers back to login after cancellation", async () => {
     fixture({ signedIn: false });
-    await expect(SubscribePage({ searchParams: Promise.resolve({ canceled: "true" }) })).rejects.toThrow("REDIRECT:/login");
+    await expect(SubscribePage({ searchParams: Promise.resolve({ canceled: "true" }) })).rejects.toThrow(/^REDIRECT:\/login$/);
     expect(mocks.createAdmin).not.toHaveBeenCalled();
   });
 
@@ -237,11 +249,20 @@ describe("subscribe and account pages", () => {
     fixture({ membership: noAccess, profile: linkedProfile });
     const html = renderToStaticMarkup(await AccountPage({}));
     expect(html).toContain("No active membership");
+    expect(html).not.toContain("Manage Billing");
     expect(html).toContain("Resume checkout");
     expect(html).toContain('href="/subscribe"');
     expect(html).not.toContain("Download on iOS");
     const checkoutHtml = renderToStaticMarkup(await SubscribePage({}));
     expect(checkoutHtml).toContain("Sending you to checkout");
+  });
+
+  it.each(["incomplete", "canceled"])("hides billing for a %s Stripe checkout", async status => {
+    fixture({ membership: noAccess, profile: linkedProfile,
+      subscription: { data: { stripe_subscription_id: "sub_first", status }, error: null } });
+    const html = renderToStaticMarkup(await AccountPage({}));
+    expect(html).toContain("Resume checkout");
+    expect(html).not.toContain("Manage Billing");
   });
 
   it("keeps the library locked when a payment return has no matching subscription", async () => {
@@ -269,7 +290,7 @@ describe("subscribe and account pages", () => {
   });
 
   it("keeps billing management for a grandfathered member who still pays", async () => {
-    fixture({ subscription: { data: { status: "active", cancel_at_period_end: false, current_period_end: "2026-12-01T00:00:00Z" }, error: null } });
+    fixture({ profile: linkedProfile, subscription: { data: { stripe_subscription_id: "sub_reader", status: "active", cancel_at_period_end: false, current_period_end: "2099-12-01T00:00:00Z" }, error: null } });
     const html = renderToStaticMarkup(await AccountPage({}));
     expect(html).toContain("Grandfathered access");
     expect(html).toContain("Active");

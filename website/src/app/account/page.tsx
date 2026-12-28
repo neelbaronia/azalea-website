@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getMembershipAccess, type MembershipAccess } from "@/lib/membership-access";
 import { AUDIO_APP_ICON } from "@/lib/audio-branding";
 import AccountActions from "./account-actions";
-import { blocksCheckout } from "@/lib/billing-state";
+import { blocksCheckout, STRIPE_BILLING_STATUSES } from "@/lib/billing-state";
 import { getBillingStripe } from "@/lib/billing";
 import { paypalEnabled } from "@/lib/paypal";
 
@@ -160,6 +160,8 @@ export default async function AccountPage({
   const configured = !!paypalId && paypalEnabled();
   const canSubscribe = hasAccess === false && !subscriptionError && !processing &&
     !(subscription && blocksCheckout(subscription));
+  const hasStripeBilling = !subscriptionError && !!profile?.stripe_customer_id &&
+    !!subscription?.stripe_subscription_id && !paypalId && STRIPE_BILLING_STATUSES.includes(subscription.status);
   const approved = configured && state === "APPROVED";
   const label = processing && !isActive ? "Confirming payment"
     : stopped ? (isActive ? "Renewal canceled" : "Ended")
@@ -304,9 +306,10 @@ export default async function AccountPage({
         </div>
 
         <AccountActions
-          hasStripeBilling={!paypalId && (!!subscription || !!profile?.stripe_customer_id)}
+          hasStripeBilling={hasStripeBilling}
           canSubscribe={canSubscribe}
           pendingPayment={user.user_metadata?.pending_payment === true}
+          checkoutReminder={user.user_metadata?.checkout_reminder === true}
           paypal={paypalId ? {
             id: paypalId,
             approved,

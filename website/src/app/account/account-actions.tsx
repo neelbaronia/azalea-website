@@ -4,6 +4,7 @@ import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import CheckoutReminder from "@/components/CheckoutReminder";
 
 type BillingAction = "stripe/portal" | "paypal/cancel" | "paypal/refresh";
 
@@ -24,16 +25,20 @@ export default function AccountActions({
   hasStripeBilling,
   canSubscribe,
   pendingPayment,
+  checkoutReminder,
   paypal,
 }: {
   hasStripeBilling: boolean;
   canSubscribe: boolean;
   pendingPayment: boolean;
+  checkoutReminder: boolean;
   paypal?: PayPalActions;
 }) {
   const [busy, setBusy] = useState<BillingAction | null>(null);
   const [error, setError] = useState("");
   const [confirming, setConfirming] = useState(false);
+  const [reminder, setReminder] = useState(checkoutReminder);
+  const [savingReminder, setSavingReminder] = useState(false);
   const router = useRouter();
   const supabase = createClient();
 
@@ -67,6 +72,21 @@ export default function AccountActions({
     }
   }
 
+  async function saveReminder(checked: boolean) {
+    setError("");
+    setSavingReminder(true);
+    setReminder(checked);
+    try {
+      const { error } = await supabase.auth.updateUser({ data: { checkout_reminder: checked } });
+      if (error) throw error;
+    } catch {
+      setReminder(!checked);
+      setError("We couldn’t save your reminder preference. Please try again.");
+    } finally {
+      setSavingReminder(false);
+    }
+  }
+
   async function handleSignOut() {
     await supabase.auth.signOut();
     router.push("/");
@@ -75,7 +95,13 @@ export default function AccountActions({
   return (
     <div className="mt-6 space-y-3 font-[family-name:var(--font-geist-sans)]">
       {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-800">{error}</p>}
-      {canSubscribe && (
+      {canSubscribe && !paypal && (
+        <CheckoutReminder checked={reminder} disabled={savingReminder} onChange={saveReminder} />
+      )}
+      {savingReminder && (
+        <button className={button + " bg-[#1f6b4e] text-white"} disabled>Saving preference…</button>
+      )}
+      {canSubscribe && !savingReminder && (
         <Link
           href={paypal?.approved ? "/subscribe?paypal=confirm&subscription_id=" + encodeURIComponent(paypal.id) : "/subscribe"}
           className={button + " bg-[#1f6b4e] text-white hover:bg-[#184f3a]"}
@@ -121,7 +147,7 @@ export default function AccountActions({
         </button>
       ))}
 
-      <button onClick={handleSignOut} disabled={!!busy} className={button + " border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"}>
+      <button onClick={handleSignOut} disabled={!!busy || savingReminder} className={button + " border border-red-200 bg-red-50 text-red-700 hover:bg-red-100"}>
         Sign Out
       </button>
     </div>

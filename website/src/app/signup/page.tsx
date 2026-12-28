@@ -8,13 +8,27 @@ import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { AUDIO_APP_ICON } from "@/lib/audio-branding";
 
+import CheckoutReminder from "@/components/CheckoutReminder";
 import { CoverStickers } from "./cover-stickers";
+
+function ReturningReader() {
+  return (
+    <p className="mb-5 text-center font-[family-name:var(--font-geist-sans)] text-sm text-[#525d56]">
+      Already have an account?{" "}
+      <Link href="/login" className="font-bold text-[#1f6b4e] underline underline-offset-2">
+        Sign in
+      </Link>
+    </p>
+  );
+}
 
 function SignupForm({
   firstName,
   lastName,
   email,
   password,
+  reminder,
+  setReminder,
   error,
   loading,
   setFirstName,
@@ -28,6 +42,8 @@ function SignupForm({
   lastName: string;
   email: string;
   password: string;
+  reminder: boolean;
+  setReminder: (checked: boolean) => void;
   error: string;
   loading: boolean;
   setFirstName: (value: string) => void;
@@ -131,6 +147,8 @@ function SignupForm({
         </div>
       </div>
 
+      <CheckoutReminder checked={reminder} disabled={loading} onChange={setReminder} />
+
       {error && (
         <p className="rounded-[10px] bg-red-50 px-3 py-2 font-[family-name:var(--font-geist-sans)] text-sm text-red-700">
           {error}
@@ -153,6 +171,7 @@ export default function SignUpPage() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [reminder, setReminder] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -174,6 +193,7 @@ export default function SignUpPage() {
           last_name: lastName.trim(),
           full_name: fullName,
           pending_payment: true,
+          checkout_reminder: reminder,
         },
       },
     });
@@ -181,7 +201,7 @@ export default function SignUpPage() {
     if (error) {
       setError(
         error.code === "user_already_exists" || error.code === "email_exists"
-          ? "You already have an account. Sign in below to continue checkout."
+          ? "You already have an account. Sign in to continue checkout."
           : error.message,
       );
       setLoading(false);
@@ -197,6 +217,8 @@ export default function SignUpPage() {
       lastName={lastName}
       email={email}
       password={password}
+      reminder={reminder}
+      setReminder={setReminder}
       error={error}
       loading={loading}
       setFirstName={setFirstName}
@@ -226,6 +248,8 @@ export default function SignUpPage() {
           <span>Azalea</span>
         </Link>
 
+        <ReturningReader />
+
         <section className="flex-1">
           <h1 className="font-[family-name:var(--font-geist-sans)] text-[2.45rem] font-black leading-[0.98] tracking-[-0.055em] text-[#111]">
             Start listening in two minutes
@@ -253,13 +277,6 @@ export default function SignUpPage() {
             Pay by card or use Apple Pay, Google Pay or Link where available.
           </p>
         </section>
-
-        <p className="mt-6 text-center font-[family-name:var(--font-geist-sans)] text-sm text-[#6f746f]">
-          Already have an account?{" "}
-          <Link href="/login" className="font-semibold text-[#111] underline">
-            Sign in
-          </Link>
-        </p>
       </div>
 
       <div className="mx-auto hidden min-h-[calc(100vh-64px)] w-full max-w-6xl grid-cols-[minmax(0,1.12fr)_minmax(390px,440px)] items-center gap-14 lg:grid">
@@ -291,6 +308,7 @@ export default function SignUpPage() {
         </section>
 
         <aside className="rounded-[24px] border border-[#e1e5dd] bg-white/80 p-7 shadow-[0_24px_70px_rgba(23,35,26,0.10)] backdrop-blur">
+          <ReturningReader />
           <div className="grid grid-cols-[1fr_auto] items-end rounded-[16px] bg-[#e8f3ee] p-5">
             <div>
               <p className="font-[family-name:var(--font-geist-sans)] text-sm font-extrabold text-[#1f6b4e]">
@@ -309,13 +327,6 @@ export default function SignUpPage() {
 
           <p className="mt-3 text-center font-[family-name:var(--font-geist-sans)] text-xs leading-relaxed text-[#6f746f]">
             Pay by card or use Apple Pay, Google Pay or Link where available.
-          </p>
-
-          <p className="mt-6 text-center font-[family-name:var(--font-geist-sans)] text-sm text-[#6f746f]">
-            Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-[#111] underline">
-              Sign in
-            </Link>
           </p>
         </aside>
       </div>

@@ -52,7 +52,11 @@ try {
   await run('tests/db/bootstrap.sql');
   await run('supabase/migrations/001_profiles_subscriptions.sql');
   await run('supabase/migrations/20261101000000_access_entitlements.sql');
+  await run('supabase/migrations/20261228000000_billing_notifications.sql');
+  await run('tests/db/billing-notifications.sql');
   await run('supabase/migrations/20261221000000_paypal_billing.sql');
+  await run('tests/db/billing-notifications.sql');
+  checks.push('Billing alerts, opt-in, reader eligibility, retry safety, private ledger, with and without PayPal');
   await run('tests/db/paypal-billing.sql');
   checks.push('PayPal provider constraints, paid-through access, billing leases and private sales ledger');
   await run('tests/db/membership-access.sql');

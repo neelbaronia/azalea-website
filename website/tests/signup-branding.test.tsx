@@ -109,13 +109,31 @@ it("keeps keyboard sticker movement and resetting the original positions working
   expect(reset.style.zIndex).toBe("1");
 });
 
+it.each([false, true])("shares optional reminder consent across both layouts and saves %s", optIn => {
+  mocks.signUp.mockResolvedValueOnce({ error: null });
+  render(<SignUpPage />);
+  const boxes = screen.getAllByRole<HTMLInputElement>("checkbox", {
+    name: "Email me one reminder if I leave checkout unfinished.",
+  });
+  expect(boxes).toHaveLength(2);
+  expect(boxes.every(box => !box.checked && !box.required)).toBe(true);
+  if (optIn) fireEvent.click(boxes[0]);
+  expect(boxes.every(box => box.checked === optIn)).toBe(true);
+  fireEvent.submit(boxes[1].closest("form")!);
+  expect(mocks.signUp).toHaveBeenCalledWith(expect.objectContaining({
+    options: { data: expect.objectContaining({ pending_payment: true, checkout_reminder: optIn }) },
+  }));
+});
+
 it("points returning readers to sign in when an email is already registered", async () => {
   mocks.signUp.mockResolvedValueOnce({ error: { code: "user_already_exists" } });
   render(<SignUpPage />);
   fireEvent.submit(screen.getAllByRole("button", { name: "Continue" })[0].closest("form")!);
-  const messages = await screen.findAllByText(/Sign in below to continue checkout/);
+  const messages = await screen.findAllByText(/Sign in to continue checkout/);
   expect(messages).toHaveLength(2);
-  for (const link of screen.getAllByRole("link", { name: "Sign in" })) {
+  const links = screen.getAllByRole("link", { name: "Sign in" });
+  expect(links).toHaveLength(2);
+  for (const link of links) {
     expect(link.getAttribute("href")).toBe("/login");
   }
   expect(mocks.signUp).toHaveBeenCalledOnce();

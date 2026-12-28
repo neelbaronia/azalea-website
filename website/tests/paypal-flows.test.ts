@@ -169,6 +169,18 @@ describe("authorization and checkout", () => {
     expect((await (await activate(req())).json()).url).toBe("/account?paypal=processing");
     expect(f.update).toHaveBeenCalledExactlyOnceWith({ paypal_status: "ACTIVATING" });
   });
+  it("does not issue a billing portal session merely because a customer was created", async () => {
+    stripeCustomer = "cus_reader";
+    expect((await portal()).status).toBe(409);
+    expect(f.portal).not.toHaveBeenCalled();
+  });
+  it("opens billing for an owned Stripe subscription", async () => {
+    stripeCustomer = "cus_reader";
+    paidRows = [{ stripe_subscription_id: "sub_reader", status: "past_due" }];
+    f.portal.mockResolvedValueOnce({ url: "https://billing.stripe.com/session" });
+    expect(await (await portal()).json()).toEqual({ url: "https://billing.stripe.com/session" });
+    expect(f.portal).toHaveBeenCalledWith({ customer: "cus_reader", return_url: site + "/account" });
+  });
   it("requires Stripe customer ownership for the billing portal", async () => {
     stripeCustomer = "cus_reader";
     f.verify.mockResolvedValue({ metadata: { supabase_user_id: "someone_else" } });
