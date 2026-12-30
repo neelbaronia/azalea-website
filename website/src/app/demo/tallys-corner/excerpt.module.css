@@ -147,3 +147,14 @@
   .brand { letter-spacing: .05em; }
   .key { gap: 10px; font-size: 10px; }
 }
+
+.jump {
+  padding: 10px 0;
+  margin: -10px 0;
+  color: #f9cf77;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: #f9cf7770;
+  text-underline-offset: 3px;
+}
+.jump:hover { color: white; text-decoration-color: currentColor; }

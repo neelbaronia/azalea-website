@@ -1,14 +1,8 @@
-import type { VoiceRole } from "../voices";
+import type { Cue } from "../excerpt-player";
 
 // Ash v13, 02:59.35–03:43.00. Onsets in seconds from the clipped MP3.
 // The opening line omits “(tape-recorded)” in this performance.
 export const duration = 43.677;
-
-interface Cue {
-  start: number;
-  voice: VoiceRole;
-  text: string;
-}
 
 export const paragraphs: Cue[][] = [
   [
@@ -37,9 +31,3 @@ export const paragraphs: Cue[][] = [
     { start: 41.8, voice: "male", text: "Let me drive that new car.”" },
   ],
 ];
-
-const latestFirst = paragraphs.flat().reverse();
-
-export function cueAt(seconds: number) {
-  return latestFirst.find((cue) => cue.start <= seconds) ?? paragraphs[0][0];
-}

@@ -1,27 +1,24 @@
-import type { Metadata } from "next";
-import ExcerptPlayer from "./excerpt-player";
+import { excerptMetadata } from "../excerpt-metadata";
+import ExcerptPlayer from "../excerpt-player";
+import peaks from "./peaks.json";
+import { duration, paragraphs } from "./transcript";
 
-const title = "Tally’s Corner — Lovers and Exploiters | Azalea Labs";
-const description =
-  "Listen to a 44-second excerpt from Elliot Liebow’s Tally’s Corner. Follow the narrator and two dialogue voices in the synchronized transcript.";
-const path = "/demo/tallys-corner/excerpt";
-const cover = "/sample-covers/tallys-corner.jpg";
+const chapter = "Lovers and Exploiters";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  robots: { index: false, follow: false },
-  alternates: { canonical: path },
-  openGraph: {
-    title,
-    description,
-    url: path,
-    siteName: "Azalea Labs",
-    images: [{ url: cover, width: 720, height: 720, alt: "Tally’s Corner by Elliot Liebow" }],
-  },
-  twitter: { card: "summary", title, description, images: [cover] },
-};
+export const metadata = excerptMetadata(
+  chapter,
+  "/demo/tallys-corner/excerpt",
+  "Listen to a 44-second excerpt from Elliot Liebow’s Tally’s Corner. Follow the narrator and two dialogue voices in the synchronized transcript.",
+);
 
 export default function ExcerptPage() {
-  return <ExcerptPlayer cover={cover} />;
+  return (
+    <ExcerptPlayer
+      chapter={chapter}
+      src="/demo-data/tallys-corner-excerpt.mp3"
+      duration={duration}
+      paragraphs={paragraphs}
+      peaks={peaks}
+    />
+  );
 }

@@ -2,18 +2,34 @@
 
 import Image from "next/image";
 import { Check, Link2, Pause, Play, RotateCcw } from "lucide-react";
-import { Fragment, useEffect, useRef, useState } from "react";
-import { VOICE_STYLES } from "../voices";
-import { cueAt, duration, paragraphs } from "./transcript";
-import peaks from "./peaks.json";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
+import { VOICE_STYLES, type VoiceRole } from "./voices";
+import { cover } from "./excerpt-metadata";
 import styles from "./excerpt.module.css";
 
 const rates = [1, 1.25, 1.5, 1.75, 2, 0.75];
-const total = Math.round(duration);
-const clock = (seconds: number) => "0:" + Math.floor(seconds).toString().padStart(2, "0");
+
+export interface Cue {
+  start: number;
+  voice: VoiceRole;
+  text: string;
+}
+
+interface ExcerptProps {
+  chapter: string;
+  src: string;
+  duration: number;
+  paragraphs: Cue[][];
+  peaks: number[];
+  dialogueName?: string;
+}
+
+function clock(seconds: number) {
+  return `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+}
 
 // RMS levels from this clip, colored by the voice at each bar's midpoint.
-function bars(levels: number[]) {
+function bars(levels: number[], duration: number, cueAt: (time: number) => Cue) {
   return levels.map((peak, index) => {
     const height = peak < 4 ? 3 : Math.round(Math.sqrt(peak * 40));
     const cue = cueAt(((index + 0.5) / levels.length) * duration);
@@ -26,11 +42,6 @@ function bars(levels: number[]) {
     );
   });
 }
-
-const waveform = bars(peaks);
-const compactWaveform = bars(
-  peaks.flatMap((peak, index) => index % 2 === 0 ? [Math.max(peak, peaks[index + 1] ?? 0)] : []),
-);
 
 function CopyLink() {
   const [copied, setCopied] = useState(false);
@@ -58,7 +69,31 @@ function CopyLink() {
   );
 }
 
-export default function ExcerptPlayer({ cover }: { cover: string }) {
+export default function ExcerptPlayer({
+  chapter, src, duration, paragraphs, peaks, dialogueName,
+}: ExcerptProps) {
+  const total = Math.round(duration);
+  const { cueAt, voices, dialogue, waveform, compactWaveform } = useMemo(() => {
+    const cues = paragraphs.flat();
+    const voices = [...new Set(cues.map((cue) => cue.voice))];
+    const dialogue = cues.find((cue) => cue.voice !== "narrator");
+    const latestFirst = cues.reverse();
+    const cueAt = (seconds: number) =>
+      latestFirst.find((cue) => cue.start <= seconds) ?? paragraphs[0][0];
+    const compact = peaks.flatMap((peak, index) =>
+      index % 2 === 0 ? [Math.max(peak, peaks[index + 1] ?? 0)] : [],
+    );
+    return {
+      cueAt, voices, dialogue,
+      waveform: bars(peaks, duration, cueAt),
+      compactWaveform: bars(compact, duration, cueAt),
+    };
+  }, [paragraphs, peaks, duration]);
+
+  function voiceLabel(voice: VoiceRole) {
+    return voice === "male" && dialogueName ? dialogueName : VOICE_STYLES[voice].label;
+  }
+
   const audio = useRef<HTMLAudioElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const current = useRef<HTMLSpanElement>(null);
@@ -76,11 +111,11 @@ export default function ExcerptPlayer({ cover }: { cover: string }) {
     const { top, bottom } = line.getBoundingClientRect();
     if (top < controls.current.getBoundingClientRect().bottom + 12 || bottom > window.innerHeight - 24) {
       line.scrollIntoView({
-        block: "nearest",
+        block: duration > 60 ? "center" : "nearest",
         behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
       });
     }
-  }, [playing, active]);
+  }, [playing, active, duration]);
 
   function seek(seconds: number) {
     if (!audio.current) return;
@@ -108,7 +143,7 @@ export default function ExcerptPlayer({ cover }: { cover: string }) {
     <main className={styles.page}>
       <audio
         ref={audio}
-        src="/demo-data/tallys-corner-excerpt.mp3"
+        src={src}
         preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
@@ -170,16 +205,24 @@ export default function ExcerptPlayer({ cover }: { cover: string }) {
           >{rate}×</button>
         </div>
         <div className={styles.key} aria-label="Voice colors">
-          {Object.entries(VOICE_STYLES).map(([voice, { color, label }]) => (
+          {voices.map((voice) => (
             <span key={voice} data-active={active?.voice === voice || undefined}>
-              <i style={{ backgroundColor: color }} />{label}
+              <i style={{ backgroundColor: VOICE_STYLES[voice].color }} />{voiceLabel(voice)}
             </span>
           ))}
+          {dialogue && dialogue.start >= 60 && (
+            <button
+              className={styles.jump}
+              onClick={() => play(dialogue.start - 0.08)}
+            >
+              Jump to dialogue · {clock(Math.round(dialogue.start))}
+            </button>
+          )}
         </div>
-        {failed && <p role="alert">Audio couldn’t load. Press play to retry or <a href="/demo-data/tallys-corner-excerpt.mp3">open the MP3</a>.</p>}
+        {failed && <p role="alert">Audio couldn’t load. Press play to retry or <a href={src}>open the MP3</a>.</p>}
       </div>
       <section className={styles.transcript} aria-label="Transcript">
-        <h2>Lovers and Exploiters</h2>
+        <h2>{chapter}</h2>
         {paragraphs.map((paragraph) => (
           <p key={paragraph[0].start}>
             {paragraph.map((cue, index) => {
@@ -201,10 +244,10 @@ export default function ExcerptPlayer({ cover }: { cover: string }) {
                       }
                     }}
                     data-voice={cue.voice}
-                    aria-label={voice.label + ". " + cue.text}
+                    aria-label={voiceLabel(cue.voice) + ". " + cue.text}
                     aria-current={selected || undefined}
                     className={selected ? voice.active : voice.text}
-                    title={`Play from ${clock(cue.start)} · ${voice.label}`}
+                    title={`Play from ${clock(Math.round(cue.start))} · ${voiceLabel(cue.voice)}`}
                   >
                     {cue.text}
                   </span>
