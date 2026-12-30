@@ -1,4 +1,5 @@
-import { createHash, createHmac, timingSafeEqual } from "node:crypto";
+import { createHmac, scrypt, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
 import type { NextRequest } from "next/server";
 
 export const runtime = "nodejs";
@@ -22,19 +23,22 @@ function error(status: number) {
   return new Response(null, { status, headers: common });
 }
 
-// Invite, SHA-256 of a generated high-entropy code, and independent session key.
+const deriveKey = promisify(scrypt);
+
+// Invite, per-code salt, scrypt digest and independent session signing key.
 // Rotating the production setting also invalidates all previous sessions.
 async function config(ctx: Context) {
   const { path } = await ctx.params;
-  const [invite, digest, secret] = (process.env.RIGHTS_LIBRARY_ACCESS || "").trim().split(":");
+  const [invite, salt, digest, secret] = (process.env.RIGHTS_LIBRARY_ACCESS || "").trim().split(":");
   const token = process.env.BLOB_READ_WRITE_TOKEN;
-  if (!token || !/^[\w-]{24}$/.test(invite) || !/^[0-9a-f]{64}$/.test(digest)
+  if (!token || !/^[\w-]{24}$/.test(invite) || !/^[a-f0-9]{32}$/.test(salt)
+    || !/^[0-9a-f]{64}$/.test(digest)
     || !secret || secret.length < 40 || path.length !== 2 || path[0] !== invite) return;
   const resource = path[1];
   if (!/^(?:books|[nst]\d{2}(?:-[1-4])?\.pdf|s\d{2}\.epub)$/.test(resource)) return;
   const sign = (expires: string) => createHmac("sha256", secret)
     .update([invite, digest, expires].join(":")).digest("hex");
-  return { invite, digest, token, resource, sign };
+  return { invite, salt, digest, token, resource, sign };
 }
 
 function equal(a: string, b: string) {
@@ -126,8 +130,8 @@ export async function POST(req: NextRequest, ctx: Context) {
     let record = failures.get(ip);
     if (!record || record.until <= now) record = { until: now + 60000, count: 0 };
     if (record.count >= 10) return gate(429);
-    const digest = createHash("sha256").update((form.get("code") || "").trim()).digest("hex");
-    if (!equal(digest, cfg.digest)) {
+    const digest = await deriveKey((form.get("code") || "").trim(), cfg.salt, 32) as Buffer;
+    if (!timingSafeEqual(digest, Buffer.from(cfg.digest, "hex"))) {
       if (failures.size >= 1024) failures.delete(failures.keys().next().value!);
       record.count++;
       failures.set(ip, record);
