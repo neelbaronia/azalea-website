@@ -47,16 +47,16 @@ function gate(status = 200, initial = false) {
     : !initial && status === 401 ? "That access code didn’t match. Please try again." : "";
   return new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Private library · Azalea</title>
+<title>Private library · Azalea</title><link rel="icon" href="/azalea-icon.webp">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fbf9f4;color:#28241e;font:16px/1.5 system-ui,sans-serif}
 main{width:min(400px,89%);margin:clamp(44px,16vh,180px) auto}header{display:flex;align-items:center;gap:9px;font:29px Georgia,serif;letter-spacing:-1px}
-img{object-fit:contain}h1{font:normal clamp(38px,10vw,50px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:36px 0 12px}
+header span{width:36px;height:36px;background:#863852;mask:url(/azalea-labs-flower.webp) center/contain no-repeat}h1{font:normal clamp(38px,10vw,50px)/1.1 Georgia,serif;letter-spacing:-1.6px;margin:36px 0 12px}
 p{color:#645e57;margin:0 0 28px}label{font-size:14px;font-weight:550}button,input{width:100%;border-radius:8px;padding:13px 15px;font:inherit}
-input{border:1px solid #c8c2b6;margin:7px 0 14px;background:white;color:#26221c}button{background:#62314e;border:0;color:white;font-weight:550;cursor:pointer}
+input{border:1px solid #c8c2b6;margin:7px 0 14px;background:white;color:#26221c}button{background:#702841;border:0;color:white;font-weight:550;cursor:pointer}
 button:hover{background:#452036}button:focus-visible,input:focus-visible{outline:2px solid #723657;outline-offset:3px}
 small{display:block;margin-top:23px;color:#645e57}p[role]{font-size:14px;color:#962f28;margin:0 0 14px}
-</style></head><body><main><header><img alt="" src="/azalea-icon.webp" width="40" height="40">Azalea</header>
+</style></head><body><main><header><span aria-hidden="true"></span>Azalea</header>
 <h1>Rights library</h1><p>Enter your access code to browse the collection and open the books.</p>
 <form method="post"><label for="code">Access code</label>
 <input id="code" type="password" name="code" required maxlength="100" autocomplete="current-password" autocapitalize="none" spellcheck="false">
